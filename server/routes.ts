@@ -1,16 +1,110 @@
 import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
+import { generateChatResponse, isOpenAIConfigured } from "./openai";
+import { chatRequestSchema, type ChatMessage } from "@shared/schema";
+import { z } from "zod";
 
 export async function registerRoutes(
   httpServer: Server,
   app: Express
 ): Promise<Server> {
-  // put application routes here
-  // prefix all routes with /api
-
-  // use storage to perform CRUD operations on the storage interface
-  // e.g. storage.insertUser(user) or storage.getUserByUsername(username)
+  
+  app.post("/api/session", async (req, res) => {
+    try {
+      const session = await storage.createSession();
+      const products = await storage.getProducts();
+      const useCaseChips = await storage.getUseCaseChips();
+      
+      res.json({
+        session,
+        products,
+        useCaseChips,
+      });
+    } catch (error) {
+      console.error("Session creation error:", error);
+      res.status(500).json({ error: "Failed to create session" });
+    }
+  });
+  
+  app.get("/api/products", async (req, res) => {
+    try {
+      const products = await storage.getProducts();
+      res.json({ products });
+    } catch (error) {
+      console.error("Products fetch error:", error);
+      res.status(500).json({ error: "Failed to fetch products" });
+    }
+  });
+  
+  app.get("/api/health", async (req, res) => {
+    res.json({
+      status: "ok",
+      openai_configured: isOpenAIConfigured(),
+    });
+  });
+  
+  app.post("/api/chat", async (req, res) => {
+    try {
+      if (!isOpenAIConfigured()) {
+        return res.status(503).json({ 
+          error: "AI service is not configured. Please set OPENAI_API_KEY environment variable." 
+        });
+      }
+      
+      const parsed = chatRequestSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: "Invalid request", details: parsed.error });
+      }
+      
+      const { session_id, message } = parsed.data;
+      
+      const session = await storage.getSession(session_id);
+      if (!session) {
+        return res.status(404).json({ error: "Session not found" });
+      }
+      
+      const userMessage: ChatMessage = {
+        id: `user-${Date.now()}`,
+        role: "user",
+        content: message,
+        timestamp: Date.now(),
+      };
+      
+      await storage.addMessage(session_id, userMessage);
+      
+      const products = await storage.getProducts();
+      
+      const conversationHistory = session.messages.map((m) => ({
+        role: m.role,
+        content: m.content,
+      }));
+      conversationHistory.push({ role: "user", content: message });
+      
+      const aiResponse = await generateChatResponse(conversationHistory, products);
+      
+      const assistantMessage: ChatMessage = {
+        id: `assistant-${Date.now()}`,
+        role: "assistant",
+        content: aiResponse.content,
+        timestamp: Date.now(),
+        bundle: aiResponse.bundle,
+      };
+      
+      await storage.addMessage(session_id, assistantMessage);
+      
+      const updatedSession = await storage.getSession(session_id);
+      
+      res.json({
+        message: assistantMessage,
+        session: updatedSession,
+      });
+    } catch (error) {
+      console.error("Chat error:", error);
+      const errorMessage = error instanceof Error ? error.message : "Failed to process chat message";
+      res.status(500).json({ error: errorMessage });
+    }
+  });
 
   return httpServer;
 }
