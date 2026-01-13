@@ -63,14 +63,14 @@ function getPortalUrl(item: BundleItem): string | undefined {
 }
 
 function generateAmazonCartUrl(items: BundleItem[]): string | null {
-  const amazonItems = items.filter(item => {
+  const allItemsHaveAsin = items.every(item => {
     const offer = item.product.offers.amazon;
     return offer?.asin;
   });
   
-  if (amazonItems.length === 0) return null;
+  if (!allItemsHaveAsin || items.length === 0) return null;
   
-  const params = amazonItems.map((item, index) => {
+  const params = items.map((item, index) => {
     const asin = item.product.offers.amazon?.asin;
     const idx = index + 1;
     return `ASIN.${idx}=${asin}&Quantity.${idx}=${item.quantity}`;
