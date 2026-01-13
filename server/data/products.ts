@@ -19,8 +19,8 @@ export const products: Product[] = [
     image_url: "/images/asahi_super_dry_6_pack.png",
     offers: {
       amazon: { asin: "B00H1KI5NQ", url: "https://www.amazon.co.jp/dp/B00H1KI5NQ", price_jpy: 1175 },
-      rakuten: { url: "https://search.rakuten.co.jp/search/mall/スーパードライ%20350ml%206/", price_jpy: 1175 },
-      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=スーパードライ%20350ml%206", price_jpy: 1175 }
+      rakuten: { url: "https://item.rakuten.co.jp/soukaidrink/4901004026842/", price_jpy: 1175 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/store/h-lohaco/item/9707680/", price_jpy: 1175 }
     }
   },
   {
@@ -30,8 +30,8 @@ export const products: Product[] = [
     image_url: "/images/asahi_super_dry_500ml_24_pack.png",
     offers: {
       amazon: { asin: "B0029ZFYJW", url: "https://www.amazon.co.jp/dp/B0029ZFYJW", price_jpy: 6480 },
-      rakuten: { url: "https://search.rakuten.co.jp/search/mall/スーパードライ%20500ml%2024/", price_jpy: 6680 },
-      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=スーパードライ%20500ml%2024", price_jpy: 6580 }
+      rakuten: { url: "https://item.rakuten.co.jp/soukaidrink/4901004057068/", price_jpy: 6680 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/store/h-lohaco/item/9707683/", price_jpy: 6580 }
     }
   },
   {
@@ -63,8 +63,8 @@ export const products: Product[] = [
     image_url: "/images/asahi_dry_zero_24_pack.png",
     offers: {
       amazon: { asin: "B006OHKDW8", url: "https://www.amazon.co.jp/dp/B006OHKDW8", price_jpy: 2591 },
-      rakuten: { url: "https://search.rakuten.co.jp/search/mall/ドライゼロ%20350ml%2024/", price_jpy: 2591 },
-      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=ドライゼロ%20350ml%2024", price_jpy: 2591 }
+      rakuten: { url: "https://item.rakuten.co.jp/soukaidrink/4901004034526/", price_jpy: 2591 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/store/h-lohaco/item/9707700/", price_jpy: 2591 }
     }
   },
   {
@@ -96,8 +96,8 @@ export const products: Product[] = [
     image_url: "/images/wilkinson_tansan_24_pack.png",
     offers: {
       amazon: { asin: "B00HWUHPJ2", url: "https://www.amazon.co.jp/dp/B00HWUHPJ2", price_jpy: 1980 },
-      rakuten: { url: "https://search.rakuten.co.jp/search/mall/ウィルキンソン%20タンサン%2024/", price_jpy: 2080 },
-      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=ウィルキンソン%20タンサン%2024", price_jpy: 1980 }
+      rakuten: { url: "https://item.rakuten.co.jp/soukaidrink/4904871003401/", price_jpy: 2080 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/store/h-lohaco/item/9707801/", price_jpy: 1980 }
     }
   },
   {
@@ -118,8 +118,8 @@ export const products: Product[] = [
     image_url: "/images/amano_foods_miso_variety.png",
     offers: {
       amazon: { asin: "B09NQYS7WF", url: "https://www.amazon.co.jp/dp/B09NQYS7WF", price_jpy: 1300 },
-      rakuten: { url: "https://search.rakuten.co.jp/search/mall/いつものおみそしる/", price_jpy: 1300 },
-      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=いつものおみそしる", price_jpy: 1400 }
+      rakuten: { url: "https://item.rakuten.co.jp/auc-amanofoods-shop/set2020/", price_jpy: 1300 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/store/h-lohaco/item/5918252/", price_jpy: 1400 }
     }
   },
   {
@@ -195,8 +195,8 @@ export const products: Product[] = [
     image_url: "/images/asahi_super_dry_gift_set.png",
     offers: {
       amazon: { asin: "B09V1XPZNS", url: "https://www.amazon.co.jp/dp/B09V1XPZNS", price_jpy: 3300 },
-      rakuten: { url: "https://search.rakuten.co.jp/search/mall/スーパードライ%20ギフト%20AS-3N/", price_jpy: 3300 },
-      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=スーパードライ%20ギフト", price_jpy: 3500 }
+      rakuten: { url: "https://item.rakuten.co.jp/sake-hanataro/12700/", price_jpy: 3300 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/store/h-lohaco/item/9707685/", price_jpy: 3500 }
     }
   }
 ];
