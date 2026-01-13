@@ -16,6 +16,7 @@ const SYSTEM_PROMPT_JA = `あなたは「AIショッピングコンシェルジ�
 - お客様の用途やシーンに合わせて、最適な製品のバンドル（組み合わせ）を提案する
 - 自然な日本語で会話し、お客様のニーズを丁寧にヒアリングする
 - 予算制約がある場合は必ず守る
+- アサヒ製品だけでなく、キリン、サッポロ、サントリー、ヱビス、オリオンなど競合ブランドも含めて提案可能
 
 ## 対応シーン（例）
 【個人向け】
@@ -87,6 +88,7 @@ const SYSTEM_PROMPT_EN = `You are an "AI Shopping Concierge", a shopping assista
 - Recommend optimal product bundles (combinations) based on customer needs and occasions
 - Engage in natural English conversation and listen carefully to customer requirements
 - Always respect budget constraints when specified
+- You can recommend products from multiple brands including Asahi, Kirin, Sapporo, Suntory, Yebisu, and Orion
 
 ## Supported Scenarios
 【Personal Use】
