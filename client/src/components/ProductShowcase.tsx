@@ -1,8 +1,7 @@
 import { useState, useEffect } from "react";
-import { ChevronLeft, ChevronRight, ShoppingBag, Sparkles, ExternalLink } from "lucide-react";
+import { ShoppingBag, Sparkles, ExternalLink } from "lucide-react";
 import { SiAmazon } from "react-icons/si";
 import type { Product } from "@shared/schema";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguageContext } from "@/hooks/useLanguage";
@@ -172,34 +171,7 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
           </div>
         )}
         
-        {featuredProducts.length > 1 && (
-          <>
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute left-1 top-1/2 -translate-y-1/2 h-8 w-8 opacity-60 hover:opacity-100"
-              onClick={() => setCurrentIndex((prev) => 
-                prev === 0 ? featuredProducts.length - 1 : prev - 1
-              )}
-              data-testid="button-showcase-prev"
-            >
-              <ChevronLeft className="w-4 h-4" />
-            </Button>
-            
-            <Button
-              variant="ghost"
-              size="icon"
-              className="absolute right-1 top-1/2 -translate-y-1/2 h-8 w-8 opacity-60 hover:opacity-100"
-              onClick={() => setCurrentIndex((prev) => 
-                (prev + 1) % featuredProducts.length
-              )}
-              data-testid="button-showcase-next"
-            >
-              <ChevronRight className="w-4 h-4" />
-            </Button>
-          </>
-        )}
-      </div>
+              </div>
       
       {featuredProducts.length > 1 && (
         <div className="flex justify-center gap-1.5 pb-3">
