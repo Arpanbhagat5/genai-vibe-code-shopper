@@ -1,6 +1,6 @@
 import { useState, useEffect } from "react";
 import { History, Package, Truck, CheckCircle, XCircle, Clock, ChevronDown, ChevronUp, Trash2, ExternalLink } from "lucide-react";
-import { Dialog, DialogContent, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
+import { Dialog, DialogContent, DialogDescription, DialogHeader, DialogTitle, DialogTrigger } from "@/components/ui/dialog";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -258,6 +258,9 @@ export function OrderHistoryModal({ open, onOpenChange, trigger }: OrderHistoryM
               </Badge>
             )}
           </DialogTitle>
+          <DialogDescription className="sr-only">
+            {language === "ja" ? "過去の注文一覧" : "View your past orders"}
+          </DialogDescription>
         </DialogHeader>
 
         <ScrollArea className="flex-1 -mx-6 px-6">
@@ -327,19 +330,17 @@ export function OrderHistoryModal({ open, onOpenChange, trigger }: OrderHistoryM
                       <div className="px-4 pb-4 pt-0 border-t border-border/50 mt-2">
                         <div className="mt-3 space-y-3">
                           <div>
-                            <h4 className="text-xs font-medium text-muted-foreground mb-2">
-                              {language === "ja" ? "注文商品" : "Order Items"}
+                            <h4 className="text-xs font-medium text-muted-foreground mb-1.5">
+                              {language === "ja" ? "注文内容" : "Items"}
                             </h4>
-                            <div className="space-y-2">
+                            <div className="space-y-1">
                               {order.items.map((item, idx) => (
-                                <div key={idx} className="flex items-center justify-between gap-2 text-sm">
-                                  <div className="flex items-center gap-2 min-w-0 flex-1">
-                                    <span className="truncate">{item.name}</span>
-                                    {item.quantity > 1 && (
-                                      <Badge variant="outline" className="text-[10px]">×{item.quantity}</Badge>
-                                    )}
-                                  </div>
-                                  <Badge variant="outline" className={`text-[10px] flex-shrink-0 ${getPortalColor(item.portal)}`}>
+                                <div key={idx} className="flex items-center gap-1.5 text-sm">
+                                  <span className="truncate flex-1">{item.name}</span>
+                                  {item.quantity > 1 && (
+                                    <span className="text-xs text-muted-foreground">×{item.quantity}</span>
+                                  )}
+                                  <Badge variant="outline" className={`text-[9px] px-1.5 py-0 ${getPortalColor(item.portal)}`}>
                                     {getPortalName(item.portal)}
                                   </Badge>
                                 </div>
