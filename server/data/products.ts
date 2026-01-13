@@ -276,6 +276,66 @@ export const products: Product[] = [
       rakuten: { url: "https://search.rakuten.co.jp/search/mall/オリオン%20ドラフト%20350ml%2024/", price_jpy: 4900 },
       lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=オリオン%20ドラフト%20350ml%2024", price_jpy: 4850 }
     }
+  },
+  {
+    asahi_id: "KIRIN_ICHIBAN_6",
+    name_ja: "キリン 一番搾り 350ml×6",
+    name_en: "Kirin Ichiban Shibori 350ml x6",
+    tags: ["ビール", "パーティー", "少量", "アルコール", "キリン"],
+    image_url: "/images/kirin_ichiban_beer_6-pack.png",
+    offers: {
+      amazon: { asin: "B00H1KHQAO", url: "https://www.amazon.co.jp/dp/B00H1KHQAO", price_jpy: 1280 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/キリン%20一番搾り%20350ml%206/", price_jpy: 1350 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=キリン%20一番搾り%20350ml%206", price_jpy: 1300 }
+    }
+  },
+  {
+    asahi_id: "SAPPORO_BLACK_LABEL_6",
+    name_ja: "サッポロ 黒ラベル 350ml×6",
+    name_en: "Sapporo Black Label 350ml x6",
+    tags: ["ビール", "パーティー", "少量", "アルコール", "サッポロ"],
+    image_url: "/images/sapporo_black_label_6-pack.png",
+    offers: {
+      amazon: { asin: "B00IOGMHPS", url: "https://www.amazon.co.jp/dp/B00IOGMHPS", price_jpy: 1250 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/サッポロ%20黒ラベル%20350ml%206/", price_jpy: 1320 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=サッポロ%20黒ラベル%20350ml%206", price_jpy: 1280 }
+    }
+  },
+  {
+    asahi_id: "SUNTORY_PREMIUM_MALTS_6",
+    name_ja: "サントリー ザ・プレミアム・モルツ 350ml×6",
+    name_en: "Suntory The Premium Malts 350ml x6",
+    tags: ["ビール", "パーティー", "少量", "プレミアム", "アルコール", "サントリー"],
+    image_url: "/images/suntory_premium_malts_6-pack.png",
+    offers: {
+      amazon: { asin: "B00H1L976E", url: "https://www.amazon.co.jp/dp/B00H1L976E", price_jpy: 1483 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/プレミアムモルツ%20350ml%206/", price_jpy: 1550 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=プレミアムモルツ%20350ml%206", price_jpy: 1500 }
+    }
+  },
+  {
+    asahi_id: "YEBISU_BEER_6",
+    name_ja: "サッポロ ヱビスビール 350ml×6",
+    name_en: "Sapporo Yebisu Beer 350ml x6",
+    tags: ["ビール", "パーティー", "少量", "プレミアム", "アルコール", "ヱビス"],
+    image_url: "/images/yebisu_beer_6-pack_case.png",
+    offers: {
+      amazon: { asin: "B00D16XBBK", url: "https://www.amazon.co.jp/dp/B00D16XBBK", price_jpy: 1580 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/ヱビスビール%20350ml%206/", price_jpy: 1650 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=ヱビスビール%20350ml%206", price_jpy: 1600 }
+    }
+  },
+  {
+    asahi_id: "ORION_DRAFT_6",
+    name_ja: "オリオン ザ・ドラフト 350ml×6",
+    name_en: "Orion The Draft Beer (Okinawa) 350ml x6",
+    tags: ["ビール", "パーティー", "少量", "沖縄", "アルコール", "オリオン"],
+    image_url: "/images/orion_okinawa_beer_6-pack.png",
+    offers: {
+      amazon: { asin: "B07M6534KT", url: "https://www.amazon.co.jp/dp/B07M6534KT", price_jpy: 1200 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/オリオン%20ドラフト%20350ml%206/", price_jpy: 1280 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=オリオン%20ドラフト%20350ml%206", price_jpy: 1250 }
+    }
   }
 ];
 
