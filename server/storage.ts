@@ -19,16 +19,10 @@ export class MemStorage implements IStorage {
 
   async createSession(): Promise<ChatSession> {
     const id = randomUUID();
-    const welcomeMessage: ChatMessage = {
-      id: `welcome-${id}`,
-      role: "assistant",
-      content: "こんにちは！アサヒコンシェルジュです。パーティーの準備、ビジネス用の在庫補充、ギフト選びなど、アサヒグループ製品に関することならなんでもお気軽にご相談ください。\n\nどのようなことでお手伝いしましょうか？",
-      timestamp: Date.now(),
-    };
 
     const session: ChatSession = {
       id,
-      messages: [welcomeMessage],
+      messages: [],
       created_at: Date.now(),
       age_verified: true,
       user_context: {},
