@@ -1,5 +1,5 @@
 import { useState, useEffect, useRef } from "react";
-import { Menu, X, MessageSquare, ShoppingBag } from "lucide-react";
+import { Menu, X, MessageSquare, ShoppingBag, RotateCcw } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import type { ChatMessage as ChatMessageType, Product } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
@@ -149,6 +149,12 @@ export default function Home() {
     window.location.href = "https://www.google.com";
   };
   
+  const handleResetAgeVerification = () => {
+    localStorage.removeItem("ageVerified");
+    setShowAgeModal(true);
+    setAgeVerified(false);
+  };
+  
   const handleSendMessage = (message: string) => {
     if (sessionId) {
       chatMutation.mutate(message);
@@ -201,6 +207,15 @@ export default function Home() {
         </div>
         
         <div className="flex items-center gap-2">
+          <Button
+            variant="ghost"
+            size="icon"
+            onClick={handleResetAgeVerification}
+            title="年齢確認をリセット"
+            data-testid="button-reset-age"
+          >
+            <RotateCcw className="w-4 h-4" />
+          </Button>
           <ThemeToggle />
           {isMobile && (
             <Button
