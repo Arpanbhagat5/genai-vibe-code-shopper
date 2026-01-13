@@ -123,11 +123,20 @@ export default function Home() {
         setMessages((prev) => [...prev, data.message]);
         
         const hasBundles = data.message.bundles && data.message.bundles.length > 0;
+        const content = data.message.content;
+        
+        const isAskingInitialInfo = 
+          (content.includes("何人") || content.includes("how many") || content.includes("人数")) ||
+          (content.includes("予算") || content.includes("budget")) ||
+          (content.includes("どれくらい") && content.includes("人"));
         
         if (hasBundles) {
           setShowFollowUpChips(false);
           setIsModifyMode(false);
           setHasReceivedBundles(true);
+        } else if (isAskingInitialInfo) {
+          setShowFollowUpChips(true);
+          setHasReceivedBundles(false);
         } else {
           setShowFollowUpChips(false);
           setHasReceivedBundles(false);
