@@ -1,6 +1,6 @@
 import { Bot, User } from "lucide-react";
 import type { ChatMessage as ChatMessageType } from "@shared/schema";
-import { BundleCard } from "./BundleCard";
+import { BundleCard, BundleGrid } from "./BundleCard";
 
 interface ChatMessageProps {
   message: ChatMessageType;
@@ -8,41 +8,49 @@ interface ChatMessageProps {
 
 export function ChatMessage({ message }: ChatMessageProps) {
   const isUser = message.role === "user";
+  const hasBundles = message.bundles && message.bundles.length > 0;
+  const hasSingleBundle = message.bundle && !hasBundles;
   
   return (
     <div
-      className={`flex gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200 ${isUser ? "flex-row-reverse" : "flex-row"}`}
+      className={`flex gap-2 animate-in fade-in slide-in-from-bottom-2 duration-200 ${isUser ? "flex-row-reverse" : "flex-row"}`}
       data-testid={`message-${message.role}-${message.id}`}
     >
       <div 
-        className={`flex-shrink-0 w-8 h-8 rounded-full flex items-center justify-center ${
+        className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${
           isUser 
             ? "bg-primary text-primary-foreground" 
             : "bg-secondary text-secondary-foreground"
         }`}
       >
         {isUser ? (
-          <User className="w-4 h-4" />
+          <User className="w-3.5 h-3.5" />
         ) : (
-          <Bot className="w-4 h-4" />
+          <Bot className="w-3.5 h-3.5" />
         )}
       </div>
       
-      <div className={`flex flex-col gap-2 ${isUser ? "items-end" : "items-start"} max-w-[85%]`}>
+      <div className={`flex flex-col gap-2 ${isUser ? "items-end" : "items-start"} max-w-[90%]`}>
         <div
-          className={`rounded-2xl px-4 py-3 ${
+          className={`rounded-xl px-3 py-2 ${
             isUser
               ? "bg-primary text-primary-foreground"
               : "bg-card border border-card-border"
           }`}
         >
-          <p className="text-base leading-relaxed whitespace-pre-wrap">
+          <p className="text-sm leading-relaxed whitespace-pre-wrap">
             {message.content}
           </p>
         </div>
         
-        {message.bundle && (
-          <BundleCard bundle={message.bundle} />
+        {hasBundles && (
+          <BundleGrid bundles={message.bundles!} />
+        )}
+        
+        {hasSingleBundle && (
+          <div className="w-full max-w-sm">
+            <BundleCard bundle={message.bundle!} />
+          </div>
         )}
       </div>
     </div>
@@ -52,19 +60,19 @@ export function ChatMessage({ message }: ChatMessageProps) {
 export function TypingIndicator() {
   return (
     <div
-      className="flex gap-3 animate-in fade-in slide-in-from-bottom-2 duration-200"
+      className="flex gap-2 animate-in fade-in slide-in-from-bottom-2 duration-200"
       data-testid="typing-indicator"
     >
-      <div className="flex-shrink-0 w-8 h-8 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center">
-        <Bot className="w-4 h-4" />
+      <div className="flex-shrink-0 w-7 h-7 rounded-full bg-secondary text-secondary-foreground flex items-center justify-center">
+        <Bot className="w-3.5 h-3.5" />
       </div>
       
-      <div className="bg-card border border-card-border rounded-2xl px-4 py-3">
-        <div className="flex gap-1.5">
+      <div className="bg-card border border-card-border rounded-xl px-3 py-2">
+        <div className="flex gap-1">
           {[0, 1, 2].map((i) => (
             <div
               key={i}
-              className="w-2 h-2 rounded-full bg-muted-foreground animate-pulse"
+              className="w-1.5 h-1.5 rounded-full bg-muted-foreground animate-pulse"
               style={{ animationDelay: `${i * 150}ms` }}
             />
           ))}

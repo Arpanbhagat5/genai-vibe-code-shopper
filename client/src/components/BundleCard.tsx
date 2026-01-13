@@ -1,13 +1,13 @@
-import { ExternalLink, ShoppingCart, Tag } from "lucide-react";
+import { ExternalLink, ShoppingCart, Tag, Crown, Sparkles, TrendingUp, Heart, Leaf } from "lucide-react";
 import { SiAmazon } from "react-icons/si";
 import type { Bundle, BundleItem } from "@shared/schema";
-import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface BundleCardProps {
   bundle: Bundle;
+  compact?: boolean;
 }
 
 function formatPrice(price: number): string {
@@ -20,13 +20,13 @@ function formatPrice(price: number): string {
 function getPortalIcon(portal: string) {
   switch (portal) {
     case "amazon":
-      return <SiAmazon className="w-4 h-4" />;
+      return <SiAmazon className="w-3 h-3" />;
     case "rakuten":
-      return <span className="text-xs font-bold">R</span>;
+      return <span className="text-[10px] font-bold">R</span>;
     case "lohaco":
-      return <span className="text-xs font-bold">L</span>;
+      return <span className="text-[10px] font-bold">L</span>;
     default:
-      return <ShoppingCart className="w-4 h-4" />;
+      return <ShoppingCart className="w-3 h-3" />;
   }
 }
 
@@ -35,7 +35,7 @@ function getPortalName(portal: string) {
     case "amazon":
       return "Amazon";
     case "rakuten":
-      return "楽天市場";
+      return "楽天";
     case "lohaco":
       return "LOHACO";
     default:
@@ -46,22 +46,45 @@ function getPortalName(portal: string) {
 function getPortalColors(portal: string) {
   switch (portal) {
     case "amazon":
-      return "bg-[#FF9900]/10 text-[#FF9900] border-[#FF9900]/20";
+      return "bg-[#FF9900]/10 text-[#FF9900] border-[#FF9900]/20 hover:bg-[#FF9900]/20";
     case "rakuten":
-      return "bg-[#BF0000]/10 text-[#BF0000] border-[#BF0000]/20";
+      return "bg-[#BF0000]/10 text-[#BF0000] border-[#BF0000]/20 hover:bg-[#BF0000]/20";
     case "lohaco":
-      return "bg-[#00A0E9]/10 text-[#00A0E9] border-[#00A0E9]/20";
+      return "bg-[#00A0E9]/10 text-[#00A0E9] border-[#00A0E9]/20 hover:bg-[#00A0E9]/20";
     default:
       return "bg-muted text-muted-foreground";
   }
 }
 
-function BundleItemRow({ item }: { item: BundleItem }) {
+function getPortalUrl(item: BundleItem): string | undefined {
   const offer = item.product.offers[item.portal];
+  return offer?.url;
+}
+
+function getTagIcon(tag: string) {
+  if (tag.includes("コスパ")) return <TrendingUp className="w-3 h-3" />;
+  if (tag.includes("人気")) return <Crown className="w-3 h-3" />;
+  if (tag.includes("こだわり")) return <Sparkles className="w-3 h-3" />;
+  if (tag.includes("大満足")) return <Heart className="w-3 h-3" />;
+  if (tag.includes("ヘルシー")) return <Leaf className="w-3 h-3" />;
+  return <Tag className="w-3 h-3" />;
+}
+
+function getTagColors(tag: string) {
+  if (tag.includes("コスパ")) return "bg-green-500/10 text-green-600 border-green-500/20";
+  if (tag.includes("人気")) return "bg-amber-500/10 text-amber-600 border-amber-500/20";
+  if (tag.includes("こだわり")) return "bg-purple-500/10 text-purple-600 border-purple-500/20";
+  if (tag.includes("大満足")) return "bg-rose-500/10 text-rose-600 border-rose-500/20";
+  if (tag.includes("ヘルシー")) return "bg-emerald-500/10 text-emerald-600 border-emerald-500/20";
+  return "bg-primary/10 text-primary border-primary/20";
+}
+
+function BundleItemRow({ item }: { item: BundleItem }) {
+  const portalUrl = getPortalUrl(item);
   
   return (
-    <div className="flex items-center gap-3 p-3 rounded-lg bg-muted/50">
-      <div className="w-16 h-16 rounded-md bg-background flex items-center justify-center overflow-hidden flex-shrink-0">
+    <div className="flex items-center gap-2 p-2 rounded-md bg-muted/50">
+      <div className="w-10 h-10 rounded bg-background flex items-center justify-center overflow-hidden flex-shrink-0">
         {item.product.image_url ? (
           <img 
             src={item.product.image_url} 
@@ -69,81 +92,115 @@ function BundleItemRow({ item }: { item: BundleItem }) {
             className="w-full h-full object-contain"
           />
         ) : (
-          <ShoppingCart className="w-6 h-6 text-muted-foreground" />
+          <ShoppingCart className="w-4 h-4 text-muted-foreground" />
         )}
       </div>
       
       <div className="flex-1 min-w-0">
-        <p className="text-sm font-medium truncate">{item.product.name_ja}</p>
-        <div className="flex items-center gap-2 mt-1">
-          <Badge variant="secondary" className={`text-xs ${getPortalColors(item.portal)}`}>
-            {getPortalIcon(item.portal)}
-            <span className="ml-1">{getPortalName(item.portal)}</span>
-          </Badge>
+        <p className="text-xs font-medium truncate">{item.product.name_ja}</p>
+        <div className="flex items-center gap-1 mt-0.5">
+          {portalUrl ? (
+            <a
+              href={portalUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex"
+              data-testid={`link-portal-${item.product.asahi_id}`}
+            >
+              <Badge 
+                variant="secondary" 
+                className={`text-[10px] px-1.5 py-0 h-5 cursor-pointer transition-colors ${getPortalColors(item.portal)}`}
+              >
+                {getPortalIcon(item.portal)}
+                <span className="ml-0.5">{getPortalName(item.portal)}</span>
+                <ExternalLink className="w-2.5 h-2.5 ml-0.5" />
+              </Badge>
+            </a>
+          ) : (
+            <Badge 
+              variant="secondary" 
+              className={`text-[10px] px-1.5 py-0 h-5 ${getPortalColors(item.portal)}`}
+            >
+              {getPortalIcon(item.portal)}
+              <span className="ml-0.5">{getPortalName(item.portal)}</span>
+            </Badge>
+          )}
           {item.quantity > 1 && (
-            <span className="text-xs text-muted-foreground">x{item.quantity}</span>
+            <span className="text-[10px] text-muted-foreground">x{item.quantity}</span>
           )}
         </div>
       </div>
       
       <div className="text-right flex-shrink-0">
-        <p className="font-semibold">{formatPrice(item.price * item.quantity)}</p>
-        {offer?.url && (
-          <a
-            href={offer.url}
-            target="_blank"
-            rel="noopener noreferrer"
-            className="text-xs text-primary flex items-center gap-1 justify-end hover:underline"
-            data-testid={`link-buy-${item.product.asahi_id}`}
-          >
-            購入 <ExternalLink className="w-3 h-3" />
-          </a>
-        )}
+        <p className="text-xs font-semibold">{formatPrice(item.price * item.quantity)}</p>
       </div>
     </div>
   );
 }
 
-export function BundleCard({ bundle }: BundleCardProps) {
+export function BundleCard({ bundle, compact = false }: BundleCardProps) {
   return (
-    <div className="w-full max-w-md animate-in fade-in zoom-in-95 duration-300">
-      <Card className="overflow-hidden" data-testid={`bundle-card-${bundle.id}`}>
-        <div className="bg-primary/5 px-4 py-3 border-b border-card-border">
-          <div className="flex items-center justify-between">
-            <div className="flex items-center gap-2">
-              <Tag className="w-4 h-4 text-primary" />
-              <span className="font-semibold">おすすめバンドル</span>
+    <Card 
+      className="overflow-hidden h-full flex flex-col" 
+      data-testid={`bundle-card-${bundle.id}`}
+    >
+      <div className="bg-primary/5 px-3 py-2 border-b border-card-border">
+        <div className="flex items-center justify-between gap-2">
+          {bundle.tag ? (
+            <Badge className={`text-[10px] ${getTagColors(bundle.tag)}`}>
+              {getTagIcon(bundle.tag)}
+              <span className="ml-1">{bundle.tag}</span>
+            </Badge>
+          ) : (
+            <div className="flex items-center gap-1.5">
+              <Tag className="w-3 h-3 text-primary" />
+              <span className="text-xs font-semibold">おすすめ</span>
             </div>
-            {bundle.occasion && (
-              <Badge variant="secondary" className="text-xs">
-                {bundle.occasion}
-              </Badge>
-            )}
+          )}
+        </div>
+      </div>
+      
+      <ScrollArea className={compact ? "flex-1 max-h-40" : "flex-1 max-h-48"}>
+        <div className="p-2 space-y-1.5">
+          {bundle.items.map((item, index) => (
+            <BundleItemRow key={`${item.product.asahi_id}-${index}`} item={item} />
+          ))}
+        </div>
+      </ScrollArea>
+      
+      <div className="px-3 py-2 bg-muted/30 border-t border-card-border mt-auto">
+        <div className="flex items-center justify-between">
+          <div>
+            <p className="text-[10px] text-muted-foreground">合計</p>
+            <p className="text-sm font-bold">{formatPrice(bundle.total_price)}</p>
           </div>
         </div>
-        
-        <ScrollArea className="max-h-64">
-          <div className="p-3 space-y-2">
-            {bundle.items.map((item, index) => (
-              <BundleItemRow key={`${item.product.asahi_id}-${index}`} item={item} />
-            ))}
-          </div>
-        </ScrollArea>
-        
-        <div className="px-4 py-3 bg-muted/30 border-t border-card-border">
-          <div className="flex items-center justify-between">
-            <div>
-              <p className="text-sm text-muted-foreground">合計金額</p>
-              <p className="text-xl font-bold">{formatPrice(bundle.total_price)}</p>
-            </div>
-            {bundle.savings && bundle.savings > 0 && (
-              <Badge className="bg-green-500/10 text-green-600 border-green-500/20">
-                {formatPrice(bundle.savings)} お得
-              </Badge>
-            )}
-          </div>
-        </div>
-      </Card>
+      </div>
+    </Card>
+  );
+}
+
+interface BundleGridProps {
+  bundles: Bundle[];
+}
+
+export function BundleGrid({ bundles }: BundleGridProps) {
+  if (bundles.length === 0) return null;
+  
+  const gridCols = bundles.length === 1 
+    ? "grid-cols-1" 
+    : bundles.length === 2 
+      ? "grid-cols-1 sm:grid-cols-2" 
+      : "grid-cols-1 sm:grid-cols-2 lg:grid-cols-3";
+  
+  return (
+    <div 
+      className={`grid ${gridCols} gap-3 w-full animate-in fade-in zoom-in-95 duration-300`}
+      data-testid="bundle-grid"
+    >
+      {bundles.map((bundle) => (
+        <BundleCard key={bundle.id} bundle={bundle} compact={bundles.length > 1} />
+      ))}
     </div>
   );
 }

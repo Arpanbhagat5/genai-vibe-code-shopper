@@ -33,7 +33,7 @@ const SYSTEM_PROMPT = `あなたは「アサヒコンシェルジュ」です。
 2. 人数や規模を把握する
 3. 予算の目安を聞く
 4. 好みや制約（ノンアル希望、軽食も欲しいなど）を確認する
-5. 情報が揃ったら、適切な商品バンドルを提案する
+5. 情報が揃ったら、2〜3個のバンドル選択肢を提案する
 
 ## 重要な注意点
 - アルコール製品は20歳以上限定であることを忘れない
@@ -43,19 +43,32 @@ const SYSTEM_PROMPT = `あなたは「アサヒコンシェルジュ」です。
 
 ## 応答形式
 通常の会話では自然な日本語で応答してください。
-バンドルを提案する準備ができたら、応答の最後に以下のJSON形式でバンドル情報を含めてください：
+バンドルを提案する準備ができたら、2〜3個の選択肢を以下のJSON形式で応答の最後に含めてください。
+各バンドルには必ず異なるタグを付けてください：
 
-\`\`\`bundle
-{
-  "items": [
-    {"asahi_id": "商品ID", "quantity": 数量, "portal": "amazon|rakuten|lohaco"}
-  ],
-  "occasion": "利用シーン",
-  "total_budget": 予算（円）
-}
+【使用するタグ（必ずこの中から選ぶ）】
+- "コスパ最強" - 最も価格重視のオプション
+- "人気No.1" - バランスの取れた一番のおすすめ
+- "こだわりセット" - プレミアム・高品質志向
+- "大満足パック" - 量重視・大人数向け
+- "ヘルシー志向" - ノンアル・健康重視
+
+\`\`\`bundles
+[
+  {
+    "tag": "人気No.1",
+    "items": [{"asahi_id": "商品ID", "quantity": 数量, "portal": "amazon|rakuten|lohaco"}],
+    "occasion": "利用シーン"
+  },
+  {
+    "tag": "コスパ最強",
+    "items": [{"asahi_id": "商品ID", "quantity": 数量, "portal": "amazon|rakuten|lohaco"}],
+    "occasion": "利用シーン"
+  }
+]
 \`\`\`
 
-バンドルを提案する時は、なぜその組み合わせがおすすめなのか理由も説明してください。`;
+各バンドルについて簡潔に特徴を説明してください。`;
 
 interface BundleRequest {
   items: Array<{
@@ -64,52 +77,85 @@ interface BundleRequest {
     portal: "amazon" | "rakuten" | "lohaco";
   }>;
   occasion?: string;
+  tag?: string;
   total_budget?: number;
 }
 
-function extractBundle(content: string, products: Product[]): Bundle | undefined {
-  const bundleMatch = content.match(/```bundle\s*([\s\S]*?)\s*```/);
-  if (!bundleMatch) return undefined;
+function extractBundles(content: string, products: Product[]): Bundle[] {
+  const bundlesMatch = content.match(/```bundles\s*([\s\S]*?)\s*```/);
+  if (!bundlesMatch) {
+    const singleMatch = content.match(/```bundle\s*([\s\S]*?)\s*```/);
+    if (singleMatch) {
+      const bundle = parseSingleBundle(singleMatch[1], products);
+      return bundle ? [bundle] : [];
+    }
+    return [];
+  }
 
   try {
-    const bundleData: BundleRequest = JSON.parse(bundleMatch[1]);
-    const items: BundleItem[] = [];
-    let totalPrice = 0;
+    const bundlesData: BundleRequest[] = JSON.parse(bundlesMatch[1]);
+    const bundles: Bundle[] = [];
 
-    for (const item of bundleData.items) {
-      const product = products.find((p) => p.asahi_id === item.asahi_id);
-      if (!product) continue;
-
-      const offer = product.offers[item.portal];
-      if (!offer) continue;
-
-      const price = offer.price_jpy;
-      items.push({
-        product,
-        quantity: item.quantity,
-        portal: item.portal,
-        price,
-      });
-      totalPrice += price * item.quantity;
+    for (let i = 0; i < bundlesData.length; i++) {
+      const bundleData = bundlesData[i];
+      const bundle = parseBundleData(bundleData, products, i);
+      if (bundle) bundles.push(bundle);
     }
 
-    if (items.length === 0) return undefined;
-
-    return {
-      id: `bundle-${Date.now()}`,
-      items,
-      total_price: totalPrice,
-      occasion: bundleData.occasion,
-      savings: bundleData.total_budget ? Math.max(0, bundleData.total_budget - totalPrice) : undefined,
-    };
+    return bundles;
   } catch (error) {
-    console.error("Failed to parse bundle:", error);
+    console.error("Failed to parse bundles:", error);
+    return [];
+  }
+}
+
+function parseSingleBundle(jsonStr: string, products: Product[]): Bundle | undefined {
+  try {
+    const bundleData: BundleRequest = JSON.parse(jsonStr);
+    return parseBundleData(bundleData, products, 0);
+  } catch {
     return undefined;
   }
 }
 
+function parseBundleData(bundleData: BundleRequest, products: Product[], index: number): Bundle | undefined {
+  const items: BundleItem[] = [];
+  let totalPrice = 0;
+
+  for (const item of bundleData.items) {
+    const product = products.find((p) => p.asahi_id === item.asahi_id);
+    if (!product) continue;
+
+    const offer = product.offers[item.portal];
+    if (!offer) continue;
+
+    const price = offer.price_jpy;
+    items.push({
+      product,
+      quantity: item.quantity,
+      portal: item.portal,
+      price,
+    });
+    totalPrice += price * item.quantity;
+  }
+
+  if (items.length === 0) return undefined;
+
+  return {
+    id: `bundle-${Date.now()}-${index}`,
+    items,
+    total_price: totalPrice,
+    occasion: bundleData.occasion,
+    tag: bundleData.tag,
+    savings: undefined,
+  };
+}
+
 function cleanContentForDisplay(content: string): string {
-  return content.replace(/```bundle\s*[\s\S]*?\s*```/g, "").trim();
+  return content
+    .replace(/```bundles\s*[\s\S]*?\s*```/g, "")
+    .replace(/```bundle\s*[\s\S]*?\s*```/g, "")
+    .trim();
 }
 
 function buildProductContext(products: Product[]): string {
@@ -126,7 +172,7 @@ function buildProductContext(products: Product[]): string {
 export async function generateChatResponse(
   messages: Array<{ role: "user" | "assistant"; content: string }>,
   products: Product[]
-): Promise<{ content: string; bundle?: Bundle }> {
+): Promise<{ content: string; bundles: Bundle[] }> {
   const openai = getOpenAIClient();
   const productContext = buildProductContext(products);
   
@@ -153,19 +199,19 @@ ${productContext}
     const rawContent = response.choices[0].message.content || "";
     console.log("OpenAI raw response:", rawContent.substring(0, 200));
     
-    const bundle = extractBundle(rawContent, products);
+    const bundles = extractBundles(rawContent, products);
     const displayContent = cleanContentForDisplay(rawContent);
 
     if (!displayContent) {
       return {
         content: "申し訳ありません、一時的にエラーが発生しました。もう一度お試しください。",
-        bundle: undefined,
+        bundles: [],
       };
     }
 
     return {
       content: displayContent,
-      bundle,
+      bundles,
     };
   } catch (error) {
     console.error("OpenAI API error:", error);

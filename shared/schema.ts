@@ -41,6 +41,7 @@ export const bundleSchema = z.object({
   total_price: z.number(),
   savings: z.number().optional(),
   occasion: z.string().optional(),
+  tag: z.string().optional(),
 });
 
 export type Bundle = z.infer<typeof bundleSchema>;
@@ -52,6 +53,7 @@ export const chatMessageSchema = z.object({
   content: z.string(),
   timestamp: z.number(),
   bundle: bundleSchema.optional(),
+  bundles: z.array(bundleSchema).optional(),
 });
 
 export type ChatMessage = z.infer<typeof chatMessageSchema>;
