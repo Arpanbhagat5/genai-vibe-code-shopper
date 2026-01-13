@@ -32,7 +32,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
   };
   
   const handleKeyDown = (e: React.KeyboardEvent) => {
-    if (e.key === "Enter" && !e.shiftKey) {
+    if (e.key === "Enter" && (e.ctrlKey || e.metaKey)) {
       e.preventDefault();
       handleSubmit();
     }
@@ -73,7 +73,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
       </form>
       
       <p className="text-xs text-muted-foreground mt-2 text-center">
-        Shift + Enter で改行
+        Ctrl + Enter で送信
       </p>
     </div>
   );
