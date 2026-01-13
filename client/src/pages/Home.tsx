@@ -152,14 +152,14 @@ export default function Home() {
   
   return (
     <div className="h-screen flex flex-col bg-background" data-testid="page-home">
-      <header className="flex items-center justify-between px-4 py-3 border-b border-border bg-background/80 backdrop-blur-lg sticky top-0 z-40">
-        <div className="flex items-center gap-3">
-          <div className="w-10 h-10 rounded-full bg-primary/10 flex items-center justify-center">
-            <span className="text-lg font-bold text-primary">A</span>
+      <header className="flex items-center justify-between px-3 py-2 border-b border-border bg-background/80 backdrop-blur-lg sticky top-0 z-40">
+        <div className="flex items-center gap-2">
+          <div className="w-8 h-8 rounded-full bg-primary/10 flex items-center justify-center">
+            <span className="text-sm font-bold text-primary">A</span>
           </div>
           <div>
-            <h1 className="text-lg font-semibold">Asahi コンシェルジュ</h1>
-            <p className="text-xs text-muted-foreground">スマートショッピングアシスタント</p>
+            <h1 className="text-sm font-semibold">Asahi コンシェルジュ</h1>
+            <p className="text-[10px] text-muted-foreground">スマートショッピングアシスタント</p>
           </div>
         </div>
         
@@ -187,16 +187,16 @@ export default function Home() {
           <ScrollArea className="flex-1 p-4">
             <div className="max-w-3xl mx-auto space-y-4">
               {messages.length === 0 && (
-                <div className="text-center py-12 animate-in fade-in slide-in-from-bottom-4 duration-500">
-                  <div className="w-20 h-20 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-6">
-                    <MessageSquare className="w-10 h-10 text-primary" />
+                <div className="text-center py-8 animate-in fade-in slide-in-from-bottom-4 duration-500">
+                  <div className="w-14 h-14 rounded-full bg-primary/10 flex items-center justify-center mx-auto mb-4">
+                    <MessageSquare className="w-7 h-7 text-primary" />
                   </div>
-                  <h2 className="text-2xl font-bold mb-3">
+                  <h2 className="text-xl font-bold mb-2">
                     こんにちは！
                   </h2>
-                  <p className="text-muted-foreground max-w-md mx-auto mb-6">
+                  <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
                     アサヒコンシェルジュです。パーティーの準備、ビジネス用の在庫補充、ギフト選びなど、
-                    どんなことでもお気軽にご相談ください。最適な商品バンドルをご提案いたします。
+                    どんなことでもお気軽にご相談ください。
                   </p>
                   <div className="flex flex-wrap justify-center gap-2">
                     {useCaseChips.slice(0, 4).map((chip) => (
@@ -205,6 +205,7 @@ export default function Home() {
                         variant="outline"
                         size="sm"
                         onClick={() => handleChipSelect(chip)}
+                        className="text-xs"
                         data-testid={`quick-chip-${chip.id}`}
                       >
                         {chip.label_ja}

@@ -39,7 +39,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
   };
   
   return (
-    <div className="border-t border-border bg-background/80 backdrop-blur-lg p-4 animate-in fade-in slide-in-from-bottom-4 duration-300">
+    <div className="border-t border-border bg-background/80 backdrop-blur-lg p-3 animate-in fade-in slide-in-from-bottom-4 duration-300">
       <form onSubmit={handleSubmit} className="flex items-end gap-3">
         <div className="flex-1 relative">
           <Textarea
@@ -48,7 +48,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyDown}
             placeholder={placeholder || "メッセージを入力..."}
-            className="min-h-[52px] max-h-[150px] resize-none pr-4 text-base"
+            className="min-h-[44px] max-h-[120px] resize-none pr-4 text-sm"
             disabled={isLoading}
             data-testid="input-chat-message"
           />
