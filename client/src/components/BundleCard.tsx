@@ -1,8 +1,9 @@
-import { ExternalLink, ShoppingCart, Tag, Crown, Sparkles, TrendingUp, Heart, Leaf } from "lucide-react";
+import { ExternalLink, ShoppingCart, Tag, Crown, Sparkles, TrendingUp, Heart, Leaf, ShoppingBag } from "lucide-react";
 import { SiAmazon } from "react-icons/si";
 import type { Bundle, BundleItem } from "@shared/schema";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
 interface BundleCardProps {
@@ -59,6 +60,23 @@ function getPortalColors(portal: string) {
 function getPortalUrl(item: BundleItem): string | undefined {
   const offer = item.product.offers[item.portal];
   return offer?.url;
+}
+
+function generateAmazonCartUrl(items: BundleItem[]): string | null {
+  const amazonItems = items.filter(item => {
+    const offer = item.product.offers.amazon;
+    return offer?.asin;
+  });
+  
+  if (amazonItems.length === 0) return null;
+  
+  const params = amazonItems.map((item, index) => {
+    const asin = item.product.offers.amazon?.asin;
+    const idx = index + 1;
+    return `ASIN.${idx}=${asin}&Quantity.${idx}=${item.quantity}`;
+  }).join("&");
+  
+  return `https://www.amazon.co.jp/gp/aws/cart/add.html?${params}`;
 }
 
 function getTagIcon(tag: string) {
@@ -169,11 +187,25 @@ export function BundleCard({ bundle, compact = false }: BundleCardProps) {
       </ScrollArea>
       
       <div className="px-3 py-2 bg-muted/30 border-t border-card-border mt-auto">
-        <div className="flex items-center justify-between">
+        <div className="flex items-center justify-between gap-2">
           <div>
-            <p className="text-[10px] text-muted-foreground">合計</p>
+            <p className="text-[10px] text-muted-foreground">合計 ({bundle.items.length}点)</p>
             <p className="text-sm font-bold">{formatPrice(bundle.total_price)}</p>
           </div>
+          {generateAmazonCartUrl(bundle.items) && (
+            <a
+              href={generateAmazonCartUrl(bundle.items) || "#"}
+              target="_blank"
+              rel="noopener noreferrer"
+              data-testid={`button-amazon-cart-${bundle.id}`}
+            >
+              <Button size="sm" className="bg-[#FF9900] hover:bg-[#E88B00] text-white gap-1.5">
+                <SiAmazon className="w-3.5 h-3.5" />
+                <span className="text-xs">まとめて購入</span>
+                <ExternalLink className="w-3 h-3" />
+              </Button>
+            </a>
+          )}
         </div>
       </div>
     </Card>
