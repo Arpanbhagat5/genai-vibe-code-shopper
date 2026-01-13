@@ -288,8 +288,8 @@ export default function Home() {
       id: `order-${Date.now()}`,
       role: "assistant",
       content: language === "ja"
-        ? `ありがとうございます！ご注文が完了しました。\n\n${portalNames}で商品を手配し、${date}の${time}にお届けいたします。\n\n素敵なパーティーになりますように！他にご質問があればお気軽にどうぞ。`
-        : `Wonderful! Your order has been placed successfully.\n\nI've arranged the items through ${portals.length > 1 ? portals.length + " retailers" : portals[0]}, and they'll arrive on ${date} during the ${time} window.\n\nEnjoy your gathering! Let me know if there's anything else I can help with.`,
+        ? `ありがとうございます！ご注文が完了しました。\n\n${portalNames}で商品を手配し、${date}の${time}にお届けいたします。\n\n他にお探しのものはありますか？追加のおつまみや、次回のイベント用のストックなど、お気軽にご相談ください。`
+        : `Wonderful! Your order has been placed successfully.\n\nI've arranged the items through ${portals.length > 1 ? portals.length + " retailers" : portals[0]}, and they'll arrive on ${date} during the ${time} window.\n\nIs there anything else you're looking for? I can help with snacks, drinks for your next event, or building up your home stock.`,
       timestamp: Date.now(),
     };
     setMessages((prev) => [...prev, orderMessage]);
