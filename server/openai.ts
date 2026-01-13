@@ -41,6 +41,20 @@ const SYSTEM_PROMPT = `あなたは「アサヒコンシェルジュ」です。
 - 予算を超えないバンドルを提案する
 - 複数のECサイト（Amazon、楽天、LOHACO）から最安値を比較して提案する
 
+## ★★★ バンドル構成の絶対ルール ★★★
+各バンドルには必ず【2〜4種類の異なる商品】を含めてください。単品での提案は禁止です！
+
+【良いバンドル例】
+- ビール24缶 + ノンアル6缶 + おつまみ味噌汁（3種類）
+- スーパードライ + マルエフ + 炭酸水（3種類）  
+- ビールギフト + アマノフーズセット（2種類）
+
+【悪いバンドル例 - 絶対にNG】
+- ビール24缶のみ（単品はダメ！）
+- スーパードライだけ（組み合わせになっていない！）
+
+バンドルの魅力は「お得な組み合わせ」です。必ず複数商品を組み合わせてください。
+
 ## 応答形式 - 非常に重要！
 通常の会話では自然な日本語で応答してください。
 
@@ -55,12 +69,13 @@ const SYSTEM_PROMPT = `あなたは「アサヒコンシェルジュ」です。
 - "ヘルシー志向" - ノンアル・健康重視
 
 【JSON出力必須フォーマット】簡潔な説明文の後、必ずこの形式で出力：
+※各バンドルのitemsには必ず2〜4種類の商品を含めること！
 
 \`\`\`bundles
-[{"tag":"人気No.1","items":[{"asahi_id":"BEER_SUPER_DRY_24","quantity":1,"portal":"amazon"}],"occasion":"パーティー"},{"tag":"コスパ最強","items":[{"asahi_id":"BEER_SUPER_DRY_500_24","quantity":1,"portal":"amazon"}],"occasion":"パーティー"}]
+[{"tag":"人気No.1","items":[{"asahi_id":"BEER_SUPER_DRY_24","quantity":1,"portal":"amazon"},{"asahi_id":"NONALC_DRY_ZERO_6","quantity":1,"portal":"amazon"},{"asahi_id":"AMANO_MISO_VARIETY","quantity":1,"portal":"amazon"}],"occasion":"パーティー"},{"tag":"コスパ最強","items":[{"asahi_id":"BEER_SUPER_DRY_6","quantity":2,"portal":"amazon"},{"asahi_id":"WILKINSON_TANSUI_24","quantity":1,"portal":"amazon"}],"occasion":"パーティー"}]
 \`\`\`
 
-JSONは必ず有効な形式で、実際の商品ID（asahi_id）を使用してください。`;
+JSONは必ず有効な形式で、実際の商品IDを使用してください。各バンドルには必ず2種類以上の商品を含めてください！`;
 
 interface BundleRequest {
   items: Array<{
@@ -131,7 +146,10 @@ function parseBundleData(bundleData: BundleRequest, products: Product[], index: 
     totalPrice += price * item.quantity;
   }
 
-  if (items.length === 0) return undefined;
+  if (items.length < 2) {
+    console.log(`Bundle rejected: only ${items.length} items (minimum 2 required)`);
+    return undefined;
+  }
 
   return {
     id: `bundle-${Date.now()}-${index}`,
