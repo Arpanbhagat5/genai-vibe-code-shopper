@@ -111,23 +111,19 @@ export function OrderReceipt({ orderDetails }: OrderReceiptProps) {
               {language === "ja" ? "注文内容" : "Order Items"}
             </span>
           </div>
-          <div className="space-y-2">
+          <div className="space-y-1.5">
             {orderDetails.items.map((item, index) => (
               <div 
                 key={index}
-                className="flex items-center justify-between p-2 rounded-md bg-muted/50"
+                className="flex items-center gap-2 py-1.5 px-2 rounded-md bg-muted/50"
               >
-                <div className="flex-1">
-                  <p className="text-sm">{item.name}</p>
-                  <div className="flex items-center gap-2 mt-1">
-                    <Badge variant="outline" className={`text-[10px] ${getPortalColor(item.portal)}`}>
-                      {getPortalName(item.portal)}
-                    </Badge>
-                    {item.quantity > 1 && (
-                      <span className="text-xs text-muted-foreground">x{item.quantity}</span>
-                    )}
-                  </div>
-                </div>
+                <span className="text-sm flex-1 truncate">{item.name}</span>
+                {item.quantity > 1 && (
+                  <span className="text-xs text-muted-foreground">x{item.quantity}</span>
+                )}
+                <Badge variant="outline" className={`text-[9px] px-1.5 py-0 ${getPortalColor(item.portal)}`}>
+                  {getPortalName(item.portal)}
+                </Badge>
                 <span className="text-sm font-medium">{formatPrice(item.price * item.quantity)}</span>
               </div>
             ))}

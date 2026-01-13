@@ -258,8 +258,11 @@ export default function Home() {
     setMessages((prev) => [...prev, confirmMessage]);
   };
 
-  const handleDeliveryConfirm = (date: string, time: string) => {
+  const handleDeliveryConfirm = async (date: string, time: string) => {
     if (!selectedBundle) return;
+    
+    const delay = 3000 + Math.random() * 2000;
+    await new Promise(resolve => setTimeout(resolve, delay));
     
     const portals = Array.from(new Set(selectedBundle.items.map(item => item.portal)));
     const orderNumbers = portals.map(portal => ({
