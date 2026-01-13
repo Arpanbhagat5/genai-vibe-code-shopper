@@ -1,7 +1,7 @@
-import { useState } from "react";
+import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
-import { Send, Users, Wallet, Package, Sparkles } from "lucide-react";
+import { Send, Users, Wallet, Package, Sparkles, RefreshCw } from "lucide-react";
 
 interface ChipOption {
   value: string;
@@ -15,9 +15,17 @@ interface ChipGroup {
   options: ChipOption[];
 }
 
+export interface ChipSelections {
+  budget?: string;
+  headcount?: string;
+  preference?: string;
+}
+
 interface FollowUpChipsProps {
-  onSubmit: (message: string) => void;
+  onSubmit: (message: string, selections: ChipSelections) => void;
   isLoading?: boolean;
+  initialSelections?: ChipSelections;
+  isModifyMode?: boolean;
 }
 
 const chipGroups: ChipGroup[] = [
@@ -56,8 +64,23 @@ const chipGroups: ChipGroup[] = [
   },
 ];
 
-export function FollowUpChips({ onSubmit, isLoading }: FollowUpChipsProps) {
+export function FollowUpChips({ 
+  onSubmit, 
+  isLoading, 
+  initialSelections = {},
+  isModifyMode = false 
+}: FollowUpChipsProps) {
   const [selections, setSelections] = useState<Record<string, string>>({});
+
+  useEffect(() => {
+    if (initialSelections) {
+      const initial: Record<string, string> = {};
+      if (initialSelections.budget) initial.budget = initialSelections.budget;
+      if (initialSelections.headcount) initial.headcount = initialSelections.headcount;
+      if (initialSelections.preference) initial.preference = initialSelections.preference;
+      setSelections(initial);
+    }
+  }, [initialSelections]);
 
   const handleChipClick = (groupId: string, value: string) => {
     setSelections((prev) => {
@@ -101,9 +124,13 @@ export function FollowUpChips({ onSubmit, isLoading }: FollowUpChipsProps) {
     }
 
     if (parts.length > 0) {
-      const message = parts.join("、") + "でお願いします";
-      onSubmit(message);
-      setSelections({});
+      const prefix = isModifyMode ? "条件を変更します。" : "";
+      const message = prefix + parts.join("、") + "でお願いします";
+      onSubmit(message, {
+        budget: selections.budget,
+        headcount: selections.headcount,
+        preference: selections.preference,
+      });
     }
   };
 
@@ -112,8 +139,17 @@ export function FollowUpChips({ onSubmit, isLoading }: FollowUpChipsProps) {
   return (
     <div className="space-y-3 p-3 bg-accent/30 rounded-lg border border-border">
       <div className="flex items-center gap-2 text-xs text-muted-foreground">
-        <Sparkles className="w-3 h-3" />
-        <span>条件を選んでください（複数選択可）</span>
+        {isModifyMode ? (
+          <>
+            <RefreshCw className="w-3 h-3" />
+            <span>条件を変更してください</span>
+          </>
+        ) : (
+          <>
+            <Sparkles className="w-3 h-3" />
+            <span>条件を選んでください（複数選択可）</span>
+          </>
+        )}
       </div>
 
       {chipGroups.map((group) => (
@@ -153,8 +189,29 @@ export function FollowUpChips({ onSubmit, isLoading }: FollowUpChipsProps) {
         data-testid="button-submit-conditions"
       >
         <Send className="w-3.5 h-3.5 mr-2" />
-        この条件で探す
+        {isModifyMode ? "この条件で再検索" : "この条件で探す"}
       </Button>
     </div>
+  );
+}
+
+interface ModifyConditionsButtonProps {
+  onClick: () => void;
+  disabled?: boolean;
+}
+
+export function ModifyConditionsButton({ onClick, disabled }: ModifyConditionsButtonProps) {
+  return (
+    <Button
+      variant="outline"
+      size="sm"
+      onClick={onClick}
+      disabled={disabled}
+      className="text-xs"
+      data-testid="button-modify-conditions"
+    >
+      <RefreshCw className="w-3 h-3 mr-1.5" />
+      条件を変更
+    </Button>
   );
 }

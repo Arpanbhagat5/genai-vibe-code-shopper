@@ -8,7 +8,7 @@ import { ChatMessage, TypingIndicator } from "@/components/ChatMessage";
 import { ChatInput } from "@/components/ChatInput";
 import { DynamicContentPanel } from "@/components/DynamicContentPanel";
 import { ThemeToggle } from "@/components/ThemeToggle";
-import { FollowUpChips } from "@/components/FollowUpChips";
+import { FollowUpChips, ModifyConditionsButton, type ChipSelections } from "@/components/FollowUpChips";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -30,6 +30,9 @@ export default function Home() {
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
   const [showFollowUpChips, setShowFollowUpChips] = useState(false);
+  const [isModifyMode, setIsModifyMode] = useState(false);
+  const [lastSelections, setLastSelections] = useState<ChipSelections>({});
+  const [hasReceivedBundles, setHasReceivedBundles] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -116,8 +119,11 @@ export default function Home() {
         
         if (hasBundles) {
           setShowFollowUpChips(false);
+          setIsModifyMode(false);
+          setHasReceivedBundles(true);
         } else if (isAskingFollowUp) {
           setShowFollowUpChips(true);
+          setHasReceivedBundles(false);
         }
       }
     },
@@ -147,7 +153,18 @@ export default function Home() {
     if (sessionId) {
       chatMutation.mutate(message);
       setShowFollowUpChips(false);
+      setIsModifyMode(false);
     }
+  };
+
+  const handleChipSubmit = (message: string, selections: ChipSelections) => {
+    setLastSelections(selections);
+    handleSendMessage(message);
+  };
+
+  const handleModifyConditions = () => {
+    setIsModifyMode(true);
+    setShowFollowUpChips(true);
   };
   
   const handleChipSelect = (chip: UseCaseChip) => {
@@ -244,8 +261,19 @@ export default function Home() {
               {showFollowUpChips && !chatMutation.isPending && (
                 <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
                   <FollowUpChips
-                    onSubmit={handleSendMessage}
+                    onSubmit={handleChipSubmit}
                     isLoading={chatMutation.isPending}
+                    initialSelections={isModifyMode ? lastSelections : {}}
+                    isModifyMode={isModifyMode}
+                  />
+                </div>
+              )}
+              
+              {hasReceivedBundles && !showFollowUpChips && !chatMutation.isPending && (
+                <div className="flex justify-center animate-in fade-in duration-300">
+                  <ModifyConditionsButton
+                    onClick={handleModifyConditions}
+                    disabled={chatMutation.isPending}
                   />
                 </div>
               )}
