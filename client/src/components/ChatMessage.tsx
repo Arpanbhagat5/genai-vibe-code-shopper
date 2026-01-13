@@ -1,9 +1,10 @@
 import { Bot, User } from "lucide-react";
-import type { ChatMessage as ChatMessageType } from "@shared/schema";
+import type { ChatMessage as ChatMessageType, Bundle } from "@shared/schema";
 import { BundleCard, BundleGrid } from "./BundleCard";
 
 interface ChatMessageProps {
   message: ChatMessageType;
+  onBundleSelect?: (bundle: Bundle) => void;
 }
 
 function renderMarkdown(text: string): string {
@@ -18,7 +19,7 @@ function renderMarkdown(text: string): string {
     .replace(/\n/g, '<br/>');
 }
 
-export function ChatMessage({ message }: ChatMessageProps) {
+export function ChatMessage({ message, onBundleSelect }: ChatMessageProps) {
   const isUser = message.role === "user";
   const hasBundles = message.bundles && message.bundles.length > 0;
   const hasSingleBundle = message.bundle && !hasBundles;
@@ -63,12 +64,12 @@ export function ChatMessage({ message }: ChatMessageProps) {
         </div>
         
         {hasBundles && (
-          <BundleGrid bundles={message.bundles!} />
+          <BundleGrid bundles={message.bundles!} onBundleSelect={onBundleSelect} />
         )}
         
         {hasSingleBundle && (
           <div className="w-full max-w-sm">
-            <BundleCard bundle={message.bundle!} />
+            <BundleCard bundle={message.bundle!} onSelect={onBundleSelect} />
           </div>
         )}
       </div>

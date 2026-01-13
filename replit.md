@@ -1,16 +1,19 @@
-# Asahi コンシェルジュ - Shopping Assistant
+# Agentic Shopping Concierge - Demo
 
 ## Overview
-An AI-powered bilingual shopping assistant for Asahi Group products. The application provides intelligent product bundle recommendations through conversational Japanese interface, targeting both B2C and B2B markets.
+An AI-powered agentic shopping assistant demo showcasing intelligent commerce capabilities, using Asahi Group products as the compelling use case. The system demonstrates end-to-end agentic shopping flow from conversational needs discovery through bundle recommendations to mock order placement.
 
 ## Current State
-MVP complete with all core features implemented:
-- Age verification modal (20+ for alcohol in Japan)
+Full agentic commerce demo with complete ordering flow:
+- Contextual age verification (triggers only when user mentions alcohol-related keywords)
 - Conversational AI chat with OpenAI GPT-5 integration
 - Split-screen layout: chat interface (60%) + dynamic content panel (40%)
 - Product catalog with 18 Asahi products (beer, non-alcoholic, Amano Foods)
 - Bundle recommendation with multi-portal pricing (Amazon, Rakuten, LOHACO)
-- Dark/light theme toggle
+- **Bundle selection flow**: User clicks bundle → Delivery scheduling → Order placement
+- **DeliveryFlow component**: Date and time slot selection for delivery
+- **OrderReceipt component**: Shows order confirmation with multi-portal order numbers
+- Dark/light theme toggle with bilingual UI switching (Japanese/English)
 - Responsive design for mobile/tablet/desktop
 
 ## Tech Stack
@@ -31,6 +34,8 @@ MVP complete with all core features implemented:
 │   │   ├── DynamicContentPanel.tsx
 │   │   ├── ProductShowcase.tsx
 │   │   ├── ThemeToggle.tsx
+│   │   ├── DeliveryFlow.tsx      # Delivery date/time selection
+│   │   ├── OrderReceipt.tsx      # Order confirmation display
 │   │   └── UseCaseChips.tsx
 │   ├── pages/
 │   │   └── Home.tsx         # Main application page
@@ -54,18 +59,29 @@ MVP complete with all core features implemented:
 - `POST /api/chat` - Send message and get AI response
 
 ## Key Features
-1. **Asahi Concierge Persona**: Knowledgeable shopping assistant for Asahi products
-2. **Use Case Support**: 
+1. **Agentic Shopping Flow**: End-to-end ordering from conversation to order placement
+2. **Contextual Age Verification**: Triggers only when alcohol-related keywords detected
+3. **Use Case Support**: 
    - Personal: Home party, BBQ, gifts, home stock
    - Business: Restaurant/bar restocking, office pantry, event catering
-3. **Budget-Aware Recommendations**: AI respects budget constraints
-4. **Price Comparison**: Shows best prices across Amazon, Rakuten, LOHACO
-5. **Bundle Cards**: Visual product bundles with images and purchase links
+4. **Budget-Aware Recommendations**: AI respects budget constraints
+5. **Price Comparison**: Shows best prices across Amazon, Rakuten, LOHACO
+6. **Bundle Selection**: Click bundle to enter ordering flow
+7. **Delivery Scheduling**: Select date and time slot for delivery
+8. **Order Confirmation**: Multi-portal order numbers with receipt display
+9. **Bilingual UI**: Complete Japanese/English language switching
 
 ## Environment Variables
 - `OPENAI_API_KEY` - Required for AI chat functionality
 
 ## Recent Changes
+- January 13, 2026: Complete ordering flow implementation
+  - Added BundleCard selection with "このセットを選ぶ" button
+  - Created DeliveryFlow component for date/time slot selection
+  - Created OrderReceipt component with multi-portal order confirmation
+  - Mock order placement generates unique order numbers per portal
+  - Contextual age verification based on alcohol keyword detection
+
 - January 13, 2026: Add-to-cart & link fixes
   - Amazon cart button now only shows when ALL items in bundle have ASINs (prevents partial cart additions)
   - Updated 6 key products with stable Rakuten/LOHACO product URLs (replaced volatile search URLs)

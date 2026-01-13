@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, MessageSquare, ShoppingBag, RotateCcw } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
-import type { ChatMessage as ChatMessageType, Product } from "@shared/schema";
+import type { ChatMessage as ChatMessageType, Product, Bundle } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { AgeVerificationModal } from "@/components/AgeVerificationModal";
 import { ChatMessage, TypingIndicator } from "@/components/ChatMessage";
@@ -10,6 +10,8 @@ import { DynamicContentPanel } from "@/components/DynamicContentPanel";
 import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { FollowUpChips, ModifyConditionsButton, type ChipSelections } from "@/components/FollowUpChips";
+import { DeliveryFlow } from "@/components/DeliveryFlow";
+import { OrderReceipt } from "@/components/OrderReceipt";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useLanguageContext } from "@/hooks/useLanguage";
@@ -24,7 +26,7 @@ interface UseCaseChip {
 
 export default function Home() {
   const { t, language } = useLanguageContext();
-  const [showAgeModal, setShowAgeModal] = useState(true);
+  const [showAgeModal, setShowAgeModal] = useState(false);
   const [ageVerified, setAgeVerified] = useState(false);
   const [sessionId, setSessionId] = useState<string>("");
   const [messages, setMessages] = useState<ChatMessageType[]>([]);
@@ -36,12 +38,22 @@ export default function Home() {
   const [isModifyMode, setIsModifyMode] = useState(false);
   const [lastSelections, setLastSelections] = useState<ChipSelections>({});
   const [hasReceivedBundles, setHasReceivedBundles] = useState(false);
+  const [pendingAlcoholMessage, setPendingAlcoholMessage] = useState<string | null>(null);
+  const [selectedBundle, setSelectedBundle] = useState<Bundle | null>(null);
+  const [showDeliveryFlow, setShowDeliveryFlow] = useState(false);
+  const [orderPlaced, setOrderPlaced] = useState(false);
+  const [orderDetails, setOrderDetails] = useState<{
+    orderNumbers: { portal: string; orderNumber: string }[];
+    items: { name: string; portal: string; price: number; quantity: number }[];
+    totalPrice: number;
+    deliveryDate: string;
+    deliveryTime: string;
+  } | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
     const stored = localStorage.getItem("ageVerified");
     if (stored === "true") {
-      setShowAgeModal(false);
       setAgeVerified(true);
     }
   }, []);
@@ -56,10 +68,8 @@ export default function Home() {
   }, []);
   
   useEffect(() => {
-    if (ageVerified) {
-      initializeSession();
-    }
-  }, [ageVerified]);
+    initializeSession();
+  }, []);
   
   useEffect(() => {
     scrollToBottom();
@@ -147,24 +157,55 @@ export default function Home() {
     setShowAgeModal(false);
     setAgeVerified(true);
     localStorage.setItem("ageVerified", "true");
+    if (pendingAlcoholMessage) {
+      chatMutation.mutate(pendingAlcoholMessage);
+      setPendingAlcoholMessage(null);
+    }
   };
   
   const handleAgeReject = () => {
-    window.location.href = "https://www.google.com";
+    setShowAgeModal(false);
+    setPendingAlcoholMessage(null);
+    const rejectMessage: ChatMessageType = {
+      id: `system-${Date.now()}`,
+      role: "assistant",
+      content: language === "ja" 
+        ? "申し訳ございませんが、アルコール製品のご案内は20歳以上の方に限らせていただいております。ノンアルコール飲料や食品のご案内は引き続き可能です。"
+        : "We're sorry, but alcohol product recommendations are only available to those 20 years or older. We can still assist you with non-alcoholic beverages and food items.",
+      timestamp: Date.now(),
+    };
+    setMessages((prev) => [...prev, rejectMessage]);
   };
   
-  const handleResetAgeVerification = () => {
-    localStorage.removeItem("ageVerified");
-    setShowAgeModal(true);
-    setAgeVerified(false);
+  const handleResetSession = () => {
+    localStorage.clear();
+    window.location.reload();
+  };
+  
+  const containsAlcoholKeywords = (message: string): boolean => {
+    const alcoholKeywords = [
+      "ビール", "beer", "酒", "sake", "アルコール", "alcohol",
+      "スーパードライ", "super dry", "マルエフ", "生ジョッキ缶",
+      "ワイン", "wine", "ウイスキー", "whiskey", "焼酎", "日本酒",
+      "飲み会", "パーティー", "party", "乾杯", "居酒屋", "バー",
+      "晩酌", "宴会", "忘年会", "新年会", "歓迎会", "送別会"
+    ];
+    const lowerMessage = message.toLowerCase();
+    return alcoholKeywords.some(keyword => lowerMessage.includes(keyword.toLowerCase()));
   };
   
   const handleSendMessage = (message: string) => {
-    if (sessionId) {
-      chatMutation.mutate(message);
-      setShowFollowUpChips(false);
-      setIsModifyMode(false);
+    if (!sessionId) return;
+    
+    if (!ageVerified && containsAlcoholKeywords(message)) {
+      setPendingAlcoholMessage(message);
+      setShowAgeModal(true);
+      return;
     }
+    
+    chatMutation.mutate(message);
+    setShowFollowUpChips(false);
+    setIsModifyMode(false);
   };
 
   const handleChipSubmit = (message: string, selections: ChipSelections) => {
@@ -191,17 +232,61 @@ export default function Home() {
       setIsPanelOpen(false);
     }
   };
-  
-  if (!ageVerified) {
-    return (
-      <AgeVerificationModal
-        isOpen={showAgeModal}
-        onConfirm={handleAgeConfirm}
-        onReject={handleAgeReject}
-      />
-    );
-  }
-  
+
+  const handleBundleSelect = (bundle: Bundle) => {
+    setSelectedBundle(bundle);
+    setShowDeliveryFlow(true);
+    setHasReceivedBundles(false);
+    
+    const confirmMessage: ChatMessageType = {
+      id: `system-bundle-${Date.now()}`,
+      role: "assistant",
+      content: language === "ja"
+        ? `「${bundle.tag || "おすすめセット"}」を選択されました。配送日時を選択してください。`
+        : `You've selected "${bundle.tag || "Recommended Bundle"}". Please choose your delivery date and time.`,
+      timestamp: Date.now(),
+    };
+    setMessages((prev) => [...prev, confirmMessage]);
+  };
+
+  const handleDeliveryConfirm = (date: string, time: string) => {
+    if (!selectedBundle) return;
+    
+    const portals = [...new Set(selectedBundle.items.map(item => item.portal))];
+    const orderNumbers = portals.map(portal => ({
+      portal,
+      orderNumber: `${portal.toUpperCase()}-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
+    }));
+    
+    const items = selectedBundle.items.map(item => ({
+      name: item.product.name_ja,
+      portal: item.portal,
+      price: item.price,
+      quantity: item.quantity,
+    }));
+    
+    setOrderDetails({
+      orderNumbers,
+      items,
+      totalPrice: selectedBundle.total_price,
+      deliveryDate: date,
+      deliveryTime: time,
+    });
+    
+    setOrderPlaced(true);
+    setShowDeliveryFlow(false);
+    
+    const orderMessage: ChatMessageType = {
+      id: `order-${Date.now()}`,
+      role: "assistant",
+      content: language === "ja"
+        ? `ご注文ありがとうございます！${portals.length > 1 ? `${portals.length}つのECサイト` : portals[0]}で注文を承りました。\n\n配送予定: ${date} ${time}`
+        : `Thank you for your order! Order placed on ${portals.length > 1 ? `${portals.length} e-commerce sites` : portals[0]}.\n\nDelivery scheduled: ${date} ${time}`,
+      timestamp: Date.now(),
+    };
+    setMessages((prev) => [...prev, orderMessage]);
+  };
+    
   return (
     <div className="h-screen flex flex-col bg-background" data-testid="page-home">
       <header className="flex items-center justify-between px-3 py-2 border-b border-border bg-background/80 backdrop-blur-lg sticky top-0 z-40">
@@ -219,8 +304,8 @@ export default function Home() {
           <Button
             variant="ghost"
             size="icon"
-            onClick={handleResetAgeVerification}
-            title={t("reset.age")}
+            onClick={handleResetSession}
+            title={t("reset.session")}
             data-testid="button-reset-age"
           >
             <RotateCcw className="w-4 h-4" />
@@ -277,7 +362,11 @@ export default function Home() {
               )}
               
               {messages.map((message) => (
-                <ChatMessage key={message.id} message={message} />
+                <ChatMessage 
+                  key={message.id} 
+                  message={message} 
+                  onBundleSelect={!showDeliveryFlow && !orderPlaced ? handleBundleSelect : undefined}
+                />
               ))}
               
               {chatMutation.isPending && <TypingIndicator />}
@@ -293,13 +382,30 @@ export default function Home() {
                 </div>
               )}
               
-              {hasReceivedBundles && !showFollowUpChips && !chatMutation.isPending && (
+              {hasReceivedBundles && !showFollowUpChips && !chatMutation.isPending && !showDeliveryFlow && !orderPlaced && (
                 <div className="flex justify-center animate-in fade-in duration-300">
                   <ModifyConditionsButton
                     onClick={handleModifyConditions}
                     disabled={chatMutation.isPending}
                   />
                 </div>
+              )}
+              
+              {showDeliveryFlow && selectedBundle && (
+                <DeliveryFlow
+                  onConfirm={(date, time) => {
+                    handleDeliveryConfirm(date, time);
+                  }}
+                  onCancel={() => {
+                    setShowDeliveryFlow(false);
+                    setSelectedBundle(null);
+                    setHasReceivedBundles(true);
+                  }}
+                />
+              )}
+              
+              {orderPlaced && orderDetails && (
+                <OrderReceipt orderDetails={orderDetails} />
               )}
               
               <div ref={messagesEndRef} />
@@ -338,6 +444,12 @@ export default function Home() {
           </>
         )}
       </div>
+      
+      <AgeVerificationModal
+        isOpen={showAgeModal}
+        onConfirm={handleAgeConfirm}
+        onReject={handleAgeReject}
+      />
     </div>
   );
 }
