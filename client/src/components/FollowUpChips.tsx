@@ -27,8 +27,6 @@ interface FollowUpChipsProps {
   isLoading?: boolean;
   initialSelections?: ChipSelections;
   isModifyMode?: boolean;
-  visibleGroups?: ("budget" | "headcount" | "preference")[];
-  clearSelections?: boolean;
 }
 
 const chipGroupsData = [
@@ -71,13 +69,10 @@ export function FollowUpChips({
   onSubmit, 
   isLoading, 
   initialSelections = {},
-  isModifyMode = false,
-  visibleGroups,
-  clearSelections = false
+  isModifyMode = false 
 }: FollowUpChipsProps) {
   const { t } = useLanguageContext();
   const [selections, setSelections] = useState<Record<string, string>>(() => {
-    if (clearSelections) return {};
     const initial: Record<string, string> = {};
     if (initialSelections.budget) initial.budget = initialSelections.budget;
     if (initialSelections.headcount) initial.headcount = initialSelections.headcount;
@@ -86,20 +81,14 @@ export function FollowUpChips({
   });
 
   useEffect(() => {
-    if (clearSelections) {
-      setSelections({});
-    } else if (isModifyMode && initialSelections) {
+    if (isModifyMode && initialSelections) {
       const initial: Record<string, string> = {};
       if (initialSelections.budget) initial.budget = initialSelections.budget;
       if (initialSelections.headcount) initial.headcount = initialSelections.headcount;
       if (initialSelections.preference) initial.preference = initialSelections.preference;
       setSelections(initial);
     }
-  }, [isModifyMode, clearSelections, initialSelections.budget, initialSelections.headcount, initialSelections.preference]);
-  
-  const filteredGroups = visibleGroups 
-    ? chipGroupsData.filter(g => visibleGroups.includes(g.id as "budget" | "headcount" | "preference"))
-    : chipGroupsData;
+  }, [isModifyMode, initialSelections.budget, initialSelections.headcount, initialSelections.preference]);
 
   const handleChipClick = (groupId: string, value: string) => {
     setSelections((prev) => {
@@ -170,7 +159,7 @@ export function FollowUpChips({
         )}
       </div>
 
-      {filteredGroups.map((group) => (
+      {chipGroupsData.map((group) => (
         <div key={group.id} className="space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             {group.icon}
