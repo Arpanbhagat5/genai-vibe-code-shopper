@@ -65,22 +65,19 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
   
   return (
     <Card
-      className="overflow-hidden border-primary/30 ring-2 ring-primary/20"
+      className="overflow-hidden border-amber-500/30 ring-2 ring-amber-500/20"
       onMouseEnter={() => setIsPaused(true)}
       onMouseLeave={() => setIsPaused(false)}
       data-testid="product-showcase"
     >
-      <div className="bg-gradient-to-r from-primary/20 via-primary/15 to-accent/20 px-4 py-2 border-b border-primary/20">
+      <div className="bg-gradient-to-r from-amber-500/20 via-orange-500/15 to-yellow-500/20 px-4 py-2 border-b border-amber-500/20">
         <div className="flex items-center gap-2">
-          <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium">{t("showcase.title")}</span>
+          <Sparkles className="w-4 h-4 text-amber-600 dark:text-amber-400" />
+          <span className="text-sm font-medium text-amber-700 dark:text-amber-300">{t("showcase.title")}</span>
         </div>
       </div>
       
       <div className="relative">
-        <Badge className="absolute top-2 right-2 bg-primary text-primary-foreground text-[9px] px-1.5 py-0 z-10">
-          {language === "ja" ? "注目" : "Featured"}
-        </Badge>
         {productUrl ? (
           <a
             href={productUrl}
