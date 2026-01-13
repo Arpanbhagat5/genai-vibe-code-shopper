@@ -86,7 +86,7 @@ export default function Home() {
         session_id: sessionId,
         message,
       });
-      return response;
+      return response.json();
     },
     onMutate: async (message) => {
       const userMessage: ChatMessageType = {
