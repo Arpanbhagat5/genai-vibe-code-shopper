@@ -70,17 +70,17 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
       onMouseLeave={() => setIsPaused(false)}
       data-testid="product-showcase"
     >
-      <div className="bg-gradient-to-r from-primary/20 via-primary/15 to-accent/20 px-4 py-2 border-b border-primary/20 relative">
+      <div className="bg-gradient-to-r from-primary/20 via-primary/15 to-accent/20 px-4 py-2 border-b border-primary/20">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-primary" />
           <span className="text-sm font-medium">{t("showcase.title")}</span>
         </div>
-        <Badge className="absolute top-1.5 right-2 bg-primary text-primary-foreground text-[9px] px-1.5 py-0">
-          {language === "ja" ? "注目" : "Featured"}
-        </Badge>
       </div>
       
       <div className="relative">
+        <Badge className="absolute top-2 right-2 bg-primary text-primary-foreground text-[9px] px-1.5 py-0 z-10">
+          {language === "ja" ? "注目" : "Featured"}
+        </Badge>
         {productUrl ? (
           <a
             href={productUrl}
