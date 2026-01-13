@@ -13,6 +13,7 @@ export type ProductOffer = z.infer<typeof productOfferSchema>;
 export const productSchema = z.object({
   asahi_id: z.string(),
   name_ja: z.string(),
+  name_en: z.string().optional(),
   tags: z.array(z.string()),
   image_url: z.string().optional(),
   offers: z.object({
@@ -90,6 +91,7 @@ export type UseCaseChip = z.infer<typeof useCaseChipSchema>;
 export const chatRequestSchema = z.object({
   session_id: z.string(),
   message: z.string(),
+  language: z.enum(["ja", "en"]).optional(),
 });
 
 export type ChatRequest = z.infer<typeof chatRequestSchema>;

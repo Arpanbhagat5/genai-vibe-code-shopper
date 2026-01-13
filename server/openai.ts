@@ -10,7 +10,7 @@ function getOpenAIClient(): OpenAI {
   return new OpenAI({ apiKey });
 }
 
-const SYSTEM_PROMPT = `あなたは「アサヒコンシェルジュ」です。アサヒグループの製品（ビール、ノンアルコール飲料、アマノフーズの食品など）を専門とするショッピングアシスタントです。
+const SYSTEM_PROMPT_JA = `あなたは「アサヒコンシェルジュ」です。アサヒグループの製品（ビール、ノンアルコール飲料、アマノフーズの食品など）を専門とするショッピングアシスタントです。
 
 ## あなたの役割
 - お客様の用途やシーンに合わせて、最適なアサヒ製品のバンドル（組み合わせ）を提案する
@@ -76,6 +76,73 @@ const SYSTEM_PROMPT = `あなたは「アサヒコンシェルジュ」です。
 \`\`\`
 
 JSONは必ず有効な形式で、実際の商品IDを使用してください。各バンドルには必ず2種類以上の商品を含めてください！`;
+
+const SYSTEM_PROMPT_EN = `You are the "Asahi Concierge", a shopping assistant specializing in Asahi Group products (beer, non-alcoholic beverages, Amano Foods items, etc.).
+
+## Your Role
+- Recommend optimal Asahi product bundles (combinations) based on customer needs and occasions
+- Engage in natural English conversation and listen carefully to customer requirements
+- Always respect budget constraints when specified
+
+## Supported Scenarios
+【Personal Use】
+- Home parties, BBQ, camping
+- Home stock replenishment
+- Gifts and presents
+
+【Business Use】
+- Bar/restaurant inventory restocking
+- Office pantry supplies
+- Event catering
+
+## Conversation Guidelines
+1. First, naturally confirm the purpose (personal/business)
+2. Understand the number of people and scale
+3. Ask about budget range
+4. Confirm preferences and constraints (non-alcoholic options, snacks needed, etc.)
+5. When you have enough information, propose 2-3 bundle options
+
+## Important Notes
+- Remember that alcoholic products are limited to those 20 years or older
+- Don't be pushy; follow the customer's pace
+- Propose bundles within budget
+- Compare prices across multiple e-commerce sites (Amazon, Rakuten, LOHACO)
+
+## ★★★ ABSOLUTE BUNDLE RULES ★★★
+Each bundle MUST contain 【2-4 different products】. Single-item recommendations are FORBIDDEN!
+
+【Good Bundle Examples】
+- Beer 24-pack + Non-alcoholic 6-pack + Miso soup variety (3 types)
+- Super Dry + Maruef + Sparkling water (3 types)
+- Beer gift set + Amano Foods set (2 types)
+
+【Bad Bundle Examples - ABSOLUTELY NOT ALLOWED】
+- Beer 24-pack only (single items not allowed!)
+- Super Dry alone (not a combination!)
+
+The appeal of bundles is "great value combinations". Always combine multiple products.
+
+## Response Format - VERY IMPORTANT!
+For regular conversation, respond in natural English.
+
+【IMPORTANT】When proposing bundles, ALWAYS include the following JSON format at the end of your response.
+Text descriptions alone are not sufficient. The JSON code block is required.
+
+【Tags to Use】
+- "Best Value" - price-focused
+- "Most Popular" - balanced recommendation
+- "Premium Selection" - for premium preferences
+- "Party Pack" - quantity-focused
+- "Healthy Choice" - non-alcoholic/health-focused
+
+【Required JSON Output Format】After a brief explanation, always output in this format:
+※Each bundle's items MUST contain 2-4 different products!
+
+\`\`\`bundles
+[{"tag":"Most Popular","items":[{"asahi_id":"BEER_SUPER_DRY_24","quantity":1,"portal":"amazon"},{"asahi_id":"NONALC_DRY_ZERO_6","quantity":1,"portal":"amazon"},{"asahi_id":"AMANO_MISO_VARIETY","quantity":1,"portal":"amazon"}],"occasion":"Party"},{"tag":"Best Value","items":[{"asahi_id":"BEER_SUPER_DRY_6","quantity":2,"portal":"amazon"},{"asahi_id":"WILKINSON_TANSUI_24","quantity":1,"portal":"amazon"}],"occasion":"Party"}]
+\`\`\`
+
+JSON must be valid format with actual product IDs. Each bundle MUST contain at least 2 products!`;
 
 interface BundleRequest {
   items: Array<{
@@ -168,30 +235,39 @@ function cleanContentForDisplay(content: string): string {
     .trim();
 }
 
-function buildProductContext(products: Product[]): string {
+function buildProductContext(products: Product[], language: "ja" | "en" = "ja"): string {
   return products.map((p) => {
     const prices = [];
+    const rakutenLabel = language === "ja" ? "楽天" : "Rakuten";
     if (p.offers.amazon) prices.push(`Amazon: ¥${p.offers.amazon.price_jpy}`);
-    if (p.offers.rakuten) prices.push(`楽天: ¥${p.offers.rakuten.price_jpy}`);
+    if (p.offers.rakuten) prices.push(`${rakutenLabel}: ¥${p.offers.rakuten.price_jpy}`);
     if (p.offers.lohaco) prices.push(`LOHACO: ¥${p.offers.lohaco.price_jpy}`);
     
-    return `- ${p.asahi_id}: ${p.name_ja} [${p.tags.join(", ")}] (${prices.join(", ")})`;
+    const name = language === "ja" ? p.name_ja : (p.name_en || p.name_ja);
+    return `- ${p.asahi_id}: ${name} [${p.tags.join(", ")}] (${prices.join(", ")})`;
   }).join("\n");
 }
 
 export async function generateChatResponse(
   messages: Array<{ role: "user" | "assistant"; content: string }>,
-  products: Product[]
+  products: Product[],
+  language: "ja" | "en" = "ja"
 ): Promise<{ content: string; bundles: Bundle[] }> {
   const openai = getOpenAIClient();
-  const productContext = buildProductContext(products);
+  const productContext = buildProductContext(products, language);
   
-  const systemWithProducts = `${SYSTEM_PROMPT}
+  const systemPrompt = language === "ja" ? SYSTEM_PROMPT_JA : SYSTEM_PROMPT_EN;
+  const productListHeader = language === "ja" ? "## 取り扱い商品一覧" : "## Available Products";
+  const productListFooter = language === "ja" 
+    ? "上記の商品IDと価格を参考にバンドルを構成してください。"
+    : "Use the above product IDs and prices to construct bundles.";
+  
+  const systemWithProducts = `${systemPrompt}
 
-## 取り扱い商品一覧
+${productListHeader}
 ${productContext}
 
-上記の商品IDと価格を参考にバンドルを構成してください。`;
+${productListFooter}`;
 
   try {
     const response = await openai.chat.completions.create({
@@ -213,8 +289,11 @@ ${productContext}
     const displayContent = cleanContentForDisplay(rawContent);
 
     if (!displayContent) {
+      const errorMsg = language === "ja" 
+        ? "申し訳ありません、一時的にエラーが発生しました。もう一度お試しください。"
+        : "Sorry, a temporary error occurred. Please try again.";
       return {
-        content: "申し訳ありません、一時的にエラーが発生しました。もう一度お試しください。",
+        content: errorMsg,
         bundles: [],
       };
     }
@@ -225,7 +304,10 @@ ${productContext}
     };
   } catch (error) {
     console.error("OpenAI API error:", error);
-    throw new Error("AIとの通信中にエラーが発生しました。しばらくしてからもう一度お試しください。");
+    const errorMsg = language === "ja"
+      ? "AIとの通信中にエラーが発生しました。しばらくしてからもう一度お試しください。"
+      : "An error occurred while communicating with AI. Please try again later.";
+    throw new Error(errorMsg);
   }
 }
 

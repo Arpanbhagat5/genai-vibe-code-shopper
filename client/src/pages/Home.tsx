@@ -93,6 +93,7 @@ export default function Home() {
       const response = await apiRequest("POST", "/api/chat", {
         session_id: sessionId,
         message,
+        language,
       });
       return response.json();
     },
@@ -177,9 +178,14 @@ export default function Home() {
   };
   
   const handleChipSelect = (chip: UseCaseChip) => {
-    const message = chip.category === "personal"
-      ? `${chip.label_ja}について相談したいです。`
-      : `${chip.label_ja}について相談したいです。業務用での利用を考えています。`;
+    const label = language === "ja" ? chip.label_ja : chip.label_en;
+    const message = language === "ja"
+      ? chip.category === "personal"
+        ? `${label}について相談したいです。`
+        : `${label}について相談したいです。業務用での利用を考えています。`
+      : chip.category === "personal"
+        ? `I'd like to ask about ${label}.`
+        : `I'd like to ask about ${label}. I'm considering this for business use.`;
     handleSendMessage(message);
     if (isMobile) {
       setIsPanelOpen(false);
