@@ -6,6 +6,18 @@ interface ChatMessageProps {
   message: ChatMessageType;
 }
 
+function renderMarkdown(text: string): string {
+  return text
+    .replace(/\*\*(.*?)\*\*/g, '<strong>$1</strong>')
+    .replace(/\*(.*?)\*/g, '<em>$1</em>')
+    .replace(/^### (.*$)/gim, '<h4 class="font-semibold mt-2 mb-1">$1</h4>')
+    .replace(/^## (.*$)/gim, '<h3 class="font-semibold mt-2 mb-1">$1</h3>')
+    .replace(/^# (.*$)/gim, '<h2 class="font-bold mt-2 mb-1">$1</h2>')
+    .replace(/^- (.*$)/gim, '<li class="ml-3">$1</li>')
+    .replace(/^• (.*$)/gim, '<li class="ml-3">$1</li>')
+    .replace(/\n/g, '<br/>');
+}
+
 export function ChatMessage({ message }: ChatMessageProps) {
   const isUser = message.role === "user";
   const hasBundles = message.bundles && message.bundles.length > 0;
@@ -38,9 +50,16 @@ export function ChatMessage({ message }: ChatMessageProps) {
               : "bg-card border border-card-border"
           }`}
         >
-          <p className="text-sm leading-relaxed whitespace-pre-wrap">
-            {message.content}
-          </p>
+          {isUser ? (
+            <p className="text-sm leading-relaxed whitespace-pre-wrap">
+              {message.content}
+            </p>
+          ) : (
+            <div 
+              className="text-sm leading-relaxed prose prose-sm max-w-none dark:prose-invert"
+              dangerouslySetInnerHTML={{ __html: renderMarkdown(message.content) }}
+            />
+          )}
         </div>
         
         {hasBundles && (
