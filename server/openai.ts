@@ -1,7 +1,7 @@
 import OpenAI from "openai";
 import type { Product, Bundle, BundleItem, ChatMessage } from "@shared/schema";
 
-// the newest OpenAI model is "gpt-5" which was released August 7, 2025. do not change this unless explicitly requested by the user
+// Using gpt-4o for reliable responses
 function getOpenAIClient(): OpenAI {
   const apiKey = process.env.OPENAI_API_KEY;
   if (!apiKey) {
@@ -139,7 +139,7 @@ ${productContext}
 
   try {
     const response = await openai.chat.completions.create({
-      model: "gpt-5",
+      model: "gpt-4o",
       messages: [
         { role: "system", content: systemWithProducts },
         ...messages.map((m) => ({
@@ -147,12 +147,21 @@ ${productContext}
           content: m.content,
         })),
       ],
-      max_completion_tokens: 2048,
+      max_tokens: 2048,
     });
 
     const rawContent = response.choices[0].message.content || "";
+    console.log("OpenAI raw response:", rawContent.substring(0, 200));
+    
     const bundle = extractBundle(rawContent, products);
     const displayContent = cleanContentForDisplay(rawContent);
+
+    if (!displayContent) {
+      return {
+        content: "申し訳ありません、一時的にエラーが発生しました。もう一度お試しください。",
+        bundle: undefined,
+      };
+    }
 
     return {
       content: displayContent,
