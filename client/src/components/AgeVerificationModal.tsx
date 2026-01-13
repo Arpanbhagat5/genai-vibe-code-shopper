@@ -1,5 +1,6 @@
 import { AlertTriangle } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface AgeVerificationModalProps {
   isOpen: boolean;
@@ -8,6 +9,8 @@ interface AgeVerificationModalProps {
 }
 
 export function AgeVerificationModal({ isOpen, onConfirm, onReject }: AgeVerificationModalProps) {
+  const { t, language } = useLanguageContext();
+  
   if (!isOpen) return null;
   
   return (
@@ -27,17 +30,17 @@ export function AgeVerificationModal({ isOpen, onConfirm, onReject }: AgeVerific
           </div>
           
           <h2 className="text-2xl font-bold mb-2">
-            年齢確認
+            {t("age.title")}
           </h2>
           
           <p className="text-muted-foreground mb-6">
-            このサイトはアルコール飲料を含む商品を取り扱っております。
+            {t("age.description")}
             <br />
-            日本国内において酒類の購入は20歳以上の方に限られています。
+            {t("age.legal")}
           </p>
           
           <div className="text-xl font-semibold mb-8">
-            あなたは20歳以上ですか？
+            {t("age.question")}
           </div>
           
           <div className="flex gap-4 w-full">
@@ -47,19 +50,19 @@ export function AgeVerificationModal({ isOpen, onConfirm, onReject }: AgeVerific
               onClick={onReject}
               data-testid="button-age-reject"
             >
-              いいえ
+              {t("age.reject")}
             </Button>
             <Button
               className="flex-1"
               onClick={onConfirm}
               data-testid="button-age-confirm"
             >
-              はい、20歳以上です
+              {t("age.confirm")}
             </Button>
           </div>
           
           <p className="text-xs text-muted-foreground mt-6">
-            ※ 20歳未満の方はご利用いただけません
+            {language === "ja" ? "※ 20歳未満の方はご利用いただけません" : "* Not available for those under 20"}
           </p>
         </div>
       </div>
