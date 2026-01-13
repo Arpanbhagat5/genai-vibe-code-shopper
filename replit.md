@@ -66,6 +66,11 @@ MVP complete with all core features implemented:
 - `OPENAI_API_KEY` - Required for AI chat functionality
 
 ## Recent Changes
+- January 13, 2026: Add-to-cart & link fixes
+  - Amazon cart button now only shows when ALL items in bundle have ASINs (prevents partial cart additions)
+  - Updated 6 key products with stable Rakuten/LOHACO product URLs (replaced volatile search URLs)
+  - Promotional cards made clickable with PR badges and external link icons
+
 - January 13, 2026: Multi-product bundles & Amazon cart integration
   - AI now enforces 2-4 products per bundle (no single-product recommendations)
   - Added "まとめて購入" (Buy Together) button with Amazon cart pre-fill
