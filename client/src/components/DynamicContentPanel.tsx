@@ -1,4 +1,4 @@
-import { TrendingUp, Zap, Clock, Users, Sparkles, Beer, Gift } from "lucide-react";
+import { TrendingUp, Zap, Clock, Users, Sparkles, Beer, Gift, ExternalLink } from "lucide-react";
 import type { Product } from "@shared/schema";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -34,14 +34,26 @@ export function DynamicContentPanel({
   return (
     <div className="h-full flex flex-col bg-accent/30 border-l border-border">
       <div className="p-3 border-b border-border bg-gradient-to-r from-primary/10 to-accent/20">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
-            <Zap className="w-3.5 h-3.5 text-primary" />
+        <div className="flex items-center justify-between">
+          <div className="flex items-center gap-2">
+            <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
+              <Zap className="w-3.5 h-3.5 text-primary" />
+            </div>
+            <div>
+              <h2 className="font-semibold text-xs">商品カタログ</h2>
+              <p className="text-[10px] text-muted-foreground">アサヒグループ製品</p>
+            </div>
           </div>
-          <div>
-            <h2 className="font-semibold text-xs">商品カタログ</h2>
-            <p className="text-[10px] text-muted-foreground">アサヒグループ製品</p>
-          </div>
+          <a
+            href="https://www.asahigroup-holdings.com/brands/"
+            target="_blank"
+            rel="noopener noreferrer"
+            className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
+            data-testid="link-asahi-brand"
+          >
+            <span>ブランド一覧</span>
+            <ExternalLink className="w-3 h-3" />
+          </a>
         </div>
       </div>
       
