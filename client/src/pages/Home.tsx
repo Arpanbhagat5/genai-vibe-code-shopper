@@ -12,7 +12,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { FollowUpChips, ModifyConditionsButton, type ChipSelections } from "@/components/FollowUpChips";
 import { DeliveryFlow } from "@/components/DeliveryFlow";
 import { OrderReceipt } from "@/components/OrderReceipt";
-import type { OrderHistoryItem } from "@/components/OrderHistory";
+import { OrderHistoryModal, saveOrderToHistory, type OrderHistoryItem } from "@/components/OrderHistoryModal";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useLanguageContext } from "@/hooks/useLanguage";
@@ -50,7 +50,7 @@ export default function Home() {
     deliveryDate: string;
     deliveryTime: string;
   } | null>(null);
-  const [latestOrder, setLatestOrder] = useState<OrderHistoryItem | undefined>(undefined);
+  const [showHistoryModal, setShowHistoryModal] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -284,7 +284,7 @@ export default function Home() {
     
     setOrderDetails(orderDetailsData);
     
-    const historyItem: OrderHistoryItem = {
+    saveOrderToHistory({
       id: `order-${Date.now()}`,
       timestamp: Date.now(),
       items: items.map(i => ({ name: i.name, portal: i.portal, quantity: i.quantity })),
@@ -292,8 +292,7 @@ export default function Home() {
       deliveryDate: date,
       deliveryTime: time,
       orderNumbers,
-    };
-    setLatestOrder(historyItem);
+    });
     
     setOrderPlaced(true);
     setShowDeliveryFlow(false);
@@ -303,8 +302,8 @@ export default function Home() {
       id: `order-${Date.now()}`,
       role: "assistant",
       content: language === "ja"
-        ? `ありがとうございます！ご注文が完了しました。\n\n${portalNames}で商品を手配し、${date}の${time}にお届けいたします。\n\n他にお探しのものはありますか？追加のおつまみや、次回のイベント用のストックなど、お気軽にご相談ください。`
-        : `Wonderful! Your order has been placed successfully.\n\nI've arranged the items through ${portals.length > 1 ? portals.length + " retailers" : portals[0]}, and they'll arrive on ${date} during the ${time} window.\n\nIs there anything else you're looking for? I can help with snacks, drinks for your next event, or building up your home stock.`,
+        ? `ありがとうございます！ご注文が完了しました。\n\n${portalNames}で商品を手配し、${date}の${time}にお届けいたします。\n\n📦 注文の詳細は画面右上の「注文履歴」ボタンからいつでもご確認いただけます。\n\n他にお探しのものはありますか？追加のおつまみや、次回のイベント用のストックなど、お気軽にご相談ください。`
+        : `Wonderful! Your order has been placed successfully.\n\nI've arranged the items through ${portals.length > 1 ? portals.length + " retailers" : portals[0]}, and they'll arrive on ${date} during the ${time} window.\n\n📦 You can view your order details anytime from the "Order History" button in the top-right corner.\n\nIs there anything else you're looking for? I can help with snacks, drinks for your next event, or building up your home stock.`,
       timestamp: Date.now(),
     };
     setMessages((prev) => [...prev, orderMessage]);
@@ -324,6 +323,10 @@ export default function Home() {
         </div>
         
         <div className="flex items-center gap-2">
+          <OrderHistoryModal 
+            open={showHistoryModal} 
+            onOpenChange={setShowHistoryModal}
+          />
           <Button
             variant="ghost"
             size="icon"
@@ -447,7 +450,6 @@ export default function Home() {
               products={products}
               useCaseChips={useCaseChips}
               onChipSelect={handleChipSelect}
-              latestOrder={latestOrder}
             />
           </div>
         )}
@@ -463,7 +465,6 @@ export default function Home() {
                 products={products}
                 useCaseChips={useCaseChips}
                 onChipSelect={handleChipSelect}
-                latestOrder={latestOrder}
               />
             </div>
           </>
