@@ -306,10 +306,9 @@ export default function Home() {
                   <FollowUpChips
                     onSubmit={handleChipSubmit}
                     isLoading={chatMutation.isPending}
-                    initialSelections={isModifyMode ? lastSelections : {}}
-                    isModifyMode={isModifyMode}
+                    initialSelections={(isModifyMode || textTriggeredChips) ? lastSelections : {}}
+                    isModifyMode={isModifyMode || textTriggeredChips}
                     visibleGroups={targetChipGroup ? [targetChipGroup] : undefined}
-                    clearSelections={textTriggeredChips}
                   />
                 </div>
               )}
