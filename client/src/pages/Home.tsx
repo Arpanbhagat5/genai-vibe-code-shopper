@@ -242,12 +242,15 @@ export default function Home() {
     setShowDeliveryFlow(true);
     setHasReceivedBundles(false);
     
+    const itemCount = bundle.items.length;
+    const totalPrice = new Intl.NumberFormat("ja-JP", { style: "currency", currency: "JPY" }).format(bundle.total_price);
+    
     const confirmMessage: ChatMessageType = {
       id: `system-bundle-${Date.now()}`,
       role: "assistant",
       content: language === "ja"
-        ? `「${bundle.tag || "おすすめセット"}」を選択されました。配送日時を選択してください。`
-        : `You've selected "${bundle.tag || "Recommended Bundle"}". Please choose your delivery date and time.`,
+        ? `素敵な選択ですね！「${bundle.tag || "おすすめセット"}」（${itemCount}点、${totalPrice}）を承りました。\n\nそれでは、ご都合の良い配送日時をお選びください。ご自宅への配送を手配いたします。`
+        : `Great choice! I've noted the "${bundle.tag || "Recommended Bundle"}" (${itemCount} items, ${totalPrice}).\n\nNow, when would you like this delivered? Please select a date and time that works best for you.`,
       timestamp: Date.now(),
     };
     setMessages((prev) => [...prev, confirmMessage]);
@@ -280,12 +283,13 @@ export default function Home() {
     setOrderPlaced(true);
     setShowDeliveryFlow(false);
     
+    const portalNames = portals.map(p => p === "amazon" ? "Amazon" : p === "rakuten" ? "楽天" : "LOHACO").join("・");
     const orderMessage: ChatMessageType = {
       id: `order-${Date.now()}`,
       role: "assistant",
       content: language === "ja"
-        ? `ご注文ありがとうございます！${portals.length > 1 ? `${portals.length}つのECサイト` : portals[0]}で注文を承りました。\n\n配送予定: ${date} ${time}`
-        : `Thank you for your order! Order placed on ${portals.length > 1 ? `${portals.length} e-commerce sites` : portals[0]}.\n\nDelivery scheduled: ${date} ${time}`,
+        ? `ありがとうございます！ご注文が完了しました。\n\n${portalNames}で商品を手配し、${date}の${time}にお届けいたします。\n\n素敵なパーティーになりますように！他にご質問があればお気軽にどうぞ。`
+        : `Wonderful! Your order has been placed successfully.\n\nI've arranged the items through ${portals.length > 1 ? portals.length + " retailers" : portals[0]}, and they'll arrive on ${date} during the ${time} window.\n\nEnjoy your gathering! Let me know if there's anything else I can help with.`,
       timestamp: Date.now(),
     };
     setMessages((prev) => [...prev, orderMessage]);
