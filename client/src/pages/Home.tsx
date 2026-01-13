@@ -209,6 +209,13 @@ export default function Home() {
       return;
     }
     
+    // Clear order state when user continues chatting after order placement
+    if (orderPlaced) {
+      setOrderPlaced(false);
+      setOrderDetails(null);
+      setSelectedBundle(null);
+    }
+    
     chatMutation.mutate(message);
     setShowFollowUpChips(false);
     setIsModifyMode(false);
