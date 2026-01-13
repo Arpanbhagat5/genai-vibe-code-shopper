@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { Tooltip, TooltipContent, TooltipTrigger } from "@/components/ui/tooltip";
 import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface BundleCardProps {
@@ -104,7 +105,7 @@ function BundleItemRow({ item }: { item: BundleItem }) {
   
   return (
     <div className="flex items-center gap-2 p-2 rounded-md bg-muted/50">
-      <div className="w-10 h-10 rounded bg-background flex items-center justify-center overflow-hidden flex-shrink-0">
+      <div className="w-8 h-8 rounded bg-background flex items-center justify-center overflow-hidden flex-shrink-0">
         {item.product.image_url ? (
           <img 
             src={item.product.image_url} 
@@ -112,12 +113,19 @@ function BundleItemRow({ item }: { item: BundleItem }) {
             className="w-full h-full object-contain"
           />
         ) : (
-          <ShoppingCart className="w-4 h-4 text-muted-foreground" />
+          <ShoppingCart className="w-3 h-3 text-muted-foreground" />
         )}
       </div>
       
-      <div className="flex-1 min-w-0">
-        <p className="text-xs font-medium truncate">{item.product.name_ja}</p>
+      <div className="flex-1 min-w-0 overflow-hidden">
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <p className="text-xs font-medium truncate cursor-default">{item.product.name_ja}</p>
+          </TooltipTrigger>
+          <TooltipContent side="top" className="max-w-[250px]">
+            <p className="text-xs">{item.product.name_ja}</p>
+          </TooltipContent>
+        </Tooltip>
         <div className="flex items-center gap-1 mt-0.5">
           {portalUrl ? (
             <a
@@ -129,20 +137,18 @@ function BundleItemRow({ item }: { item: BundleItem }) {
             >
               <Badge 
                 variant="secondary" 
-                className={`text-[10px] px-1.5 py-0 h-5 cursor-pointer transition-colors ${getPortalColors(item.portal)}`}
+                className={`text-[10px] px-1 py-0 h-4 cursor-pointer transition-colors ${getPortalColors(item.portal)}`}
               >
                 {getPortalIcon(item.portal)}
-                <span className="ml-0.5">{getPortalName(item.portal)}</span>
-                <ExternalLink className="w-2.5 h-2.5 ml-0.5" />
+                <ExternalLink className="w-2 h-2 ml-0.5" />
               </Badge>
             </a>
           ) : (
             <Badge 
               variant="secondary" 
-              className={`text-[10px] px-1.5 py-0 h-5 ${getPortalColors(item.portal)}`}
+              className={`text-[10px] px-1 py-0 h-4 ${getPortalColors(item.portal)}`}
             >
               {getPortalIcon(item.portal)}
-              <span className="ml-0.5">{getPortalName(item.portal)}</span>
             </Badge>
           )}
           {item.quantity > 1 && (
@@ -151,8 +157,8 @@ function BundleItemRow({ item }: { item: BundleItem }) {
         </div>
       </div>
       
-      <div className="text-right flex-shrink-0">
-        <p className="text-xs font-semibold">{formatPrice(item.price * item.quantity)}</p>
+      <div className="text-right flex-shrink-0 pl-1">
+        <p className="text-xs font-semibold whitespace-nowrap">{formatPrice(item.price * item.quantity)}</p>
       </div>
     </div>
   );
