@@ -36,6 +36,7 @@ Full agentic commerce demo with complete ordering flow:
 │   │   ├── ThemeToggle.tsx
 │   │   ├── DeliveryFlow.tsx      # Delivery date/time selection
 │   │   ├── OrderReceipt.tsx      # Order confirmation display
+│   │   ├── OrderHistory.tsx      # Order history with localStorage persistence
 │   │   └── UseCaseChips.tsx
 │   ├── pages/
 │   │   └── Home.tsx         # Main application page
@@ -69,12 +70,19 @@ Full agentic commerce demo with complete ordering flow:
 6. **Bundle Selection**: Click bundle to enter ordering flow
 7. **Delivery Scheduling**: Select date and time slot for delivery
 8. **Order Confirmation**: Multi-portal order numbers with receipt display
-9. **Bilingual UI**: Complete Japanese/English language switching
+9. **Order History**: localStorage-persisted history (max 10 orders) with expandable details
+10. **Bilingual UI**: Complete Japanese/English language switching
 
 ## Environment Variables
 - `OPENAI_API_KEY` - Required for AI chat functionality
 
 ## Recent Changes
+- January 13, 2026: Order history feature
+  - Added OrderHistory component with localStorage persistence
+  - Orders auto-save on placement (max 10 retained)
+  - Collapsible UI in right panel with expandable order details
+  - Clear history button with bilingual support
+
 - January 13, 2026: Complete ordering flow implementation
   - Added BundleCard selection with "このセットを選ぶ" button
   - Created DeliveryFlow component for date/time slot selection

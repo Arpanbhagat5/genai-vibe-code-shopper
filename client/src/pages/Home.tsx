@@ -12,6 +12,7 @@ import { LanguageToggle } from "@/components/LanguageToggle";
 import { FollowUpChips, ModifyConditionsButton, type ChipSelections } from "@/components/FollowUpChips";
 import { DeliveryFlow } from "@/components/DeliveryFlow";
 import { OrderReceipt } from "@/components/OrderReceipt";
+import type { OrderHistoryItem } from "@/components/OrderHistory";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 import { useLanguageContext } from "@/hooks/useLanguage";
@@ -49,6 +50,7 @@ export default function Home() {
     deliveryDate: string;
     deliveryTime: string;
   } | null>(null);
+  const [latestOrder, setLatestOrder] = useState<OrderHistoryItem | undefined>(undefined);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -272,13 +274,26 @@ export default function Home() {
       quantity: item.quantity,
     }));
     
-    setOrderDetails({
+    const orderDetailsData = {
       orderNumbers,
       items,
       totalPrice: selectedBundle.total_price,
       deliveryDate: date,
       deliveryTime: time,
-    });
+    };
+    
+    setOrderDetails(orderDetailsData);
+    
+    const historyItem: OrderHistoryItem = {
+      id: `order-${Date.now()}`,
+      timestamp: Date.now(),
+      items: items.map(i => ({ name: i.name, portal: i.portal, quantity: i.quantity })),
+      totalPrice: selectedBundle.total_price,
+      deliveryDate: date,
+      deliveryTime: time,
+      orderNumbers,
+    };
+    setLatestOrder(historyItem);
     
     setOrderPlaced(true);
     setShowDeliveryFlow(false);
@@ -432,6 +447,7 @@ export default function Home() {
               products={products}
               useCaseChips={useCaseChips}
               onChipSelect={handleChipSelect}
+              latestOrder={latestOrder}
             />
           </div>
         )}
@@ -447,6 +463,7 @@ export default function Home() {
                 products={products}
                 useCaseChips={useCaseChips}
                 onChipSelect={handleChipSelect}
+                latestOrder={latestOrder}
               />
             </div>
           </>

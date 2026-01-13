@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ProductShowcase } from "./ProductShowcase";
 import { UseCaseChips } from "./UseCaseChips";
+import { OrderHistory, type OrderHistoryItem } from "./OrderHistory";
 import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface UseCaseChip {
@@ -18,6 +19,7 @@ interface DynamicContentPanelProps {
   products: Product[];
   useCaseChips: UseCaseChip[];
   onChipSelect: (chip: UseCaseChip) => void;
+  latestOrder?: OrderHistoryItem;
 }
 
 const trendingUseCasesData = [
@@ -30,7 +32,8 @@ const trendingUseCasesData = [
 export function DynamicContentPanel({ 
   products, 
   useCaseChips, 
-  onChipSelect 
+  onChipSelect,
+  latestOrder
 }: DynamicContentPanelProps) {
   const { t, language } = useLanguageContext();
   
@@ -61,6 +64,8 @@ export function DynamicContentPanel({
       </div>
       
       <div className="flex-1 overflow-y-auto p-3 space-y-4">
+        <OrderHistory onOrderPlaced={latestOrder} />
+        
         <ProductShowcase products={products} />
         
         <Card className="overflow-hidden border-amber-500/20">
