@@ -36,6 +36,8 @@ export default function Home() {
   const [isModifyMode, setIsModifyMode] = useState(false);
   const [lastSelections, setLastSelections] = useState<ChipSelections>({});
   const [hasReceivedBundles, setHasReceivedBundles] = useState(false);
+  const [targetChipGroup, setTargetChipGroup] = useState<"budget" | "headcount" | "preference" | null>(null);
+  const [textTriggeredChips, setTextTriggeredChips] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -110,6 +112,15 @@ export default function Home() {
       if (data.message) {
         setMessages((prev) => [...prev, data.message]);
         
+        // Check if backend triggered chips for specific group (text-based modification)
+        if (data.showFollowUpChips) {
+          setShowFollowUpChips(true);
+          setTargetChipGroup(data.showFollowUpChips);
+          setTextTriggeredChips(true);
+          setIsModifyMode(false);
+          return;
+        }
+        
         const hasBundles = data.message.bundles && data.message.bundles.length > 0;
         const content = data.message.content;
         const hasQuestionMark = content.includes("？") || content.includes("?");
@@ -125,9 +136,13 @@ export default function Home() {
           setShowFollowUpChips(false);
           setIsModifyMode(false);
           setHasReceivedBundles(true);
+          setTargetChipGroup(null);
+          setTextTriggeredChips(false);
         } else if (isAskingFollowUp) {
           setShowFollowUpChips(true);
           setHasReceivedBundles(false);
+          setTargetChipGroup(null);
+          setTextTriggeredChips(false);
         }
       }
     },
@@ -164,6 +179,8 @@ export default function Home() {
       chatMutation.mutate(message);
       setShowFollowUpChips(false);
       setIsModifyMode(false);
+      setTargetChipGroup(null);
+      setTextTriggeredChips(false);
     }
   };
 
@@ -175,6 +192,8 @@ export default function Home() {
   const handleModifyConditions = () => {
     setIsModifyMode(true);
     setShowFollowUpChips(true);
+    setTargetChipGroup(null);
+    setTextTriggeredChips(false);
   };
   
   const handleChipSelect = (chip: UseCaseChip) => {
@@ -289,6 +308,8 @@ export default function Home() {
                     isLoading={chatMutation.isPending}
                     initialSelections={isModifyMode ? lastSelections : {}}
                     isModifyMode={isModifyMode}
+                    visibleGroups={targetChipGroup ? [targetChipGroup] : undefined}
+                    clearSelections={textTriggeredChips}
                   />
                 </div>
               )}

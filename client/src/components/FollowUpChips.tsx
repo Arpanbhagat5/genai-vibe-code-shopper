@@ -27,6 +27,8 @@ interface FollowUpChipsProps {
   isLoading?: boolean;
   initialSelections?: ChipSelections;
   isModifyMode?: boolean;
+  visibleGroups?: ("budget" | "headcount" | "preference")[];
+  clearSelections?: boolean;
 }
 
 const chipGroupsData = [
@@ -69,10 +71,13 @@ export function FollowUpChips({
   onSubmit, 
   isLoading, 
   initialSelections = {},
-  isModifyMode = false 
+  isModifyMode = false,
+  visibleGroups,
+  clearSelections = false
 }: FollowUpChipsProps) {
   const { t } = useLanguageContext();
   const [selections, setSelections] = useState<Record<string, string>>(() => {
+    if (clearSelections) return {};
     const initial: Record<string, string> = {};
     if (initialSelections.budget) initial.budget = initialSelections.budget;
     if (initialSelections.headcount) initial.headcount = initialSelections.headcount;
@@ -81,14 +86,20 @@ export function FollowUpChips({
   });
 
   useEffect(() => {
-    if (isModifyMode && initialSelections) {
+    if (clearSelections) {
+      setSelections({});
+    } else if (isModifyMode && initialSelections) {
       const initial: Record<string, string> = {};
       if (initialSelections.budget) initial.budget = initialSelections.budget;
       if (initialSelections.headcount) initial.headcount = initialSelections.headcount;
       if (initialSelections.preference) initial.preference = initialSelections.preference;
       setSelections(initial);
     }
-  }, [isModifyMode, initialSelections.budget, initialSelections.headcount, initialSelections.preference]);
+  }, [isModifyMode, clearSelections, initialSelections.budget, initialSelections.headcount, initialSelections.preference]);
+  
+  const filteredGroups = visibleGroups 
+    ? chipGroupsData.filter(g => visibleGroups.includes(g.id as "budget" | "headcount" | "preference"))
+    : chipGroupsData;
 
   const handleChipClick = (groupId: string, value: string) => {
     setSelections((prev) => {
@@ -159,7 +170,7 @@ export function FollowUpChips({
         )}
       </div>
 
-      {chipGroupsData.map((group) => (
+      {filteredGroups.map((group) => (
         <div key={group.id} className="space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             {group.icon}
