@@ -297,13 +297,12 @@ export default function Home() {
     setOrderPlaced(true);
     setShowDeliveryFlow(false);
     
-    const portalNames = portals.map(p => p === "amazon" ? "Amazon" : p === "rakuten" ? "楽天" : "LOHACO").join("・");
     const orderMessage: ChatMessageType = {
       id: `order-${Date.now()}`,
       role: "assistant",
       content: language === "ja"
-        ? `ありがとうございます！ご注文が完了しました。\n\n${portalNames}で商品を手配し、${date}の${time}にお届けいたします。\n\n📦 注文の詳細は画面右上の「注文履歴」ボタンからいつでもご確認いただけます。\n\n他にお探しのものはありますか？追加のおつまみや、次回のイベント用のストックなど、お気軽にご相談ください。`
-        : `Wonderful! Your order has been placed successfully.\n\nI've arranged the items through ${portals.length > 1 ? portals.length + " retailers" : portals[0]}, and they'll arrive on ${date} during the ${time} window.\n\n📦 You can view your order details anytime from the "Order History" button in the top-right corner.\n\nIs there anything else you're looking for? I can help with snacks, drinks for your next event, or building up your home stock.`,
+        ? `他にお探しのものはありますか？追加のおつまみや、次回のイベント用のストックなど、お気軽にご相談ください。`
+        : `Is there anything else you're looking for? I can help with snacks, drinks for your next event, or building up your home stock.`,
       timestamp: Date.now(),
     };
     setMessages((prev) => [...prev, orderMessage]);

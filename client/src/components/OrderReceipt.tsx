@@ -165,8 +165,10 @@ export function OrderReceipt({ orderDetails }: OrderReceiptProps) {
               ? "ご注文ありがとうございました！" 
               : "Thank you for your order!"}
           </p>
-          <p className="text-lg font-bold text-primary mt-1">
-            {language === "ja" ? "完了しました" : "All Done!"}
+          <p className="text-xs text-muted-foreground mt-2">
+            {language === "ja" 
+              ? "右上の注文履歴ボタンからいつでも確認できます" 
+              : "View your orders anytime from the history button"}
           </p>
         </div>
       </div>
