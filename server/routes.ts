@@ -57,7 +57,7 @@ export async function registerRoutes(
         return res.status(400).json({ error: "Invalid request", details: parsed.error });
       }
       
-      const { session_id, message } = parsed.data;
+      const { session_id, message, language = "ja" } = parsed.data;
       
       const session = await storage.getSession(session_id);
       if (!session) {
@@ -81,7 +81,7 @@ export async function registerRoutes(
       }));
       conversationHistory.push({ role: "user", content: message });
       
-      const aiResponse = await generateChatResponse(conversationHistory, products);
+      const aiResponse = await generateChatResponse(conversationHistory, products, language);
       
       const assistantMessage: ChatMessage = {
         id: `assistant-${Date.now()}`,

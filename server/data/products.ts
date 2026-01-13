@@ -4,6 +4,7 @@ export const products: Product[] = [
   {
     asahi_id: "BEER_SUPER_DRY_24",
     name_ja: "アサヒ スーパードライ 350ml×24",
+    name_en: "Asahi Super Dry 350ml x24",
     tags: ["ビール", "パーティー", "定番", "アルコール", "大容量"],
     image_url: "/images/asahi_super_dry_24_pack.png",
     offers: {
@@ -15,6 +16,7 @@ export const products: Product[] = [
   {
     asahi_id: "BEER_SUPER_DRY_6",
     name_ja: "アサヒ スーパードライ 350ml×6",
+    name_en: "Asahi Super Dry 350ml x6",
     tags: ["ビール", "パーティー", "少量", "アルコール"],
     image_url: "/images/asahi_super_dry_6_pack.png",
     offers: {
@@ -26,6 +28,7 @@ export const products: Product[] = [
   {
     asahi_id: "BEER_SUPER_DRY_500_24",
     name_ja: "アサヒ スーパードライ 500ml×24",
+    name_en: "Asahi Super Dry 500ml x24",
     tags: ["ビール", "業務用", "大容量", "アルコール", "居酒屋"],
     image_url: "/images/asahi_super_dry_500ml_24_pack.png",
     offers: {
@@ -37,6 +40,7 @@ export const products: Product[] = [
   {
     asahi_id: "BEER_MARUEV_6",
     name_ja: "アサヒ 生ビール（マルエフ）350ml×6",
+    name_en: "Asahi Draft Beer (Maruefu) 350ml x6",
     tags: ["ビール", "パーティー", "少量", "アルコール", "プレミアム"],
     image_url: "/images/asahi_maruefu_6_pack.png",
     offers: {
@@ -48,6 +52,7 @@ export const products: Product[] = [
   {
     asahi_id: "BEER_MARUEV_24",
     name_ja: "アサヒ 生ビール（マルエフ）350ml×24",
+    name_en: "Asahi Draft Beer (Maruefu) 350ml x24",
     tags: ["ビール", "パーティー", "定番", "アルコール", "プレミアム", "大容量"],
     image_url: "/images/asahi_maruefu_24_pack.png",
     offers: {
@@ -59,6 +64,7 @@ export const products: Product[] = [
   {
     asahi_id: "NONALC_DRY_ZERO_24",
     name_ja: "アサヒ ドライゼロ 350ml×24",
+    name_en: "Asahi Dry Zero (Non-Alcoholic) 350ml x24",
     tags: ["ノンアル", "パーティー", "定番", "健康"],
     image_url: "/images/asahi_dry_zero_24_pack.png",
     offers: {
@@ -70,6 +76,7 @@ export const products: Product[] = [
   {
     asahi_id: "NONALC_DRY_ZERO_6",
     name_ja: "アサヒ ドライゼロ 350ml×6",
+    name_en: "Asahi Dry Zero (Non-Alcoholic) 350ml x6",
     tags: ["ノンアル", "少量", "健康"],
     image_url: "/images/asahi_dry_zero_6_pack.png",
     offers: {
@@ -81,6 +88,7 @@ export const products: Product[] = [
   {
     asahi_id: "NONALC_STYLE_FREE_24",
     name_ja: "アサヒ スタイルフリー 350ml×24",
+    name_en: "Asahi Style Free (Zero Sugar) 350ml x24",
     tags: ["ノンアル", "糖質ゼロ", "健康", "ダイエット"],
     image_url: "/images/asahi_style_free_24_pack.png",
     offers: {
@@ -92,6 +100,7 @@ export const products: Product[] = [
   {
     asahi_id: "WILKINSON_TANSUI_24",
     name_ja: "ウィルキンソン タンサン 500ml×24",
+    name_en: "Wilkinson Sparkling Water 500ml x24",
     tags: ["炭酸水", "割り材", "ノンアル", "パーティー"],
     image_url: "/images/wilkinson_tansan_24_pack.png",
     offers: {
@@ -103,6 +112,7 @@ export const products: Product[] = [
   {
     asahi_id: "WILKINSON_LEMON_24",
     name_ja: "ウィルキンソン タンサン レモン 500ml×24",
+    name_en: "Wilkinson Sparkling Water Lemon 500ml x24",
     tags: ["炭酸水", "割り材", "ノンアル", "レモン"],
     image_url: "/images/wilkinson_lemon_24_pack.png",
     offers: {
@@ -114,6 +124,7 @@ export const products: Product[] = [
   {
     asahi_id: "AMANO_MISO_VARIETY",
     name_ja: "アマノフーズ いつものおみそ汁 バラエティ 10食",
+    name_en: "Amano Foods Miso Soup Variety 10 servings",
     tags: ["アマノフーズ", "味噌汁", "ストック", "簡単", "オフィス"],
     image_url: "/images/amano_foods_miso_variety.png",
     offers: {
@@ -125,6 +136,7 @@ export const products: Product[] = [
   {
     asahi_id: "AMANO_MISO_PREMIUM",
     name_ja: "アマノフーズ 贅沢おみそ汁 8食",
+    name_en: "Amano Foods Premium Miso Soup 8 servings",
     tags: ["アマノフーズ", "味噌汁", "プレミアム", "ギフト"],
     image_url: "/images/amano_foods_premium_miso.png",
     offers: {
@@ -136,6 +148,7 @@ export const products: Product[] = [
   {
     asahi_id: "AMANO_CURRY_CHICKEN",
     name_ja: "アマノフーズ 野菜と鶏肉のカレー 4食",
+    name_en: "Amano Foods Chicken & Vegetable Curry 4 servings",
     tags: ["アマノフーズ", "カレー", "ストック", "簡単", "ランチ"],
     image_url: "/images/amano_foods_chicken_curry.png",
     offers: {
@@ -147,6 +160,7 @@ export const products: Product[] = [
   {
     asahi_id: "AMANO_CURRY_VARIETY",
     name_ja: "アマノフーズ カレー 4種アソート 8食",
+    name_en: "Amano Foods Curry Variety 4 Types 8 servings",
     tags: ["アマノフーズ", "カレー", "バラエティ", "ストック", "オフィス"],
     image_url: "/images/amano_foods_curry_variety.png",
     offers: {
@@ -158,6 +172,7 @@ export const products: Product[] = [
   {
     asahi_id: "AMANO_EGG_SOUP",
     name_ja: "アマノフーズ たまごスープ 10食",
+    name_en: "Amano Foods Egg Drop Soup 10 servings",
     tags: ["アマノフーズ", "スープ", "簡単", "ストック", "朝食"],
     image_url: "/images/amano_foods_egg_soup.png",
     offers: {
@@ -169,6 +184,7 @@ export const products: Product[] = [
   {
     asahi_id: "AMANO_ZOSUI_VARIETY",
     name_ja: "アマノフーズ 雑炊 4種アソート 8食",
+    name_en: "Amano Foods Rice Porridge Variety 4 Types 8 servings",
     tags: ["アマノフーズ", "雑炊", "朝食", "夜食", "簡単"],
     image_url: "/images/amano_foods_zosui_variety.png",
     offers: {
@@ -180,6 +196,7 @@ export const products: Product[] = [
   {
     asahi_id: "MINTIA_BREEZE",
     name_ja: "ミンティア ブリーズ シャイニーピンク 30粒×8個",
+    name_en: "Mintia Breeze Shiny Pink 30 tablets x8",
     tags: ["ミンティア", "ミント", "リフレッシュ", "オフィス"],
     image_url: "/images/mintia_breeze_8_pack.png",
     offers: {
@@ -191,6 +208,7 @@ export const products: Product[] = [
   {
     asahi_id: "GIFT_SUPER_DRY_SET",
     name_ja: "アサヒ スーパードライ ギフトセット AS-3N",
+    name_en: "Asahi Super Dry Gift Set AS-3N",
     tags: ["ビール", "ギフト", "お中元", "お歳暮", "アルコール"],
     image_url: "/images/asahi_super_dry_gift_set.png",
     offers: {
