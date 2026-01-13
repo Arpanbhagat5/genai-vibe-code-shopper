@@ -66,6 +66,13 @@ MVP complete with all core features implemented:
 - `OPENAI_API_KEY` - Required for AI chat functionality
 
 ## Recent Changes
+- January 13, 2026: Multi-product bundles & Amazon cart integration
+  - AI now enforces 2-4 products per bundle (no single-product recommendations)
+  - Added "まとめて購入" (Buy Together) button with Amazon cart pre-fill
+  - Backend validation rejects bundles with less than 2 items
+  - Bundle cards show item count and total price prominently
+  - AI-generated product images for all 18 catalog items
+
 - January 13, 2026: Initial MVP implementation
   - Created conversational AI chat interface
   - Implemented product catalog with 18 Asahi products
