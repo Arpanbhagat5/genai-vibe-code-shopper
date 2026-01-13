@@ -13,7 +13,7 @@ const translations: Record<Language, Record<string, string>> = {
     "app.title": "Agentic Shopping Concierge",
     "app.subtitle": "AIショッピングアシスタント",
     "greeting.title": "こんにちは！",
-    "greeting.message": "AIショッピングコンシェルジュです。お買い物でどんなことでもお気軽にご相談ください。",
+    "greeting.message": "AIショッピングコンシェルジュです。\nお買い物でどんなことでもお気軽にご相談ください。",
     "chat.placeholder": "メッセージを入力...",
     "chat.send": "送信",
     "chat.hint": "Ctrl + Enter で送信",
