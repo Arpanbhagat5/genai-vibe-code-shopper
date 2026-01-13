@@ -8,6 +8,7 @@ import { ChatMessage, TypingIndicator } from "@/components/ChatMessage";
 import { ChatInput } from "@/components/ChatInput";
 import { DynamicContentPanel } from "@/components/DynamicContentPanel";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { FollowUpChips } from "@/components/FollowUpChips";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
 
@@ -28,6 +29,7 @@ export default function Home() {
   const [useCaseChips, setUseCaseChips] = useState<UseCaseChip[]>([]);
   const [isPanelOpen, setIsPanelOpen] = useState(false);
   const [isMobile, setIsMobile] = useState(false);
+  const [showFollowUpChips, setShowFollowUpChips] = useState(false);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -100,6 +102,23 @@ export default function Home() {
     onSuccess: (data) => {
       if (data.message) {
         setMessages((prev) => [...prev, data.message]);
+        
+        const hasBundles = data.message.bundles && data.message.bundles.length > 0;
+        const content = data.message.content;
+        const hasQuestionMark = content.includes("？") || content.includes("?");
+        const hasFollowUpKeywords = 
+          content.includes("教えて") || 
+          content.includes("どの") || 
+          content.includes("何人") ||
+          content.includes("予算") ||
+          content.includes("どれくらい");
+        const isAskingFollowUp = !hasBundles && (hasQuestionMark || hasFollowUpKeywords);
+        
+        if (hasBundles) {
+          setShowFollowUpChips(false);
+        } else if (isAskingFollowUp) {
+          setShowFollowUpChips(true);
+        }
       }
     },
     onError: (error) => {
@@ -127,6 +146,7 @@ export default function Home() {
   const handleSendMessage = (message: string) => {
     if (sessionId) {
       chatMutation.mutate(message);
+      setShowFollowUpChips(false);
     }
   };
   
@@ -220,6 +240,15 @@ export default function Home() {
               ))}
               
               {chatMutation.isPending && <TypingIndicator />}
+              
+              {showFollowUpChips && !chatMutation.isPending && (
+                <div className="animate-in fade-in slide-in-from-bottom-2 duration-300">
+                  <FollowUpChips
+                    onSubmit={handleSendMessage}
+                    isLoading={chatMutation.isPending}
+                  />
+                </div>
+              )}
               
               <div ref={messagesEndRef} />
             </div>
