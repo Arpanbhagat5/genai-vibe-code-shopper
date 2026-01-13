@@ -47,15 +47,15 @@ export function DeliveryFlow({ onConfirm, onCancel }: DeliveryFlowProps) {
   ];
 
   const processingSteps = language === "ja" ? [
-    "在庫を確認中...",
-    "各サイトで注文を処理中...",
-    "配送手配を確認中...",
-    "注文を確定しています..."
+    "在庫を確認しています...",
+    "各ECサイトで最安値の商品を手配中...",
+    "配送スケジュールを調整しています...",
+    "もう少しで完了です..."
   ] : [
-    "Checking inventory...",
-    "Processing orders on each site...",
-    "Confirming delivery arrangements...",
-    "Finalizing your order..."
+    "Let me check the inventory for you...",
+    "Arranging items at the best prices...",
+    "Coordinating your delivery schedule...",
+    "Almost there..."
   ];
 
   const canConfirm = selectedDate && selectedTimeSlot;
@@ -103,11 +103,11 @@ export function DeliveryFlow({ onConfirm, onCancel }: DeliveryFlowProps) {
   return (
     <Card className="p-4 animate-in fade-in slide-in-from-bottom-2 duration-300" data-testid="delivery-flow">
       <div className="space-y-3">
-        <div className="flex items-center gap-2 text-primary">
-          <Truck className="w-5 h-5" />
-          <h3 className="font-semibold">
-            {language === "ja" ? "配送日時を選択" : "Select Delivery Date & Time"}
-          </h3>
+        <div className="flex items-center gap-2">
+          <Truck className="w-5 h-5 text-primary" />
+          <span className="text-sm text-muted-foreground">
+            {language === "ja" ? "ご希望の日時をお選びください" : "Choose your preferred time"}
+          </span>
         </div>
 
         <div>
