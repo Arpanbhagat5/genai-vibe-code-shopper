@@ -216,6 +216,66 @@ export const products: Product[] = [
       rakuten: { url: "https://item.rakuten.co.jp/sake-hanataro/12700/", price_jpy: 3300 },
       lohaco: { url: "https://lohaco.yahoo.co.jp/store/h-lohaco/item/9707685/", price_jpy: 3500 }
     }
+  },
+  {
+    asahi_id: "KIRIN_ICHIBAN_24",
+    name_ja: "キリン 一番搾り 350ml×24",
+    name_en: "Kirin Ichiban Shibori 350ml x24",
+    tags: ["ビール", "パーティー", "定番", "アルコール", "大容量", "キリン"],
+    image_url: "/images/kirin_ichiban_beer_24-pack.png",
+    offers: {
+      amazon: { asin: "B01BM9ECRE", url: "https://www.amazon.co.jp/dp/B01BM9ECRE", price_jpy: 4816 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/キリン%20一番搾り%20350ml%2024/", price_jpy: 4980 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=キリン%20一番搾り%20350ml%2024", price_jpy: 4900 }
+    }
+  },
+  {
+    asahi_id: "SAPPORO_BLACK_LABEL_24",
+    name_ja: "サッポロ 黒ラベル 350ml×24",
+    name_en: "Sapporo Black Label 350ml x24",
+    tags: ["ビール", "パーティー", "定番", "アルコール", "大容量", "サッポロ"],
+    image_url: "/images/sapporo_black_label_24-pack.png",
+    offers: {
+      amazon: { asin: "B001TRIKRS", url: "https://www.amazon.co.jp/dp/B001TRIKRS", price_jpy: 4800 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/サッポロ%20黒ラベル%20350ml%2024/", price_jpy: 4980 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=サッポロ%20黒ラベル%20350ml%2024", price_jpy: 4900 }
+    }
+  },
+  {
+    asahi_id: "SUNTORY_PREMIUM_MALTS_24",
+    name_ja: "サントリー ザ・プレミアム・モルツ 350ml×24",
+    name_en: "Suntory The Premium Malts 350ml x24",
+    tags: ["ビール", "パーティー", "プレミアム", "アルコール", "大容量", "サントリー"],
+    image_url: "/images/suntory_premium_malts_24-pack.png",
+    offers: {
+      amazon: { asin: "B01MY4E5A6", url: "https://www.amazon.co.jp/dp/B01MY4E5A6", price_jpy: 4748 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/プレミアムモルツ%20350ml%2024/", price_jpy: 5100 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=プレミアムモルツ%20350ml%2024", price_jpy: 5000 }
+    }
+  },
+  {
+    asahi_id: "YEBISU_BEER_24",
+    name_ja: "サッポロ ヱビスビール 350ml×24",
+    name_en: "Sapporo Yebisu Beer 350ml x24",
+    tags: ["ビール", "パーティー", "プレミアム", "アルコール", "大容量", "ヱビス"],
+    image_url: "/images/yebisu_beer_24-pack_case.png",
+    offers: {
+      amazon: { asin: "B01C84VRXE", url: "https://www.amazon.co.jp/dp/B01C84VRXE", price_jpy: 5200 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/ヱビスビール%20350ml%2024/", price_jpy: 5400 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=ヱビスビール%20350ml%2024", price_jpy: 5300 }
+    }
+  },
+  {
+    asahi_id: "ORION_DRAFT_24",
+    name_ja: "オリオン ザ・ドラフト 350ml×24",
+    name_en: "Orion The Draft Beer (Okinawa) 350ml x24",
+    tags: ["ビール", "パーティー", "沖縄", "アルコール", "大容量", "オリオン"],
+    image_url: "/images/orion_okinawa_beer_24-pack.png",
+    offers: {
+      amazon: { asin: "B0029Z92MQ", url: "https://www.amazon.co.jp/dp/B0029Z92MQ", price_jpy: 4708 },
+      rakuten: { url: "https://search.rakuten.co.jp/search/mall/オリオン%20ドラフト%20350ml%2024/", price_jpy: 4900 },
+      lohaco: { url: "https://lohaco.yahoo.co.jp/search?p=オリオン%20ドラフト%20350ml%2024", price_jpy: 4850 }
+    }
   }
 ];
 
