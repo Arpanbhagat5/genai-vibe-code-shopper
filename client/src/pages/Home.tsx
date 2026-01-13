@@ -225,15 +225,46 @@ export default function Home() {
   };
   
   const handleChipSelect = (chip: UseCaseChip) => {
-    const label = language === "ja" ? chip.label_ja : chip.label_en;
-    const message = language === "ja"
-      ? chip.category === "personal"
-        ? `${label}について相談したいです。`
-        : `${label}について相談したいです。業務用での利用を考えています。`
-      : chip.category === "personal"
-        ? `I'd like to ask about ${label}.`
-        : `I'd like to ask about ${label}. I'm considering this for business use.`;
-    handleSendMessage(message);
+    const chipMessages: Record<string, { ja: string; en: string }> = {
+      home_party: { 
+        ja: "今度ホームパーティーやるんだけど、おすすめのお酒ある？", 
+        en: "I'm throwing a home party soon. What drinks do you recommend?" 
+      },
+      bbq: { 
+        ja: "BBQに持っていくビールを探してるんだけど", 
+        en: "Looking for beers to bring to a BBQ" 
+      },
+      gift: { 
+        ja: "お酒好きな人へのギフトを探してて", 
+        en: "I'm looking for a gift for someone who loves drinks" 
+      },
+      home_stock: { 
+        ja: "家用にビールをまとめ買いしたいんだけど", 
+        en: "Want to stock up on beer for home" 
+      },
+      izakaya_stock: { 
+        ja: "居酒屋の在庫補充をお願いしたいんですが", 
+        en: "Need to restock our bar's inventory" 
+      },
+      office_pantry: { 
+        ja: "オフィスのパントリー用に飲み物を補充したくて", 
+        en: "Looking to restock drinks for our office pantry" 
+      },
+      event_catering: { 
+        ja: "イベント用に大量注文したいんですが", 
+        en: "Need to place a bulk order for an event" 
+      },
+      restaurant: { 
+        ja: "レストラン向けに仕入れを検討してるんですが", 
+        en: "Looking into procurement for our restaurant" 
+      },
+    };
+    
+    const msg = chipMessages[chip.id];
+    const message = language === "ja" ? msg?.ja : msg?.en;
+    if (message) {
+      handleSendMessage(message);
+    }
     if (isMobile) {
       setIsPanelOpen(false);
     }
