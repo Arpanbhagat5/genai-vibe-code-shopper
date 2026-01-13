@@ -123,22 +123,13 @@ export default function Home() {
         setMessages((prev) => [...prev, data.message]);
         
         const hasBundles = data.message.bundles && data.message.bundles.length > 0;
-        const content = data.message.content;
-        const hasQuestionMark = content.includes("？") || content.includes("?");
-        const hasFollowUpKeywords = 
-          content.includes("教えて") || 
-          content.includes("どの") || 
-          content.includes("何人") ||
-          content.includes("予算") ||
-          content.includes("どれくらい");
-        const isAskingFollowUp = !hasBundles && (hasQuestionMark || hasFollowUpKeywords);
         
         if (hasBundles) {
           setShowFollowUpChips(false);
           setIsModifyMode(false);
           setHasReceivedBundles(true);
-        } else if (isAskingFollowUp) {
-          setShowFollowUpChips(true);
+        } else {
+          setShowFollowUpChips(false);
           setHasReceivedBundles(false);
         }
       }
