@@ -10,6 +10,7 @@ import { useLanguageContext } from "@/hooks/useLanguage";
 interface BundleCardProps {
   bundle: Bundle;
   compact?: boolean;
+  onSelect?: (bundle: Bundle) => void;
 }
 
 function formatPrice(price: number): string {
@@ -157,8 +158,8 @@ function BundleItemRow({ item }: { item: BundleItem }) {
   );
 }
 
-export function BundleCard({ bundle, compact = false }: BundleCardProps) {
-  const { t } = useLanguageContext();
+export function BundleCard({ bundle, compact = false, onSelect }: BundleCardProps) {
+  const { t, language } = useLanguageContext();
   
   return (
     <Card 
@@ -195,19 +196,16 @@ export function BundleCard({ bundle, compact = false }: BundleCardProps) {
             <p className="text-[10px] text-muted-foreground">{t("bundle.total")} ({bundle.items.length}{t("bundle.items")})</p>
             <p className="text-sm font-bold">{formatPrice(bundle.total_price)}</p>
           </div>
-          {generateAmazonCartUrl(bundle.items) && (
-            <a
-              href={generateAmazonCartUrl(bundle.items) || "#"}
-              target="_blank"
-              rel="noopener noreferrer"
-              data-testid={`button-amazon-cart-${bundle.id}`}
+          {onSelect && (
+            <Button 
+              size="sm" 
+              onClick={() => onSelect(bundle)}
+              className="gap-1.5"
+              data-testid={`button-select-bundle-${bundle.id}`}
             >
-              <Button size="sm" className="bg-[#FF9900] hover:bg-[#E88B00] text-white gap-1.5">
-                <SiAmazon className="w-3.5 h-3.5" />
-                <span className="text-xs">{t("bundle.buyTogether")}</span>
-                <ExternalLink className="w-3 h-3" />
-              </Button>
-            </a>
+              <ShoppingBag className="w-3.5 h-3.5" />
+              <span className="text-xs">{language === "ja" ? "このセットを選ぶ" : "Select this bundle"}</span>
+            </Button>
           )}
         </div>
       </div>
@@ -217,9 +215,10 @@ export function BundleCard({ bundle, compact = false }: BundleCardProps) {
 
 interface BundleGridProps {
   bundles: Bundle[];
+  onBundleSelect?: (bundle: Bundle) => void;
 }
 
-export function BundleGrid({ bundles }: BundleGridProps) {
+export function BundleGrid({ bundles, onBundleSelect }: BundleGridProps) {
   if (bundles.length === 0) return null;
   
   const gridCols = bundles.length === 1 
@@ -234,7 +233,12 @@ export function BundleGrid({ bundles }: BundleGridProps) {
       data-testid="bundle-grid"
     >
       {bundles.map((bundle) => (
-        <BundleCard key={bundle.id} bundle={bundle} compact={bundles.length > 1} />
+        <BundleCard 
+          key={bundle.id} 
+          bundle={bundle} 
+          compact={bundles.length > 1} 
+          onSelect={onBundleSelect}
+        />
       ))}
     </div>
   );

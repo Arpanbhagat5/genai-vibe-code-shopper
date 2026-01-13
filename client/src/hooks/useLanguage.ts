@@ -10,10 +10,10 @@ interface LanguageContextType {
 
 const translations: Record<Language, Record<string, string>> = {
   ja: {
-    "app.title": "Asahi コンシェルジュ",
-    "app.subtitle": "スマートショッピングアシスタント",
+    "app.title": "Agentic Shopping Concierge",
+    "app.subtitle": "AIショッピングアシスタント",
     "greeting.title": "こんにちは！",
-    "greeting.message": "アサヒコンシェルジュです。パーティーの準備、ビジネス用の在庫補充、ギフト選びなど、どんなことでもお気軽にご相談ください。",
+    "greeting.message": "AIショッピングコンシェルジュです。パーティーの準備、ビジネス用の在庫補充、ギフト選びなど、どんなことでもお気軽にご相談ください。",
     "chat.placeholder": "メッセージを入力...",
     "chat.send": "送信",
     "chat.hint": "Ctrl + Enter で送信",
@@ -71,14 +71,14 @@ const translations: Record<Language, Record<string, string>> = {
     "usecase.office_pantry": "オフィス補充",
     "usecase.event_catering": "イベント・ケータリング",
     "usecase.restaurant": "レストラン仕入れ",
-    "reset.age": "年齢確認をリセット",
+    "reset.session": "セッションをリセット",
     "toggle.language": "言語切替",
   },
   en: {
-    "app.title": "Asahi Concierge",
-    "app.subtitle": "Smart Shopping Assistant",
+    "app.title": "Agentic Shopping Concierge",
+    "app.subtitle": "AI Shopping Assistant",
     "greeting.title": "Hello!",
-    "greeting.message": "I'm your Asahi Concierge. Feel free to ask me about party preparations, business restocking, gift ideas, and more.",
+    "greeting.message": "I'm your AI Shopping Concierge. Feel free to ask me about party preparations, business restocking, gift ideas, and more.",
     "chat.placeholder": "Type a message...",
     "chat.send": "Send",
     "chat.hint": "Ctrl + Enter to send",
@@ -136,7 +136,7 @@ const translations: Record<Language, Record<string, string>> = {
     "usecase.office_pantry": "Office Pantry",
     "usecase.event_catering": "Event Catering",
     "usecase.restaurant": "Restaurant Supply",
-    "reset.age": "Reset Age Verification",
+    "reset.session": "Reset Session",
     "toggle.language": "Toggle Language",
   },
 };
