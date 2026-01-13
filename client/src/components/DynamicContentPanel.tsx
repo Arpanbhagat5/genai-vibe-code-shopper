@@ -4,6 +4,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ProductShowcase } from "./ProductShowcase";
 import { UseCaseChips } from "./UseCaseChips";
+import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface UseCaseChip {
   id: string;
@@ -19,11 +20,11 @@ interface DynamicContentPanelProps {
   onChipSelect: (chip: UseCaseChip) => void;
 }
 
-const trendingUseCases = [
-  { label: "忘年会準備", count: 1234 },
-  { label: "自宅飲み会", count: 892 },
-  { label: "BBQセット", count: 756 },
-  { label: "オフィス備品", count: 543 },
+const trendingUseCasesData = [
+  { key: "trending.party", count: 1234 },
+  { key: "trending.home", count: 892 },
+  { key: "trending.bbq", count: 756 },
+  { key: "trending.office", count: 543 },
 ];
 
 export function DynamicContentPanel({ 
@@ -31,6 +32,8 @@ export function DynamicContentPanel({
   useCaseChips, 
   onChipSelect 
 }: DynamicContentPanelProps) {
+  const { t, language } = useLanguageContext();
+  
   return (
     <div className="h-full flex flex-col bg-accent/30 border-l border-border">
       <div className="p-3 border-b border-border bg-gradient-to-r from-primary/10 to-accent/20">
@@ -40,8 +43,8 @@ export function DynamicContentPanel({
               <Zap className="w-3.5 h-3.5 text-primary" />
             </div>
             <div>
-              <h2 className="font-semibold text-xs">商品カタログ</h2>
-              <p className="text-[10px] text-muted-foreground">アサヒグループ製品</p>
+              <h2 className="font-semibold text-xs">{t("panel.catalog")}</h2>
+              <p className="text-[10px] text-muted-foreground">{t("panel.asahiProducts")}</p>
             </div>
           </div>
           <a
@@ -51,7 +54,7 @@ export function DynamicContentPanel({
             className="flex items-center gap-1 text-[10px] text-muted-foreground hover:text-primary transition-colors"
             data-testid="link-asahi-brand"
           >
-            <span>ブランド一覧</span>
+            <span>{t("panel.brandList")}</span>
             <ExternalLink className="w-3 h-3" />
           </a>
         </div>
@@ -66,12 +69,12 @@ export function DynamicContentPanel({
               <div className="w-6 h-6 rounded-full bg-amber-500/20 flex items-center justify-center">
                 <TrendingUp className="w-3 h-3 text-amber-600 dark:text-amber-400" />
               </div>
-              <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">人気の使い方</span>
+              <span className="text-xs font-semibold text-amber-700 dark:text-amber-300">{t("panel.trending")}</span>
             </div>
             <div className="space-y-1.5">
-              {trendingUseCases.map((useCase, idx) => (
+              {trendingUseCasesData.map((useCase, idx) => (
                 <div
-                  key={useCase.label}
+                  key={useCase.key}
                   className="flex items-center justify-between p-1.5 rounded-md bg-white/50 dark:bg-black/20 hover-elevate cursor-pointer animate-in fade-in slide-in-from-left-2 duration-200"
                   style={{ animationDelay: `${idx * 100}ms` }}
                   data-testid={`trending-${idx}`}
@@ -80,7 +83,7 @@ export function DynamicContentPanel({
                     <span className="text-[10px] font-bold text-amber-600 dark:text-amber-400 w-4">
                       {idx + 1}.
                     </span>
-                    <span className="text-xs">{useCase.label}</span>
+                    <span className="text-xs">{t(useCase.key)}</span>
                   </div>
                   <div className="flex items-center gap-1 text-[10px] text-muted-foreground">
                     <Users className="w-2.5 h-2.5" />
@@ -98,9 +101,9 @@ export function DynamicContentPanel({
               <div className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center">
                 <Clock className="w-3 h-3 text-blue-600 dark:text-blue-400" />
               </div>
-              <span className="text-xs font-semibold text-blue-700 dark:text-blue-300">クイックスタート</span>
+              <span className="text-xs font-semibold text-blue-700 dark:text-blue-300">{t("panel.quickstart")}</span>
             </div>
-            <UseCaseChips chips={useCaseChips} onSelect={onChipSelect} />
+            <UseCaseChips chips={useCaseChips} onSelect={onChipSelect} language={language} />
           </div>
         </Card>
         
@@ -124,10 +127,10 @@ export function DynamicContentPanel({
               </div>
               <div className="relative text-center">
                 <h3 className="text-sm font-bold text-white mb-1">
-                  アサヒグループ製品
+                  {t("panel.promo.products")}
                 </h3>
-                <p className="text-xs text-white/80">
-                  ビール・飲料・食品を<br />ワンストップでご提案
+                <p className="text-xs text-white/80 whitespace-pre-line">
+                  {t("panel.promo.products.desc")}
                 </p>
                 <div className="flex justify-center gap-1.5 mt-3">
                   <Badge className="bg-white/20 text-white border-white/30 text-[10px]">
@@ -157,8 +160,8 @@ export function DynamicContentPanel({
                     <Gift className="w-3 h-3 text-rose-600 dark:text-rose-400" />
                   </div>
                   <div>
-                    <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">ギフト特集</span>
-                    <p className="text-[10px] text-muted-foreground">お歳暮・お中元に</p>
+                    <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">{t("panel.promo.gifts")}</span>
+                    <p className="text-[10px] text-muted-foreground">{t("panel.promo.gifts.desc")}</p>
                   </div>
                 </div>
                 <div className="flex items-center gap-1">

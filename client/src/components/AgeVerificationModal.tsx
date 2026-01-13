@@ -62,7 +62,7 @@ export function AgeVerificationModal({ isOpen, onConfirm, onReject }: AgeVerific
           </div>
           
           <p className="text-xs text-muted-foreground mt-6">
-            {language === "ja" ? "※ 20歳未満の方はご利用いただけません" : "* Not available for those under 20"}
+            {t("age.warning")}
           </p>
         </div>
       </div>
