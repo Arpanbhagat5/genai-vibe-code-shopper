@@ -70,17 +70,23 @@ export function FollowUpChips({
   initialSelections = {},
   isModifyMode = false 
 }: FollowUpChipsProps) {
-  const [selections, setSelections] = useState<Record<string, string>>({});
+  const [selections, setSelections] = useState<Record<string, string>>(() => {
+    const initial: Record<string, string> = {};
+    if (initialSelections.budget) initial.budget = initialSelections.budget;
+    if (initialSelections.headcount) initial.headcount = initialSelections.headcount;
+    if (initialSelections.preference) initial.preference = initialSelections.preference;
+    return initial;
+  });
 
   useEffect(() => {
-    if (initialSelections) {
+    if (isModifyMode && initialSelections) {
       const initial: Record<string, string> = {};
       if (initialSelections.budget) initial.budget = initialSelections.budget;
       if (initialSelections.headcount) initial.headcount = initialSelections.headcount;
       if (initialSelections.preference) initial.preference = initialSelections.preference;
       setSelections(initial);
     }
-  }, [initialSelections]);
+  }, [isModifyMode, initialSelections.budget, initialSelections.headcount, initialSelections.preference]);
 
   const handleChipClick = (groupId: string, value: string) => {
     setSelections((prev) => {

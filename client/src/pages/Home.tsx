@@ -8,9 +8,11 @@ import { ChatMessage, TypingIndicator } from "@/components/ChatMessage";
 import { ChatInput } from "@/components/ChatInput";
 import { DynamicContentPanel } from "@/components/DynamicContentPanel";
 import { ThemeToggle } from "@/components/ThemeToggle";
+import { LanguageToggle } from "@/components/LanguageToggle";
 import { FollowUpChips, ModifyConditionsButton, type ChipSelections } from "@/components/FollowUpChips";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface UseCaseChip {
   id: string;
@@ -21,6 +23,7 @@ interface UseCaseChip {
 }
 
 export default function Home() {
+  const { t, language } = useLanguageContext();
   const [showAgeModal, setShowAgeModal] = useState(true);
   const [ageVerified, setAgeVerified] = useState(false);
   const [sessionId, setSessionId] = useState<string>("");
@@ -201,8 +204,8 @@ export default function Home() {
             <span className="text-sm font-bold text-primary">A</span>
           </div>
           <div>
-            <h1 className="text-sm font-semibold">Asahi コンシェルジュ</h1>
-            <p className="text-[10px] text-muted-foreground">スマートショッピングアシスタント</p>
+            <h1 className="text-sm font-semibold">{t("app.title")}</h1>
+            <p className="text-[10px] text-muted-foreground">{t("app.subtitle")}</p>
           </div>
         </div>
         
@@ -211,11 +214,12 @@ export default function Home() {
             variant="ghost"
             size="icon"
             onClick={handleResetAgeVerification}
-            title="年齢確認をリセット"
+            title={t("reset.age")}
             data-testid="button-reset-age"
           >
             <RotateCcw className="w-4 h-4" />
           </Button>
+          <LanguageToggle />
           <ThemeToggle />
           {isMobile && (
             <Button
@@ -244,11 +248,10 @@ export default function Home() {
                     <MessageSquare className="w-7 h-7 text-primary" />
                   </div>
                   <h2 className="text-xl font-bold mb-2">
-                    こんにちは！
+                    {t("greeting.title")}
                   </h2>
                   <p className="text-sm text-muted-foreground max-w-md mx-auto mb-4">
-                    アサヒコンシェルジュです。パーティーの準備、ビジネス用の在庫補充、ギフト選びなど、
-                    どんなことでもお気軽にご相談ください。
+                    {t("greeting.message")}
                   </p>
                   <div className="flex flex-wrap justify-center gap-2">
                     {useCaseChips.slice(0, 4).map((chip) => (
@@ -260,7 +263,7 @@ export default function Home() {
                         className="text-xs"
                         data-testid={`quick-chip-${chip.id}`}
                       >
-                        {chip.label_ja}
+                        {language === "ja" ? chip.label_ja : chip.label_en}
                       </Button>
                     ))}
                   </div>
