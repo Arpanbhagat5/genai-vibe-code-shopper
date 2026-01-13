@@ -104,46 +104,73 @@ export function DynamicContentPanel({
           </div>
         </Card>
         
-        <Card className="overflow-hidden border-emerald-500/20">
-          <div className="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-4 relative">
-            <div className="absolute top-2 right-2">
-              <Sparkles className="w-5 h-5 text-white/30" />
-            </div>
-            <div className="absolute bottom-2 left-2">
-              <Beer className="w-8 h-8 text-white/20" />
-            </div>
-            <div className="relative text-center">
-              <h3 className="text-sm font-bold text-white mb-1">
-                アサヒグループ製品
-              </h3>
-              <p className="text-xs text-white/80">
-                ビール・飲料・食品を<br />ワンストップでご提案
-              </p>
-              <div className="flex justify-center gap-1.5 mt-3">
-                <Badge className="bg-white/20 text-white border-white/30 text-[10px]">
-                  スーパードライ
+        <a
+          href="https://www.asahigroup-holdings.com/brands/"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block"
+          data-testid="link-asahi-products-ad"
+        >
+          <Card className="overflow-hidden border-emerald-500/30 hover-elevate cursor-pointer ring-2 ring-emerald-500/20">
+            <div className="bg-gradient-to-br from-emerald-600 via-teal-600 to-cyan-700 p-4 relative">
+              <div className="absolute top-2 right-2 flex items-center gap-1">
+                <Badge className="bg-white/30 text-white border-white/40 text-[9px] px-1.5 py-0">
+                  PR
                 </Badge>
-                <Badge className="bg-white/20 text-white border-white/30 text-[10px]">
-                  アマノフーズ
-                </Badge>
+                <ExternalLink className="w-3.5 h-3.5 text-white/50" />
+              </div>
+              <div className="absolute bottom-2 left-2">
+                <Beer className="w-8 h-8 text-white/20" />
+              </div>
+              <div className="relative text-center">
+                <h3 className="text-sm font-bold text-white mb-1">
+                  アサヒグループ製品
+                </h3>
+                <p className="text-xs text-white/80">
+                  ビール・飲料・食品を<br />ワンストップでご提案
+                </p>
+                <div className="flex justify-center gap-1.5 mt-3">
+                  <Badge className="bg-white/20 text-white border-white/30 text-[10px]">
+                    スーパードライ
+                  </Badge>
+                  <Badge className="bg-white/20 text-white border-white/30 text-[10px]">
+                    アマノフーズ
+                  </Badge>
+                </div>
               </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </a>
         
-        <Card className="overflow-hidden border-rose-500/20">
-          <div className="bg-gradient-to-br from-rose-500/10 via-pink-500/5 to-fuchsia-500/10 p-3">
-            <div className="flex items-center gap-2">
-              <div className="w-6 h-6 rounded-full bg-rose-500/20 flex items-center justify-center">
-                <Gift className="w-3 h-3 text-rose-600 dark:text-rose-400" />
-              </div>
-              <div>
-                <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">ギフト特集</span>
-                <p className="text-[10px] text-muted-foreground">お歳暮・お中元に</p>
+        <a
+          href="https://www.amazon.co.jp/s?k=アサヒ+ギフト"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="block"
+          data-testid="link-gift-ad"
+        >
+          <Card className="overflow-hidden border-rose-500/30 hover-elevate cursor-pointer ring-2 ring-rose-500/20">
+            <div className="bg-gradient-to-br from-rose-500/20 via-pink-500/10 to-fuchsia-500/15 p-3">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2">
+                  <div className="w-6 h-6 rounded-full bg-rose-500/20 flex items-center justify-center">
+                    <Gift className="w-3 h-3 text-rose-600 dark:text-rose-400" />
+                  </div>
+                  <div>
+                    <span className="text-xs font-semibold text-rose-700 dark:text-rose-300">ギフト特集</span>
+                    <p className="text-[10px] text-muted-foreground">お歳暮・お中元に</p>
+                  </div>
+                </div>
+                <div className="flex items-center gap-1">
+                  <Badge className="bg-rose-500/20 text-rose-700 dark:text-rose-300 border-rose-500/30 text-[9px] px-1.5 py-0">
+                    PR
+                  </Badge>
+                  <ExternalLink className="w-3 h-3 text-rose-400" />
+                </div>
               </div>
             </div>
-          </div>
-        </Card>
+          </Card>
+        </a>
         
         <div className="text-center py-2">
           <p className="text-[10px] text-muted-foreground">
