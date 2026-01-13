@@ -2,6 +2,7 @@ import { useState, useRef, useEffect } from "react";
 import { Send, Loader2 } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { Textarea } from "@/components/ui/textarea";
+import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface ChatInputProps {
   onSend: (message: string) => void;
@@ -10,6 +11,7 @@ interface ChatInputProps {
 }
 
 export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
+  const { t } = useLanguageContext();
   const [message, setMessage] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
   
@@ -47,7 +49,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={handleKeyDown}
-            placeholder={placeholder || "メッセージを入力..."}
+            placeholder={placeholder || t("chat.placeholder")}
             className="min-h-[44px] max-h-[120px] resize-none pr-4 text-sm"
             disabled={isLoading}
             data-testid="input-chat-message"
@@ -73,7 +75,7 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
       </form>
       
       <p className="text-xs text-muted-foreground mt-2 text-center">
-        Ctrl + Enter で送信
+        {t("chat.hint")}
       </p>
     </div>
   );

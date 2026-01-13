@@ -2,6 +2,7 @@ import { useState, useEffect } from "react";
 import { Button } from "@/components/ui/button";
 import { Badge } from "@/components/ui/badge";
 import { Send, Users, Wallet, Package, Sparkles, RefreshCw } from "lucide-react";
+import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface ChipOption {
   value: string;
@@ -28,38 +29,38 @@ interface FollowUpChipsProps {
   isModifyMode?: boolean;
 }
 
-const chipGroups: ChipGroup[] = [
+const chipGroupsData = [
   {
     id: "budget",
-    label: "予算",
+    labelKey: "chips.budget",
     icon: <Wallet className="w-3 h-3" />,
     options: [
-      { value: "5000", label: "5,000円以内" },
-      { value: "10000", label: "10,000円以内" },
-      { value: "20000", label: "20,000円以内" },
-      { value: "unlimited", label: "予算なし" },
+      { value: "5000", labelKey: "chips.budget.5000" },
+      { value: "10000", labelKey: "chips.budget.10000" },
+      { value: "20000", labelKey: "chips.budget.20000" },
+      { value: "unlimited", labelKey: "chips.budget.unlimited" },
     ],
   },
   {
     id: "headcount",
-    label: "人数",
+    labelKey: "chips.headcount",
     icon: <Users className="w-3 h-3" />,
     options: [
-      { value: "2-3", label: "2-3人" },
-      { value: "4-6", label: "4-6人" },
-      { value: "7-10", label: "7-10人" },
-      { value: "10+", label: "10人以上" },
+      { value: "2-3", labelKey: "chips.headcount.2-3" },
+      { value: "4-6", labelKey: "chips.headcount.4-6" },
+      { value: "7-10", labelKey: "chips.headcount.7-10" },
+      { value: "10+", labelKey: "chips.headcount.10+" },
     ],
   },
   {
     id: "preference",
-    label: "好み",
+    labelKey: "chips.preference",
     icon: <Package className="w-3 h-3" />,
     options: [
-      { value: "beer", label: "ビール中心" },
-      { value: "non-alcohol", label: "ノンアルも欲しい" },
-      { value: "snacks", label: "おつまみも" },
-      { value: "mixed", label: "バランスよく" },
+      { value: "beer", labelKey: "chips.pref.beer" },
+      { value: "non-alcohol", labelKey: "chips.pref.non-alcohol" },
+      { value: "snacks", labelKey: "chips.pref.snacks" },
+      { value: "mixed", labelKey: "chips.pref.mixed" },
     ],
   },
 ];
@@ -70,6 +71,7 @@ export function FollowUpChips({
   initialSelections = {},
   isModifyMode = false 
 }: FollowUpChipsProps) {
+  const { t } = useLanguageContext();
   const [selections, setSelections] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
     if (initialSelections.budget) initial.budget = initialSelections.budget;
@@ -103,35 +105,34 @@ export function FollowUpChips({
     const parts: string[] = [];
     
     if (selections.budget) {
-      const budgetOption = chipGroups
+      const budgetOption = chipGroupsData
         .find((g) => g.id === "budget")
         ?.options.find((o) => o.value === selections.budget);
       if (budgetOption) {
-        parts.push(`予算${budgetOption.label}`);
+        parts.push(`${t("chips.budget")}${t(budgetOption.labelKey)}`);
       }
     }
     
     if (selections.headcount) {
-      const headcountOption = chipGroups
+      const headcountOption = chipGroupsData
         .find((g) => g.id === "headcount")
         ?.options.find((o) => o.value === selections.headcount);
       if (headcountOption) {
-        parts.push(`${headcountOption.label}`);
+        parts.push(`${t(headcountOption.labelKey)}`);
       }
     }
     
     if (selections.preference) {
-      const prefOption = chipGroups
+      const prefOption = chipGroupsData
         .find((g) => g.id === "preference")
         ?.options.find((o) => o.value === selections.preference);
       if (prefOption) {
-        parts.push(`${prefOption.label}`);
+        parts.push(`${t(prefOption.labelKey)}`);
       }
     }
 
     if (parts.length > 0) {
-      const prefix = isModifyMode ? "条件を変更します。" : "";
-      const message = prefix + parts.join("、") + "でお願いします";
+      const message = parts.join(", ");
       onSubmit(message, {
         budget: selections.budget,
         headcount: selections.headcount,
@@ -148,21 +149,21 @@ export function FollowUpChips({
         {isModifyMode ? (
           <>
             <RefreshCw className="w-3 h-3" />
-            <span>条件を変更してください</span>
+            <span>{t("chips.modifyPrompt")}</span>
           </>
         ) : (
           <>
             <Sparkles className="w-3 h-3" />
-            <span>条件を選んでください（複数選択可）</span>
+            <span>{t("chips.selectPrompt")}</span>
           </>
         )}
       </div>
 
-      {chipGroups.map((group) => (
+      {chipGroupsData.map((group) => (
         <div key={group.id} className="space-y-1.5">
           <div className="flex items-center gap-1.5 text-xs font-medium text-muted-foreground">
             {group.icon}
-            <span>{group.label}</span>
+            <span>{t(group.labelKey)}</span>
           </div>
           <div className="flex flex-wrap gap-1.5">
             {group.options.map((option) => {
@@ -179,7 +180,7 @@ export function FollowUpChips({
                   onClick={() => handleChipClick(group.id, option.value)}
                   data-testid={`chip-${group.id}-${option.value}`}
                 >
-                  {option.label}
+                  {t(option.labelKey)}
                 </Badge>
               );
             })}
@@ -195,7 +196,7 @@ export function FollowUpChips({
         data-testid="button-submit-conditions"
       >
         <Send className="w-3.5 h-3.5 mr-2" />
-        {isModifyMode ? "この条件で再検索" : "この条件で探す"}
+        {isModifyMode ? t("chips.resubmit") : t("chips.submit")}
       </Button>
     </div>
   );
@@ -207,6 +208,8 @@ interface ModifyConditionsButtonProps {
 }
 
 export function ModifyConditionsButton({ onClick, disabled }: ModifyConditionsButtonProps) {
+  const { t } = useLanguageContext();
+  
   return (
     <Button
       variant="outline"
@@ -217,7 +220,7 @@ export function ModifyConditionsButton({ onClick, disabled }: ModifyConditionsBu
       data-testid="button-modify-conditions"
     >
       <RefreshCw className="w-3 h-3 mr-1.5" />
-      条件を変更
+      {t("chips.modify")}
     </Button>
   );
 }

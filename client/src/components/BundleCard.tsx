@@ -5,6 +5,7 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
+import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface BundleCardProps {
   bundle: Bundle;
@@ -157,6 +158,8 @@ function BundleItemRow({ item }: { item: BundleItem }) {
 }
 
 export function BundleCard({ bundle, compact = false }: BundleCardProps) {
+  const { t } = useLanguageContext();
+  
   return (
     <Card 
       className="overflow-hidden h-full flex flex-col" 
@@ -172,7 +175,7 @@ export function BundleCard({ bundle, compact = false }: BundleCardProps) {
           ) : (
             <div className="flex items-center gap-1.5">
               <Tag className="w-3 h-3 text-primary" />
-              <span className="text-xs font-semibold">おすすめ</span>
+              <span className="text-xs font-semibold">{t("bundle.recommended")}</span>
             </div>
           )}
         </div>
@@ -189,7 +192,7 @@ export function BundleCard({ bundle, compact = false }: BundleCardProps) {
       <div className="px-3 py-2 bg-muted/30 border-t border-card-border mt-auto">
         <div className="flex items-center justify-between gap-2">
           <div>
-            <p className="text-[10px] text-muted-foreground">合計 ({bundle.items.length}点)</p>
+            <p className="text-[10px] text-muted-foreground">{t("bundle.total")} ({bundle.items.length}{t("bundle.items")})</p>
             <p className="text-sm font-bold">{formatPrice(bundle.total_price)}</p>
           </div>
           {generateAmazonCartUrl(bundle.items) && (
@@ -201,7 +204,7 @@ export function BundleCard({ bundle, compact = false }: BundleCardProps) {
             >
               <Button size="sm" className="bg-[#FF9900] hover:bg-[#E88B00] text-white gap-1.5">
                 <SiAmazon className="w-3.5 h-3.5" />
-                <span className="text-xs">まとめて購入</span>
+                <span className="text-xs">{t("bundle.buyTogether")}</span>
                 <ExternalLink className="w-3 h-3" />
               </Button>
             </a>

@@ -21,6 +21,7 @@ interface UseCaseChip {
 interface UseCaseChipsProps {
   chips: UseCaseChip[];
   onSelect: (chip: UseCaseChip) => void;
+  language?: "ja" | "en";
 }
 
 const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
@@ -34,11 +35,14 @@ const iconMap: Record<string, React.ComponentType<{ className?: string }>> = {
   UtensilsCrossed,
 };
 
-export function UseCaseChips({ chips, onSelect }: UseCaseChipsProps) {
+export function UseCaseChips({ chips, onSelect, language = "ja" }: UseCaseChipsProps) {
+  const personalLabel = language === "ja" ? "個人向け" : "Personal";
+  const businessLabel = language === "ja" ? "ビジネス向け" : "Business";
+  
   return (
     <div className="space-y-4">
       <div>
-        <p className="text-xs text-muted-foreground mb-2 font-medium">個人向け</p>
+        <p className="text-xs text-muted-foreground mb-2 font-medium">{personalLabel}</p>
         <div className="flex flex-wrap gap-2">
           {chips
             .filter((chip) => chip.category === "personal")
@@ -56,7 +60,7 @@ export function UseCaseChips({ chips, onSelect }: UseCaseChipsProps) {
                     className="px-3 py-1.5 cursor-pointer hover-elevate active-elevate-2"
                   >
                     {Icon && <Icon className="w-3.5 h-3.5 mr-1.5" />}
-                    <span>{chip.label_ja}</span>
+                    <span>{language === "ja" ? chip.label_ja : chip.label_en}</span>
                   </Badge>
                 </button>
               );
@@ -65,7 +69,7 @@ export function UseCaseChips({ chips, onSelect }: UseCaseChipsProps) {
       </div>
       
       <div>
-        <p className="text-xs text-muted-foreground mb-2 font-medium">ビジネス向け</p>
+        <p className="text-xs text-muted-foreground mb-2 font-medium">{businessLabel}</p>
         <div className="flex flex-wrap gap-2">
           {chips
             .filter((chip) => chip.category === "business")
@@ -83,7 +87,7 @@ export function UseCaseChips({ chips, onSelect }: UseCaseChipsProps) {
                     className="px-3 py-1.5 cursor-pointer hover-elevate active-elevate-2"
                   >
                     {Icon && <Icon className="w-3.5 h-3.5 mr-1.5" />}
-                    <span>{chip.label_ja}</span>
+                    <span>{language === "ja" ? chip.label_ja : chip.label_en}</span>
                   </Badge>
                 </button>
               );
