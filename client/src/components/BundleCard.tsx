@@ -182,13 +182,21 @@ export function BundleCard({ bundle, compact = false, onSelect }: BundleCardProp
         </div>
       </div>
       
-      <ScrollArea className={compact ? "flex-1 max-h-40" : "flex-1 max-h-48"}>
-        <div className="p-2 space-y-1.5">
+      {bundle.items.length <= 3 ? (
+        <div className="p-2 space-y-1.5 flex-1">
           {bundle.items.map((item, index) => (
             <BundleItemRow key={`${item.product.asahi_id}-${index}`} item={item} />
           ))}
         </div>
-      </ScrollArea>
+      ) : (
+        <ScrollArea className={compact ? "flex-1 max-h-40" : "flex-1 max-h-48"}>
+          <div className="p-2 space-y-1.5">
+            {bundle.items.map((item, index) => (
+              <BundleItemRow key={`${item.product.asahi_id}-${index}`} item={item} />
+            ))}
+          </div>
+        </ScrollArea>
+      )}
       
       <div className="px-3 py-2 bg-muted/30 border-t border-card-border mt-auto">
         <div className="flex items-center justify-between gap-2">
