@@ -309,7 +309,6 @@ export default function Home() {
           <ChatInput
             onSend={handleSendMessage}
             isLoading={chatMutation.isPending}
-            placeholder="何かお手伝いできることはありますか？"
           />
         </div>
         
