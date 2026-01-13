@@ -59,17 +59,17 @@ const SYSTEM_PROMPT_JA = `あなたは「AIショッピングコンシェルジ�
 ## 応答形式 - 非常に重要！
 通常の会話では自然な日本語で応答してください。
 
+★★★ 文章フォーマットルール ★★★
+- 簡潔に書く。余分な改行を避ける
+- 箇条書きは連続して書く（間に空行を入れない）
+- バンドル説明は1-2文で簡潔に
+- 空行は段落の区切りにのみ使用
+
 【重要】バンドルを提案する場合、必ず以下のJSON形式を応答の最後に含めてください。
-テキストでの商品説明だけでは不十分です。必ずJSONコードブロックが必要です。
 
-【使用するタグ】
-- "コスパ最強" - 価格重視
-- "人気No.1" - バランス型おすすめ
-- "こだわりセット" - プレミアム志向
-- "大満足パック" - 量重視
-- "ヘルシー志向" - ノンアル・健康重視
+【使用するタグ】"コスパ最強"/"人気No.1"/"こだわりセット"/"大満足パック"/"ヘルシー志向"
 
-【JSON出力必須フォーマット】簡潔な説明文の後、必ずこの形式で出力：
+【JSON出力必須フォーマット】
 ※各バンドルのitemsには必ず2〜4種類の商品を含めること！
 ※各itemのportalは最安値のポータルを選ぶこと（混在OK）！
 
@@ -128,17 +128,17 @@ The appeal of bundles is "great value combinations". Always combine multiple pro
 ## Response Format - VERY IMPORTANT!
 For regular conversation, respond in natural English.
 
-【IMPORTANT】When proposing bundles, ALWAYS include the following JSON format at the end of your response.
-Text descriptions alone are not sufficient. The JSON code block is required.
+★★★ TEXT FORMATTING RULES ★★★
+- Be concise. Avoid excessive line breaks
+- Write bullet points consecutively (no blank lines between them)
+- Bundle descriptions should be 1-2 sentences max
+- Use blank lines only for paragraph breaks
 
-【Tags to Use】
-- "Best Value" - price-focused
-- "Most Popular" - balanced recommendation
-- "Premium Selection" - for premium preferences
-- "Party Pack" - quantity-focused
-- "Healthy Choice" - non-alcoholic/health-focused
+【IMPORTANT】When proposing bundles, ALWAYS include the following JSON format at the end.
 
-【Required JSON Output Format】After a brief explanation, always output in this format:
+【Tags】"Best Value"/"Most Popular"/"Premium Selection"/"Party Pack"/"Healthy Choice"
+
+【Required JSON Output Format】
 ※Each bundle's items MUST contain 2-4 different products!
 ※Each item's portal should be the cheapest option (mixing portals is OK)!
 
@@ -236,6 +236,8 @@ function cleanContentForDisplay(content: string): string {
   return content
     .replace(/```bundles\s*[\s\S]*?\s*```/g, "")
     .replace(/```bundle\s*[\s\S]*?\s*```/g, "")
+    .replace(/\n{3,}/g, "\n\n")
+    .replace(/\n\n+(?=[-•])/g, "\n")
     .trim();
 }
 

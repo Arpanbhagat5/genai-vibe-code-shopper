@@ -187,11 +187,15 @@ export default function Home() {
       "ビール", "beer", "酒", "sake", "アルコール", "alcohol",
       "スーパードライ", "super dry", "マルエフ", "生ジョッキ缶",
       "ワイン", "wine", "ウイスキー", "whiskey", "焼酎", "日本酒",
-      "飲み会", "パーティー", "party", "乾杯", "居酒屋", "バー",
-      "晩酌", "宴会", "忘年会", "新年会", "歓迎会", "送別会"
+      "飲み会", "パーティー", "乾杯", "居酒屋", "バー",
+      "晩酌", "宴会", "忘年会", "新年会", "歓迎会", "送別会",
+      "飲み", "お酒", "缶ビール", "生ビール", "ドラフト"
     ];
     const lowerMessage = message.toLowerCase();
-    return alcoholKeywords.some(keyword => lowerMessage.includes(keyword.toLowerCase()));
+    const hasKeyword = alcoholKeywords.some(keyword => lowerMessage.includes(keyword.toLowerCase()));
+    const hasBeerPartyPattern = /beer\s*(party|パーティ)/i.test(message) || 
+                               /ビール\s*(パーティ|party)/i.test(message);
+    return hasKeyword || hasBeerPartyPattern;
   };
   
   const handleSendMessage = (message: string) => {
@@ -252,7 +256,7 @@ export default function Home() {
   const handleDeliveryConfirm = (date: string, time: string) => {
     if (!selectedBundle) return;
     
-    const portals = [...new Set(selectedBundle.items.map(item => item.portal))];
+    const portals = Array.from(new Set(selectedBundle.items.map(item => item.portal)));
     const orderNumbers = portals.map(portal => ({
       portal,
       orderNumber: `${portal.toUpperCase()}-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
