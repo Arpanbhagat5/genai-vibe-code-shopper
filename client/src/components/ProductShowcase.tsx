@@ -5,6 +5,7 @@ import type { Product } from "@shared/schema";
 import { Button } from "@/components/ui/button";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
+import { useLanguageContext } from "@/hooks/useLanguage";
 
 interface ProductShowcaseProps {
   products: Product[];
@@ -39,6 +40,7 @@ function getAmazonUrl(product: Product): string | null {
 }
 
 export function ProductShowcase({ products }: ProductShowcaseProps) {
+  const { t, language } = useLanguageContext();
   const [currentIndex, setCurrentIndex] = useState(0);
   const [isPaused, setIsPaused] = useState(false);
   
@@ -72,7 +74,7 @@ export function ProductShowcase({ products }: ProductShowcaseProps) {
       <div className="bg-gradient-to-r from-primary/10 to-primary/5 px-4 py-2 border-b border-card-border">
         <div className="flex items-center gap-2">
           <Sparkles className="w-4 h-4 text-primary" />
-          <span className="text-sm font-medium">おすすめ商品</span>
+          <span className="text-sm font-medium">{t("showcase.title")}</span>
         </div>
       </div>
       
