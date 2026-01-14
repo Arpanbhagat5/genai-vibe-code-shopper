@@ -53,6 +53,7 @@ export default function Home() {
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [lastCategoryIntent, setLastCategoryIntent] = useState<string | undefined>(undefined);
   const [previousDeliveryContext, setPreviousDeliveryContext] = useState<{ date: string; time: string } | null>(null);
+  const [selectedBundleIds, setSelectedBundleIds] = useState<Set<string>>(new Set());
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -285,6 +286,11 @@ export default function Home() {
 
   const handleBundleSelect = (bundle: Bundle) => {
     setSelectedBundle(bundle);
+    setSelectedBundleIds(prev => {
+      const newSet = new Set(prev);
+      newSet.add(bundle.id);
+      return newSet;
+    });
     setShowDeliveryFlow(true);
     setHasReceivedBundles(false);
     
@@ -456,7 +462,7 @@ export default function Home() {
                   key={message.id} 
                   message={message} 
                   onBundleSelect={!showDeliveryFlow && !orderPlaced ? handleBundleSelect : undefined}
-                  selectedBundleId={selectedBundle?.id}
+                  selectedBundleIds={selectedBundleIds}
                 />
               ))}
               
