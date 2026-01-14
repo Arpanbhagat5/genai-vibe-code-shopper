@@ -308,12 +308,26 @@ export default function Home() {
       orderNumber: `${portal.toUpperCase()}-${Date.now()}-${Math.random().toString(36).substring(2, 8).toUpperCase()}`
     }));
     
-    const items = selectedBundle.items.map(item => ({
-      name: item.product.name_ja,
-      portal: item.portal,
-      price: item.price,
-      quantity: item.quantity,
-    }));
+    const items = selectedBundle.items.map(item => {
+      const itemName = item.external_product?.name || item.product?.name_ja || "Unknown Item";
+      return {
+        name: itemName,
+        portal: item.portal,
+        price: item.price,
+        quantity: item.quantity,
+      };
+    });
+    
+    try {
+      await apiRequest("POST", `/api/session/${sessionId}/delivery-context`, {
+        date,
+        time,
+        occasion: selectedBundle.occasion,
+        guest_count: undefined,
+      });
+    } catch (error) {
+      console.error("Failed to persist delivery context:", error);
+    }
     
     const orderDetailsData = {
       orderNumbers,
