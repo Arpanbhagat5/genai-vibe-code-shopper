@@ -8,7 +8,7 @@ export interface IStorage {
   addMessage(sessionId: string, message: ChatMessage): Promise<void>;
   updateDeliveryContext(sessionId: string, deliveryContext: DeliveryContext): Promise<void>;
   addSpentAmount(sessionId: string, amount: number): Promise<void>;
-  updateCategoryIntent(sessionId: string, intent: CategoryIntent): Promise<void>;
+  updateCategoryIntent(sessionId: string, intent: CategoryIntent | undefined): Promise<void>;
   getProducts(): Promise<Product[]>;
   getUseCaseChips(): Promise<typeof useCaseChips>;
 }
@@ -64,7 +64,7 @@ export class MemStorage implements IStorage {
     }
   }
 
-  async updateCategoryIntent(sessionId: string, intent: CategoryIntent): Promise<void> {
+  async updateCategoryIntent(sessionId: string, intent: CategoryIntent | undefined): Promise<void> {
     const session = this.sessions.get(sessionId);
     if (session) {
       session.current_category_intent = intent;

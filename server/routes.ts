@@ -184,5 +184,55 @@ export async function registerRoutes(
     }
   });
 
+  const orderMessageSchema = z.object({
+    order_details: z.object({
+      orderNumbers: z.array(z.object({
+        portal: z.string(),
+        orderNumber: z.string(),
+      })),
+      items: z.array(z.object({
+        name: z.string(),
+        portal: z.string(),
+        price: z.number(),
+        quantity: z.number(),
+      })),
+      totalPrice: z.number(),
+      deliveryDate: z.string(),
+      deliveryTime: z.string(),
+    }),
+  });
+
+  app.post("/api/session/:id/order", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const parsed = orderMessageSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: "Invalid order data", details: parsed.error });
+      }
+
+      const session = await storage.getSession(id);
+      if (!session) {
+        return res.status(404).json({ error: "Session not found" });
+      }
+
+      const orderMessage: ChatMessage = {
+        id: `order-${Date.now()}`,
+        role: "assistant",
+        content: "",
+        timestamp: Date.now(),
+        message_type: "order",
+        order_details: parsed.data.order_details,
+      };
+
+      await storage.addMessage(id, orderMessage);
+      const updatedSession = await storage.getSession(id);
+
+      res.json({ message: orderMessage, session: updatedSession });
+    } catch (error) {
+      console.error("Order save error:", error);
+      res.status(500).json({ error: "Failed to save order" });
+    }
+  });
+
   return httpServer;
 }
