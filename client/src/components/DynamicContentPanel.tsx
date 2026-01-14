@@ -93,9 +93,9 @@ function PersonaCard() {
 }
 
 const recentInteractionsData = [
-  { key_ja: "冬の夜に温まるスープを探していた", key_en: "Finding soup for winter nights" },
-  { key_ja: "キャンプ用の食料と飲み物を準備", key_en: "Getting food & drinks for camping" },
-  { key_ja: "ダンスナイトのドレスを購入", key_en: "Buying a dress for dance night" },
+  { key_ja: "冬の夜に温まるスープを探していた", key_en: "Finding soup for winter nights", date_ja: "昨日", date_en: "Yesterday" },
+  { key_ja: "キャンプ用の食料と飲み物を準備", key_en: "Getting food & drinks for camping", date_ja: "3日前", date_en: "3 days ago" },
+  { key_ja: "ダンスナイトのドレスを購入", key_en: "Buying a dress for dance night", date_ja: "1週間前", date_en: "1 week ago" },
   { key_ja: "もっと見る...", key_en: "and more...", isMore: true },
 ];
 
@@ -133,9 +133,14 @@ export function DynamicContentPanel({
                   ) : (
                     <MessageCircle className="w-3 h-3 text-teal-600 dark:text-teal-400 flex-shrink-0" />
                   )}
-                  <span className={`text-xs ${item.isMore ? "text-teal-600 dark:text-teal-400 font-medium" : ""}`}>
+                  <span className={`text-xs flex-1 ${item.isMore ? "text-teal-600 dark:text-teal-400 font-medium" : ""}`}>
                     {language === "ja" ? item.key_ja : item.key_en}
                   </span>
+                  {item.date_ja && (
+                    <span className="text-[10px] text-muted-foreground flex-shrink-0">
+                      {language === "ja" ? item.date_ja : item.date_en}
+                    </span>
+                  )}
                 </div>
               ))}
             </div>
