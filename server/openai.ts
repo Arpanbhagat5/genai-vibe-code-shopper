@@ -542,19 +542,109 @@ function buildDeliveryContext(deliveryContext?: DeliveryContext, language: "ja" 
   }
 }
 
+function buildCategoryConstraint(intent: CategoryIntent | undefined, language: "ja" | "en"): string {
+  if (!intent) return "";
+  
+  if (language === "ja") {
+    const constraints: Record<CategoryIntent, string> = {
+      beer: "\n\n## ★★★ 現在のカテゴリ: ビール ★★★\n今はビールのみを提案してください。ソフトドリンクやノンアルコールは含めないでください。",
+      soft_drink: "\n\n## ★★★ 現在のカテゴリ: ソフトドリンク ★★★\n今はソフトドリンク・ノンアルコール飲料のみを提案してください。【絶対にビールや酒類を含めないでください！】\n提案商品例：コーラ、ファンタ、綾鷹、伊右衛門、午後の紅茶、カルピス、オールフリー、ドライゼロなど",
+      low_alc: "\n\n## ★★★ 現在のカテゴリ: 低アルコール ★★★\n今は低アルコール飲料のみを提案してください。通常のビールは含めないでください。",
+      mixed: "\n\n## ★★★ 現在のカテゴリ: ミックス ★★★\nビールとソフトドリンクの両方を含めてください。",
+      snacks: "\n\n## ★★★ 現在のカテゴリ: おつまみ ★★★\n今はおつまみ・スナックのみを提案してください。",
+    };
+    return constraints[intent] || "";
+  } else {
+    const constraints: Record<CategoryIntent, string> = {
+      beer: "\n\n## ★★★ ACTIVE CATEGORY: BEER ★★★\nOnly recommend beer products. Do NOT include soft drinks or non-alcoholic beverages.",
+      soft_drink: "\n\n## ★★★ ACTIVE CATEGORY: SOFT DRINKS ★★★\nOnly recommend soft drinks and non-alcoholic beverages. 【DO NOT include ANY beer or alcohol products!】\nExamples: Coca-Cola, Fanta, Ayataka, Iyemon, Gogo no Kocha, Calpis, All-Free, Dry Zero, etc.",
+      low_alc: "\n\n## ★★★ ACTIVE CATEGORY: LOW ALCOHOL ★★★\nOnly recommend low-alcohol beverages. Do NOT include regular beer.",
+      mixed: "\n\n## ★★★ ACTIVE CATEGORY: MIXED ★★★\nInclude both beer and soft drinks in your recommendations.",
+      snacks: "\n\n## ★★★ ACTIVE CATEGORY: SNACKS ★★★\nOnly recommend snacks and appetizers.",
+    };
+    return constraints[intent] || "";
+  }
+}
+
+function filterBundlesByCategory(bundles: Bundle[], intent: CategoryIntent | undefined): Bundle[] {
+  if (!intent || intent === "mixed") return bundles;
+  
+  const beerKeywords = [
+    "ビール", "beer", "一番搾り", "ichiban", "スーパードライ", "super dry", "superdry",
+    "黒ラベル", "black label", "プレミアムモルツ", "premium malt", "金麦", "kinmugi", "kin-mugi",
+    "発泡酒", "happoshu", "ラガー", "lager", "エール", "ale", "ピルスナー", "pilsner",
+    "生ビール", "draft", "ドラフト", "よなよなエール", "yona yona", "銀河高原", "ginga kogen",
+    "ヒューガルデン", "hoegaarden", "水曜日のネコ", "suiyobi"
+  ];
+  
+  const nonAlcKeywords = [
+    "オールフリー", "all-free", "all free", "ドライゼロ", "dry zero", "dryzero",
+    "ノンアル", "non-alc", "nonalc", "non alc", "アルコールフリー", "alcohol free",
+    "0.00%", "0%", "ゼロ%"
+  ];
+  
+  const softDrinkKeywords = [
+    "コーラ", "cola", "ファンタ", "fanta", "綾鷹", "ayataka", "伊右衛門", "iyemon",
+    "生茶", "namacha", "午後の紅茶", "gogo no kocha", "紅茶", "tea", "緑茶", "green tea",
+    "ウーロン茶", "oolong", "麦茶", "mugicha", "カルピス", "calpis", "三ツ矢サイダー", "mitsuya",
+    "ウィルキンソン", "wilkinson", "ペリエ", "perrier", "い・ろ・は・す", "ilohas", "いろはす",
+    "天然水", "natural water", "ミネラルウォーター", "mineral water", "オランジーナ", "orangina",
+    "ジュース", "juice", "ソフトドリンク", "soft drink", "炭酸", "soda", "sparkling"
+  ];
+  
+  function isBeerItem(name: string): boolean {
+    const lowerName = name.toLowerCase();
+    const isNonAlc = nonAlcKeywords.some(kw => lowerName.includes(kw.toLowerCase()));
+    if (isNonAlc) return false;
+    const isSoftDrink = softDrinkKeywords.some(kw => lowerName.includes(kw.toLowerCase()));
+    if (isSoftDrink) return false;
+    return beerKeywords.some(kw => lowerName.includes(kw.toLowerCase()));
+  }
+  
+  if (intent === "soft_drink") {
+    return bundles.filter(bundle => {
+      const hasBeerItem = bundle.items.some(item => {
+        const name = item.external_product?.name || item.product?.name_ja || "";
+        return isBeerItem(name);
+      });
+      return !hasBeerItem;
+    });
+  }
+  
+  if (intent === "beer") {
+    return bundles.filter(bundle => {
+      const hasSoftDrinkOnly = bundle.items.every(item => {
+        const name = item.external_product?.name || item.product?.name_ja || "";
+        const lowerName = name.toLowerCase();
+        const isSoftDrink = softDrinkKeywords.some(kw => lowerName.includes(kw.toLowerCase()));
+        const isNonAlc = nonAlcKeywords.some(kw => lowerName.includes(kw.toLowerCase()));
+        return isSoftDrink && !isNonAlc;
+      });
+      return !hasSoftDrinkOnly;
+    });
+  }
+  
+  return bundles;
+}
+
 export async function generateChatResponse(
   messages: Array<{ role: "user" | "assistant"; content: string }>,
   language: "ja" | "en" = "ja",
-  deliveryContext?: DeliveryContext
+  deliveryContext?: DeliveryContext,
+  currentCategoryIntent?: CategoryIntent
 ): Promise<{ content: string; bundles: Bundle[]; category_intent?: CategoryIntent }> {
   const openai = getOpenAIClient();
   
   const systemPrompt = language === "ja" ? SYSTEM_PROMPT_JA : SYSTEM_PROMPT_EN;
   const deliveryContextStr = buildDeliveryContext(deliveryContext, language);
-  const fullSystemPrompt = systemPrompt + deliveryContextStr;
 
   const lastUserMessage = messages.filter(m => m.role === "user").pop()?.content || "";
   const detectedIntent = detectCategoryIntent(lastUserMessage);
+  
+  const activeIntent = detectedIntent || currentCategoryIntent;
+  const categoryConstraint = buildCategoryConstraint(activeIntent, language);
+  
+  const fullSystemPrompt = systemPrompt + deliveryContextStr + categoryConstraint;
 
   try {
     const response = await openai.chat.completions.create({
@@ -572,7 +662,10 @@ export async function generateChatResponse(
     const rawContent = response.choices[0].message.content || "";
     console.log("OpenAI raw response:", rawContent.substring(0, 300));
     
-    const bundles = extractBundles(rawContent);
+    let bundles = extractBundles(rawContent);
+    
+    bundles = filterBundlesByCategory(bundles, activeIntent);
+    
     const displayContent = cleanContentForDisplay(rawContent);
 
     if (!displayContent) {
@@ -582,14 +675,14 @@ export async function generateChatResponse(
       return {
         content: errorMsg,
         bundles: [],
-        category_intent: detectedIntent,
+        category_intent: activeIntent,
       };
     }
 
     return {
       content: displayContent,
       bundles,
-      category_intent: detectedIntent,
+      category_intent: activeIntent,
     };
   } catch (error) {
     console.error("OpenAI API error:", error);
