@@ -483,6 +483,12 @@ export default function Home() {
                         : undefined 
                     }}
                     isModifyMode={isModifyMode}
+                    categoryContext={
+                      lastCategoryIntent === "beer" ? "beer"
+                      : lastCategoryIntent === "soft_drink" || lastCategoryIntent === "low_alc" ? "soft_drink"
+                      : lastCategoryIntent === "mixed" ? "mixed"
+                      : "none"
+                    }
                   />
                 </div>
               )}

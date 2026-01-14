@@ -22,14 +22,17 @@ export interface ChipSelections {
   preference?: string;
 }
 
+export type CategoryContext = "beer" | "soft_drink" | "mixed" | "none";
+
 interface FollowUpChipsProps {
   onSubmit: (message: string, selections: ChipSelections) => void;
   isLoading?: boolean;
   initialSelections?: ChipSelections;
   isModifyMode?: boolean;
+  categoryContext?: CategoryContext;
 }
 
-const chipGroupsData = [
+const budgetHeadcountGroups = [
   {
     id: "budget",
     labelKey: "chips.budget",
@@ -52,26 +55,59 @@ const chipGroupsData = [
       { value: "10+", labelKey: "chips.headcount.10+" },
     ],
   },
-  {
-    id: "preference",
-    labelKey: "chips.preference",
-    icon: <Package className="w-3 h-3" />,
-    options: [
-      { value: "beer", labelKey: "chips.pref.beer" },
-      { value: "non-alcohol", labelKey: "chips.pref.non-alcohol" },
-      { value: "snacks", labelKey: "chips.pref.snacks" },
-      { value: "mixed", labelKey: "chips.pref.mixed" },
-    ],
-  },
 ];
+
+const beerPreferenceOptions = [
+  { value: "beer", labelKey: "chips.pref.beer" },
+  { value: "bitter", labelKey: "chips.pref.bitter" },
+  { value: "light-beer", labelKey: "chips.pref.light" },
+  { value: "craft", labelKey: "chips.pref.craft" },
+];
+
+const softDrinkPreferenceOptions = [
+  { value: "non-alcohol", labelKey: "chips.pref.non-alcohol" },
+  { value: "fruity", labelKey: "chips.pref.fruity" },
+  { value: "tea", labelKey: "chips.pref.tea" },
+  { value: "sparkling", labelKey: "chips.pref.sparkling" },
+];
+
+const defaultPreferenceOptions = [
+  { value: "beer", labelKey: "chips.pref.beer" },
+  { value: "non-alcohol", labelKey: "chips.pref.non-alcohol" },
+  { value: "snacks", labelKey: "chips.pref.snacks" },
+  { value: "mixed", labelKey: "chips.pref.mixed" },
+];
+
+function getChipGroupsData(categoryContext: CategoryContext) {
+  let preferenceOptions = defaultPreferenceOptions;
+  
+  if (categoryContext === "beer") {
+    preferenceOptions = beerPreferenceOptions;
+  } else if (categoryContext === "soft_drink") {
+    preferenceOptions = softDrinkPreferenceOptions;
+  }
+  
+  return [
+    ...budgetHeadcountGroups,
+    {
+      id: "preference",
+      labelKey: "chips.preference",
+      icon: <Package className="w-3 h-3" />,
+      options: preferenceOptions,
+    },
+  ];
+}
 
 export function FollowUpChips({ 
   onSubmit, 
   isLoading, 
   initialSelections = {},
-  isModifyMode = false 
+  isModifyMode = false,
+  categoryContext = "none"
 }: FollowUpChipsProps) {
   const { t } = useLanguageContext();
+  const chipGroupsData = getChipGroupsData(categoryContext);
+  
   const [selections, setSelections] = useState<Record<string, string>>(() => {
     const initial: Record<string, string> = {};
     if (initialSelections.budget) initial.budget = initialSelections.budget;
