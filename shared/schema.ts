@@ -9,7 +9,7 @@ export const productOfferSchema = z.object({
 
 export type ProductOffer = z.infer<typeof productOfferSchema>;
 
-// Product Schema
+// Product Schema (for static ads catalog)
 export const productSchema = z.object({
   asahi_id: z.string(),
   name_ja: z.string(),
@@ -25,9 +25,25 @@ export const productSchema = z.object({
 
 export type Product = z.infer<typeof productSchema>;
 
-// Bundle Item Schema
+// External Product Schema (for GPT-generated recommendations)
+export const externalProductSchema = z.object({
+  name: z.string(),
+  name_en: z.string().optional(),
+  description: z.string().optional(),
+  brand: z.string().optional(),
+  image_url: z.string().optional(),
+  portal: z.enum(["amazon", "rakuten"]),
+  portal_url: z.string(),
+  price: z.number(),
+  quantity_info: z.string().optional(),
+});
+
+export type ExternalProduct = z.infer<typeof externalProductSchema>;
+
+// Bundle Item Schema (supports both static and external products)
 export const bundleItemSchema = z.object({
-  product: productSchema,
+  product: productSchema.optional(),
+  external_product: externalProductSchema.optional(),
   quantity: z.number(),
   portal: z.enum(["amazon", "rakuten", "lohaco"]),
   price: z.number(),
@@ -59,6 +75,16 @@ export const chatMessageSchema = z.object({
 
 export type ChatMessage = z.infer<typeof chatMessageSchema>;
 
+// Delivery Context Schema (persisted for continuity)
+export const deliveryContextSchema = z.object({
+  date: z.string().optional(),
+  time: z.string().optional(),
+  occasion: z.string().optional(),
+  guest_count: z.number().optional(),
+});
+
+export type DeliveryContext = z.infer<typeof deliveryContextSchema>;
+
 // Chat Session Schema
 export const chatSessionSchema = z.object({
   id: z.string(),
@@ -72,6 +98,7 @@ export const chatSessionSchema = z.object({
     budget: z.number().optional(),
     preferences: z.array(z.string()).optional(),
   }).optional(),
+  delivery_context: deliveryContextSchema.optional(),
 });
 
 export type ChatSession = z.infer<typeof chatSessionSchema>;
