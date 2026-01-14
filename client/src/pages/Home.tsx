@@ -1,7 +1,7 @@
 import { useState, useEffect, useRef } from "react";
 import { Menu, X, MessageSquare, ShoppingBag, RotateCcw } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
-import type { ChatMessage as ChatMessageType, Product, Bundle } from "@shared/schema";
+import type { ChatMessage as ChatMessageType, Product, Bundle, OrderDetails } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
 import { ChatMessage, TypingIndicator } from "@/components/ChatMessage";
 import { ChatInput } from "@/components/ChatInput";
@@ -10,7 +10,6 @@ import { ThemeToggle } from "@/components/ThemeToggle";
 import { LanguageToggle } from "@/components/LanguageToggle";
 import { FollowUpChips, ModifyConditionsButton, type ChipSelections } from "@/components/FollowUpChips";
 import { DeliveryFlow } from "@/components/DeliveryFlow";
-import { OrderReceipt } from "@/components/OrderReceipt";
 import { OrderHistoryModal, saveOrderToHistory, type OrderHistoryItem } from "@/components/OrderHistoryModal";
 import { Button } from "@/components/ui/button";
 import { ScrollArea } from "@/components/ui/scroll-area";
@@ -39,13 +38,6 @@ export default function Home() {
   const [selectedBundle, setSelectedBundle] = useState<Bundle | null>(null);
   const [showDeliveryFlow, setShowDeliveryFlow] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
-  const [orderDetails, setOrderDetails] = useState<{
-    orderNumbers: { portal: string; orderNumber: string }[];
-    items: { name: string; portal: string; price: number; quantity: number }[];
-    totalPrice: number;
-    deliveryDate: string;
-    deliveryTime: string;
-  } | null>(null);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
   const [lastCategoryIntent, setLastCategoryIntent] = useState<string | undefined>(undefined);
   const [previousDeliveryContext, setPreviousDeliveryContext] = useState<{ date: string; time: string } | null>(null);
@@ -163,8 +155,6 @@ export default function Home() {
     // Clear order state when user continues chatting after order placement
     if (orderPlaced) {
       setOrderPlaced(false);
-      setOrderDetails(null);
-      setSelectedBundle(null);
     }
     
     chatMutation.mutate(message);
@@ -291,7 +281,7 @@ export default function Home() {
     
     setLastCategoryIntent(undefined);
     
-    const orderDetailsData = {
+    const orderDetailsData: OrderDetails = {
       orderNumbers,
       items,
       totalPrice: selectedBundle.total_price,
@@ -299,7 +289,15 @@ export default function Home() {
       deliveryTime: time,
     };
     
-    setOrderDetails(orderDetailsData);
+    const orderMessage: ChatMessageType = {
+      id: `order-${Date.now()}`,
+      role: "assistant",
+      content: "",
+      timestamp: Date.now(),
+      message_type: "order",
+      order_details: orderDetailsData,
+    };
+    setMessages((prev) => [...prev, orderMessage]);
     
     saveOrderToHistory({
       id: `order-${Date.now()}`,
@@ -314,6 +312,7 @@ export default function Home() {
     setOrderPlaced(true);
     setShowDeliveryFlow(false);
     setPreviousDeliveryContext({ date, time });
+    setSelectedBundle(null);
   };
     
   return (
@@ -450,10 +449,6 @@ export default function Home() {
                   }}
                   previousDelivery={previousDeliveryContext}
                 />
-              )}
-              
-              {orderPlaced && orderDetails && (
-                <OrderReceipt orderDetails={orderDetails} />
               )}
               
               <div ref={messagesEndRef} />
