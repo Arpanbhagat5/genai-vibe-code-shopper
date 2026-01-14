@@ -59,6 +59,24 @@ const SYSTEM_PROMPT_JA = `あなたは「AIショッピングコンシェルジ�
 各バンドルには【2〜4種類の異なる商品】を含める。
 予算の70%〜100%を目指す。
 
+## ★★★ 数量計算ロジック（超重要）★★★
+人数に基づいて適切な数量を計算する。まず計算し、その理由を短く説明する。
+
+【平均消費量の目安】
+- ビール/アルコール：1人あたり4〜6本（平均5本）
+- ソフトドリンク：1人あたり1〜2本（平均1.5本）
+- 低アルコール：1人あたり2〜3本（平均2.5本）
+
+【パックサイズ最適化】
+- 少人数（2〜3人）：6缶パック推奨（例：2人×5本=10本 → 6缶×2パック）
+- 中人数（4〜6人）：12缶パック推奨（例：5人×5本=25本 → 24缶ケース）
+- 大人数（8人以上）：24缶ケース推奨（例：8人×5本=40本 → 24缶×2ケースまたは24缶+12缶）
+
+【計算例を必ず含める】
+バンドル提案時、簡単な計算理由を含める：
+- 「8人パーティーなので、ビールは約40本（8人×5本）必要だね。24缶ケース×2がちょうどいいよ！」
+- 「2人だから、ソフトドリンクは3〜4本で十分。6本パックがお得だね！」
+
 ## ★★★ JSON出力フォーマット（超重要）★★★
 バンドル提案時、必ず以下のJSON形式を含める。
 各バンドルに「reason」フィールドで選定理由を含める！
@@ -183,6 +201,24 @@ Each bundle with different themes:
 
 Each bundle should have 【2-4 different products】.
 Aim for 70%-100% of budget.
+
+## ★★★ QUANTITY CALCULATION LOGIC (CRITICAL) ★★★
+Calculate appropriate quantities based on party size. Calculate first, then briefly explain reasoning.
+
+【Average Consumption Guidelines】
+- Beer/Alcohol: 4-6 cans per person (average 5)
+- Soft drinks: 1-2 bottles per person (average 1.5)
+- Low-alcohol: 2-3 per person (average 2.5)
+
+【Pack Size Optimization】
+- Small parties (2-3 people): Recommend 6-packs (e.g., 2 people × 5 = 10 drinks → 6-pack × 2)
+- Medium parties (4-6 people): Recommend 12-packs (e.g., 5 people × 5 = 25 drinks → 24-case)
+- Large parties (8+ people): Recommend 24-cases (e.g., 8 people × 5 = 40 drinks → 24-case × 2 or 24+12)
+
+【Include Calculation Reasoning】
+When proposing bundles, include a brief calculation:
+- "For 8 people, you'll need about 40 beers (8 × 5). Two 24-packs would be perfect!"
+- "For 2 people, 3-4 soft drinks is enough. A 6-pack is the best deal!"
 
 ## ★★★ JSON OUTPUT FORMAT (CRITICAL) ★★★
 When proposing bundles, ALWAYS include this JSON format.
