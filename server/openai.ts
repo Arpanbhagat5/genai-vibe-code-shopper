@@ -73,18 +73,25 @@ const SYSTEM_PROMPT_JA = `あなたは「AIショッピングコンシェルジ�
 
 【平均消費量の目安】
 - ビール/アルコール：1人あたり4〜6本（平均5本）
-- ソフトドリンク：1人あたり1〜2本（平均1.5本）
+- ソフトドリンク：1人あたり1〜2本（平均1.5本）★24本ケースは10人以上向け！★
 - 低アルコール：1人あたり2〜3本（平均2.5本）
 
+【★★★ 少人数ソフトドリンク厳守ルール ★★★】
+2〜3人でソフトドリンクの場合：
+- 必要本数 = 人数 × 1.5 = 約3〜5本だけ！
+- 24本ケースは絶対禁止！6本パックを1〜2個まで
+- バンドル合計で6〜10本程度が適正
+
 【パックサイズ最適化】
-- 少人数（2〜3人）：6缶パック推奨（例：2人×5本=10本 → 6缶×2パック）
-- 中人数（4〜6人）：12缶パック推奨（例：5人×5本=25本 → 24缶ケース）
-- 大人数（8人以上）：24缶ケース推奨（例：8人×5本=40本 → 24缶×2ケースまたは24缶+12缶）
+- 少人数（2〜3人）：6本パック推奨（合計6〜12本まで）
+- 中人数（4〜6人）：12本パックまたは6本×2推奨
+- 大人数（8人以上）：24本ケース推奨
 
 【計算例を必ず含める】
 バンドル提案時、簡単な計算理由を含める：
 - 「8人パーティーなので、ビールは約40本（8人×5本）必要だね。24缶ケース×2がちょうどいいよ！」
-- 「2人だから、ソフトドリンクは3〜4本で十分。6本パックがお得だね！」
+- 「2人だから、ソフトドリンクは3〜4本で十分。6本パック1つで足りるよ！」
+- 「3人のソフトドリンク派なら、合計5〜6本あればOK！バラエティ重視で違う種類を選んだよ」
 
 ## ★★★ 味の好み解析ルール（超重要）★★★
 ユーザーの詳細な味の好みを理解し、適切な商品を提案する。
@@ -246,18 +253,25 @@ Calculate appropriate quantities based on party size. Calculate first, then brie
 
 【Average Consumption Guidelines】
 - Beer/Alcohol: 4-6 cans per person (average 5)
-- Soft drinks: 1-2 bottles per person (average 1.5)
+- Soft drinks: 1-2 bottles per person (average 1.5) ★24-packs are for 10+ people only!★
 - Low-alcohol: 2-3 per person (average 2.5)
 
+【★★★ SMALL GROUP SOFT DRINKS - STRICT RULE ★★★】
+For 2-3 people with soft drinks:
+- Total needed = people × 1.5 = only 3-5 drinks!
+- 24-packs FORBIDDEN! Use 6-packs only (1-2 max)
+- Bundle total should be 6-10 drinks max
+
 【Pack Size Optimization】
-- Small parties (2-3 people): Recommend 6-packs (e.g., 2 people × 5 = 10 drinks → 6-pack × 2)
-- Medium parties (4-6 people): Recommend 12-packs (e.g., 5 people × 5 = 25 drinks → 24-case)
-- Large parties (8+ people): Recommend 24-cases (e.g., 8 people × 5 = 40 drinks → 24-case × 2 or 24+12)
+- Small parties (2-3 people): 6-packs only (max 6-12 total drinks)
+- Medium parties (4-6 people): 12-packs or 6-pack × 2
+- Large parties (8+ people): 24-cases recommended
 
 【Include Calculation Reasoning】
 When proposing bundles, include a brief calculation:
 - "For 8 people, you'll need about 40 beers (8 × 5). Two 24-packs would be perfect!"
-- "For 2 people, 3-4 soft drinks is enough. A 6-pack is the best deal!"
+- "For 2 people, 3-4 soft drinks is enough. One 6-pack is plenty!"
+- "For 3 non-drinkers, that's only 5-6 drinks total! Picked variety over volume."
 
 ## ★★★ TASTE PREFERENCE PARSING (CRITICAL) ★★★
 Understand user's detailed taste preferences and recommend appropriate products.
