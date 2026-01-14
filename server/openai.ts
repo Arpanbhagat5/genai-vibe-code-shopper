@@ -452,7 +452,10 @@ function detectCategoryIntent(userMessage: string): CategoryIntent | undefined {
   const softDrinkKeywords = [
     "ソフトドリンク", "soft drink", "ジュース", "juice", "お茶", "tea", 
     "コーラ", "cola", "炭酸", "soda", "ノンアル", "non-alc", "non alc",
-    "アルコールなし", "no alcohol", "子供", "kids", "children"
+    "アルコールなし", "no alcohol", "子供", "kids", "children",
+    "飲まない", "don't drink", "doesn't drink", "お酒飲まない", "お酒を飲まない",
+    "アルコール飲まない", "飲めない", "can't drink", "cannot drink",
+    "水", "water", "緑茶", "紅茶", "麦茶", "ウーロン茶"
   ];
   
   const lowAlcKeywords = [
