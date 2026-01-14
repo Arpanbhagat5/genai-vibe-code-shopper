@@ -54,6 +54,7 @@ export default function Home() {
   const [lastCategoryIntent, setLastCategoryIntent] = useState<string | undefined>(undefined);
   const [previousDeliveryContext, setPreviousDeliveryContext] = useState<{ date: string; time: string } | null>(null);
   const [selectedBundleIds, setSelectedBundleIds] = useState<Set<string>>(new Set());
+  const [inputMessage, setInputMessage] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -277,7 +278,7 @@ export default function Home() {
     const msg = chipMessages[chip.id];
     const message = language === "ja" ? msg?.ja : msg?.en;
     if (message) {
-      handleSendMessage(message);
+      setInputMessage(message);
     }
     if (isMobile) {
       setIsPanelOpen(false);
@@ -518,8 +519,13 @@ export default function Home() {
           </ScrollArea>
           
           <ChatInput
-            onSend={handleSendMessage}
+            onSend={(msg) => {
+              handleSendMessage(msg);
+              setInputMessage("");
+            }}
             isLoading={chatMutation.isPending}
+            value={inputMessage}
+            onChange={setInputMessage}
           />
         </div>
         
