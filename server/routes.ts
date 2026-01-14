@@ -2,7 +2,7 @@ import type { Express } from "express";
 import { createServer, type Server } from "http";
 import { storage } from "./storage";
 import { generateChatResponse, isOpenAIConfigured } from "./openai";
-import { chatRequestSchema, type ChatMessage } from "@shared/schema";
+import { chatRequestSchema, deliveryContextSchema, type ChatMessage } from "@shared/schema";
 import { z } from "zod";
 
 export async function registerRoutes(
@@ -73,15 +73,13 @@ export async function registerRoutes(
       
       await storage.addMessage(session_id, userMessage);
       
-      const products = await storage.getProducts();
-      
       const conversationHistory = session.messages.map((m) => ({
         role: m.role,
         content: m.content,
       }));
       conversationHistory.push({ role: "user", content: message });
       
-      const aiResponse = await generateChatResponse(conversationHistory, products, language);
+      const aiResponse = await generateChatResponse(conversationHistory, language, session.delivery_context);
       
       const assistantMessage: ChatMessage = {
         id: `assistant-${Date.now()}`,
@@ -104,6 +102,29 @@ export async function registerRoutes(
       console.error("Chat error:", error);
       const errorMessage = error instanceof Error ? error.message : "Failed to process chat message";
       res.status(500).json({ error: errorMessage });
+    }
+  });
+
+  app.post("/api/session/:id/delivery-context", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const parsed = deliveryContextSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: "Invalid delivery context", details: parsed.error });
+      }
+
+      const session = await storage.getSession(id);
+      if (!session) {
+        return res.status(404).json({ error: "Session not found" });
+      }
+
+      await storage.updateDeliveryContext(id, parsed.data);
+      const updatedSession = await storage.getSession(id);
+
+      res.json({ session: updatedSession });
+    } catch (error) {
+      console.error("Delivery context update error:", error);
+      res.status(500).json({ error: "Failed to update delivery context" });
     }
   });
 

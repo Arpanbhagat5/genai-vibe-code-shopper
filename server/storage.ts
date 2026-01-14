@@ -1,4 +1,4 @@
-import type { ChatSession, ChatMessage, Product } from "@shared/schema";
+import type { ChatSession, ChatMessage, Product, DeliveryContext } from "@shared/schema";
 import { products, useCaseChips } from "./data/products";
 import { randomUUID } from "crypto";
 
@@ -6,6 +6,7 @@ export interface IStorage {
   createSession(): Promise<ChatSession>;
   getSession(id: string): Promise<ChatSession | undefined>;
   addMessage(sessionId: string, message: ChatMessage): Promise<void>;
+  updateDeliveryContext(sessionId: string, deliveryContext: DeliveryContext): Promise<void>;
   getProducts(): Promise<Product[]>;
   getUseCaseChips(): Promise<typeof useCaseChips>;
 }
@@ -40,6 +41,13 @@ export class MemStorage implements IStorage {
     const session = this.sessions.get(sessionId);
     if (session) {
       session.messages.push(message);
+    }
+  }
+
+  async updateDeliveryContext(sessionId: string, deliveryContext: DeliveryContext): Promise<void> {
+    const session = this.sessions.get(sessionId);
+    if (session) {
+      session.delivery_context = deliveryContext;
     }
   }
 
