@@ -1,4 +1,4 @@
-import { ExternalLink, ShoppingCart, Tag, Crown, Sparkles, TrendingUp, Heart, Leaf, ShoppingBag } from "lucide-react";
+import { ExternalLink, ShoppingCart, Tag, Crown, Sparkles, TrendingUp, Heart, Leaf, ShoppingBag, CheckCircle } from "lucide-react";
 import { SiAmazon } from "react-icons/si";
 import type { Bundle, BundleItem, ExternalProduct } from "@shared/schema";
 import { Card } from "@/components/ui/card";
@@ -12,6 +12,7 @@ interface BundleCardProps {
   bundle: Bundle;
   compact?: boolean;
   onSelect?: (bundle: Bundle) => void;
+  isSelected?: boolean;
 }
 
 function formatPrice(price: number): string {
@@ -152,14 +153,29 @@ function BundleItemRow({ item }: { item: BundleItem }) {
   );
 }
 
-export function BundleCard({ bundle, compact = false, onSelect }: BundleCardProps) {
+export function BundleCard({ bundle, compact = false, onSelect, isSelected = false }: BundleCardProps) {
   const { t, language } = useLanguageContext();
   
   return (
     <Card 
-      className="overflow-hidden h-full flex flex-col" 
+      className={`overflow-hidden h-full flex flex-col relative transition-all duration-300 ${
+        isSelected 
+          ? "ring-2 ring-primary ring-offset-2 ring-offset-background" 
+          : ""
+      }`}
       data-testid={`bundle-card-${bundle.id}`}
     >
+      {isSelected && (
+        <div className="absolute inset-0 bg-primary/5 pointer-events-none z-10" />
+      )}
+      {isSelected && (
+        <div className="absolute top-2 right-2 z-20">
+          <Badge className="bg-primary text-primary-foreground gap-1 shadow-md">
+            <CheckCircle className="w-3 h-3" />
+            <span className="text-[10px]">{language === "ja" ? "選択中" : "Selected"}</span>
+          </Badge>
+        </div>
+      )}
       <div className="bg-primary/5 px-3 py-2 border-b border-card-border">
         <div className="flex items-center justify-between gap-2">
           {bundle.tag ? (
@@ -221,9 +237,10 @@ export function BundleCard({ bundle, compact = false, onSelect }: BundleCardProp
 interface BundleGridProps {
   bundles: Bundle[];
   onBundleSelect?: (bundle: Bundle) => void;
+  selectedBundleId?: string | null;
 }
 
-export function BundleGrid({ bundles, onBundleSelect }: BundleGridProps) {
+export function BundleGrid({ bundles, onBundleSelect, selectedBundleId }: BundleGridProps) {
   if (bundles.length === 0) return null;
   
   const gridCols = bundles.length === 1 
@@ -243,6 +260,7 @@ export function BundleGrid({ bundles, onBundleSelect }: BundleGridProps) {
           bundle={bundle} 
           compact={bundles.length > 1} 
           onSelect={onBundleSelect}
+          isSelected={selectedBundleId === bundle.id}
         />
       ))}
     </div>

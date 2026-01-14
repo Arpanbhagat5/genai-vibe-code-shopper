@@ -5,6 +5,7 @@ import { BundleCard, BundleGrid } from "./BundleCard";
 interface ChatMessageProps {
   message: ChatMessageType;
   onBundleSelect?: (bundle: Bundle) => void;
+  selectedBundleId?: string | null;
 }
 
 function renderMarkdown(text: string): string {
@@ -19,7 +20,7 @@ function renderMarkdown(text: string): string {
     .replace(/\n/g, '<br/>');
 }
 
-export function ChatMessage({ message, onBundleSelect }: ChatMessageProps) {
+export function ChatMessage({ message, onBundleSelect, selectedBundleId }: ChatMessageProps) {
   const isUser = message.role === "user";
   const hasBundles = message.bundles && message.bundles.length > 0;
   const hasSingleBundle = message.bundle && !hasBundles;
@@ -64,12 +65,20 @@ export function ChatMessage({ message, onBundleSelect }: ChatMessageProps) {
         </div>
         
         {hasBundles && (
-          <BundleGrid bundles={message.bundles!} onBundleSelect={onBundleSelect} />
+          <BundleGrid 
+            bundles={message.bundles!} 
+            onBundleSelect={onBundleSelect} 
+            selectedBundleId={selectedBundleId}
+          />
         )}
         
         {hasSingleBundle && (
           <div className="w-full max-w-sm">
-            <BundleCard bundle={message.bundle!} onSelect={onBundleSelect} />
+            <BundleCard 
+              bundle={message.bundle!} 
+              onSelect={onBundleSelect} 
+              isSelected={selectedBundleId === message.bundle!.id}
+            />
           </div>
         )}
       </div>

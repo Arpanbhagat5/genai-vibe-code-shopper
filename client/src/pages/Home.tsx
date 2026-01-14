@@ -456,6 +456,7 @@ export default function Home() {
                   key={message.id} 
                   message={message} 
                   onBundleSelect={!showDeliveryFlow && !orderPlaced ? handleBundleSelect : undefined}
+                  selectedBundleId={selectedBundle?.id}
                 />
               ))}
               
