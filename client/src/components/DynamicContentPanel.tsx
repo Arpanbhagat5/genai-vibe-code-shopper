@@ -39,7 +39,7 @@ function PersonaCard() {
             <Star className="w-3 h-3 text-purple-600 dark:text-purple-400" />
           </div>
           <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">
-            {language === "ja" ? "デモシナリオ" : "Demo Scenario"}
+            {language === "ja" ? "Gen Z ユーザー" : "Gen Z User"}
           </span>
         </div>
         
@@ -63,8 +63,8 @@ function PersonaCard() {
             </div>
             <p className="text-[10px] text-muted-foreground leading-relaxed">
               {language === "ja" 
-                ? "来週の誕生日パーティーを計画中。友達10人くらい。ビールとソフトドリンク両方探してる。"
-                : "Planning a birthday party next week. About 10 friends. Looking for both beer and soft drinks."
+                ? "都内在住のフリーランサー。TikTokとInstagramが情報源。買い物はAIにおまかせ派。"
+                : "Freelancer in Tokyo. Gets info from TikTok & Instagram. Lets AI handle shopping."
               }
             </p>
           </div>
