@@ -32,64 +32,64 @@ function PersonaCard() {
   const { language } = useLanguageContext();
   
   return (
-    <Card className="overflow-hidden border-purple-500/20 bg-gradient-to-br from-purple-500/5 via-pink-500/5 to-orange-500/5">
-      <div className="p-3">
-        <div className="flex items-center gap-2 mb-2">
-          <div className="w-6 h-6 rounded-full bg-purple-500/20 flex items-center justify-center">
-            <Star className="w-3 h-3 text-purple-600 dark:text-purple-400" />
+    <Card className="overflow-hidden border-purple-500/30 bg-gradient-to-r from-purple-600/20 via-pink-500/15 to-purple-500/20 dark:from-purple-600/30 dark:via-pink-500/20 dark:to-purple-500/30">
+      <div className="p-4">
+        <div className="flex items-center gap-2 mb-3">
+          <div className="w-6 h-6 rounded-full bg-purple-500/30 flex items-center justify-center">
+            <Star className="w-3 h-3 text-purple-600 dark:text-purple-300" />
           </div>
-          <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">
+          <span className="text-xs font-bold text-purple-700 dark:text-purple-200">
             {language === "ja" ? "プロフィール" : "Profile"}
           </span>
         </div>
         
-        <div className="flex gap-3">
-          <div className="w-14 h-14 rounded-full overflow-hidden flex-shrink-0 ring-2 ring-purple-300/50 dark:ring-purple-600/50">
+        <div className="flex gap-4">
+          <div className="w-20 h-20 rounded-xl overflow-hidden flex-shrink-0 ring-3 ring-purple-400/50 dark:ring-purple-500/60 shadow-lg">
             <img 
               src={personaImage} 
-              alt="Gen Z Persona" 
+              alt="User Profile" 
               className="w-full h-full object-cover"
             />
           </div>
           
-          <div className="flex-1 min-w-0">
-            <div className="flex items-center gap-1.5 mb-1">
-              <span className="text-sm font-semibold">
+          <div className="flex-1 min-w-0 flex flex-col justify-center">
+            <div className="flex items-center gap-2 mb-1.5">
+              <span className="text-base font-bold">
                 {language === "ja" ? "みく" : "Miku"}
               </span>
-              <Badge variant="secondary" className="text-[9px] px-1 py-0 h-4 bg-pink-100 text-pink-700 dark:bg-pink-900/30 dark:text-pink-300">
+              <Badge className="text-[9px] px-1.5 py-0 h-4 bg-pink-500/20 text-pink-700 dark:bg-pink-500/30 dark:text-pink-200 border-pink-400/30">
                 21{language === "ja" ? "歳" : "yo"}
               </Badge>
             </div>
-            <p className="text-[10px] text-muted-foreground leading-relaxed">
+            <p className="text-[11px] text-foreground/70 leading-relaxed">
               {language === "ja" 
-                ? "都内在住のフリーランサー。TikTokとInstagramが情報源。買い物はAIにおまかせ派。"
-                : "Freelancer in Tokyo. Gets info from TikTok & Instagram. Lets AI handle shopping."
+                ? "都内在住フリーランサー。TikTok・Instagram派。買い物はAIにおまかせ。"
+                : "Tokyo freelancer. TikTok & Instagram user. Lets AI handle shopping."
               }
             </p>
+            
+            <div className="mt-2 flex flex-wrap gap-1">
+              <Badge variant="outline" className="text-[8px] px-1 py-0 h-3.5 border-purple-400/50 text-purple-600 dark:text-purple-300 bg-purple-500/10">
+                <Heart className="w-2 h-2 mr-0.5" />
+                {language === "ja" ? "健康志向" : "Health"}
+              </Badge>
+              <Badge variant="outline" className="text-[8px] px-1 py-0 h-3.5 border-blue-400/50 text-blue-600 dark:text-blue-300 bg-blue-500/10">
+                <MessageCircle className="w-2 h-2 mr-0.5" />
+                {language === "ja" ? "AI派" : "AI-native"}
+              </Badge>
+              <Badge variant="outline" className="text-[8px] px-1 py-0 h-3.5 border-orange-400/50 text-orange-600 dark:text-orange-300 bg-orange-500/10">
+                <Sparkles className="w-2 h-2 mr-0.5" />
+                {language === "ja" ? "新しもの好き" : "Trendy"}
+              </Badge>
+            </div>
           </div>
         </div>
         
-        <div className="mt-3 flex flex-wrap gap-1.5">
-          <Badge variant="outline" className="text-[9px] px-1.5 py-0 h-4 border-purple-300/50 text-purple-600 dark:text-purple-400">
-            <Heart className="w-2 h-2 mr-0.5" />
-            {language === "ja" ? "健康志向" : "Health-conscious"}
-          </Badge>
-          <Badge variant="outline" className="text-[9px] px-1.5 py-0 h-4 border-blue-300/50 text-blue-600 dark:text-blue-400">
-            <MessageCircle className="w-2 h-2 mr-0.5" />
-            {language === "ja" ? "AI活用派" : "AI-native"}
-          </Badge>
-          <Badge variant="outline" className="text-[9px] px-1.5 py-0 h-4 border-orange-300/50 text-orange-600 dark:text-orange-400">
-            <Sparkles className="w-2 h-2 mr-0.5" />
-            {language === "ja" ? "新しいもの好き" : "Open to new brands"}
-          </Badge>
-        </div>
-        
-        <div className="mt-3 p-2 rounded-md bg-white/50 dark:bg-black/20">
-          <p className="text-[10px] text-muted-foreground italic text-center">
+        <div className="mt-3 p-2 rounded-lg bg-white/60 dark:bg-black/30 border border-purple-300/20">
+          <p className="text-[10px] text-foreground/60 italic text-center">
             {language === "ja" 
-              ? "「特定のブランドにこだわらない。AIがおすすめするなら試してみる！」"
-              : "\"Not loyal to specific brands. If AI recommends it, I'll try it!\""
+              ? "「特定ブランドにこだわらない。AIのおすすめなら試してみる！」"
+              : "\"Not loyal to brands. If AI recommends it, I'll try it!\""
             }
           </p>
         </div>
