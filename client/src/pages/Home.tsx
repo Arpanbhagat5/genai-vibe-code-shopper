@@ -368,16 +368,6 @@ export default function Home() {
     setOrderPlaced(true);
     setShowDeliveryFlow(false);
     setPreviousDeliveryContext({ date, time });
-    
-    const orderMessage: ChatMessageType = {
-      id: `order-${Date.now()}`,
-      role: "assistant",
-      content: language === "ja"
-        ? `他にお探しのものはありますか？追加のおつまみや、次回のイベント用のストックなど、お気軽にご相談ください。`
-        : `Is there anything else you're looking for? I can help with snacks, drinks for your next event, or building up your home stock.`,
-      timestamp: Date.now(),
-    };
-    setMessages((prev) => [...prev, orderMessage]);
   };
     
   return (
