@@ -289,15 +289,26 @@ export default function Home() {
       deliveryTime: time,
     };
     
-    const orderMessage: ChatMessageType = {
-      id: `order-${Date.now()}`,
-      role: "assistant",
-      content: "",
-      timestamp: Date.now(),
-      message_type: "order",
-      order_details: orderDetailsData,
-    };
-    setMessages((prev) => [...prev, orderMessage]);
+    try {
+      const response = await apiRequest("POST", `/api/session/${sessionId}/order`, {
+        order_details: orderDetailsData,
+      });
+      const data = await response.json();
+      if (data.message) {
+        setMessages((prev) => [...prev, data.message]);
+      }
+    } catch (error) {
+      console.error("Failed to save order:", error);
+      const orderMessage: ChatMessageType = {
+        id: `order-${Date.now()}`,
+        role: "assistant",
+        content: "",
+        timestamp: Date.now(),
+        message_type: "order",
+        order_details: orderDetailsData,
+      };
+      setMessages((prev) => [...prev, orderMessage]);
+    }
     
     saveOrderToHistory({
       id: `order-${Date.now()}`,
