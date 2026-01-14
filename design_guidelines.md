@@ -1,4 +1,4 @@
-# Asahi Concierge Shopping Assistant - Design Guidelines
+# GenAI Concierge Shopping Assistant - Design Guidelines
 
 ## Design Approach
 **System-Based with Japanese E-commerce Influence**: Drawing from Material Design's clarity combined with patterns from Rakuten and Lohaco for familiar Japanese shopping experiences. Focus on functional elegance that builds trust while maintaining conversational warmth.
