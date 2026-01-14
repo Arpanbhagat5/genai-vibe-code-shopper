@@ -1,4 +1,4 @@
-import { TrendingUp, Users, Sparkles, Heart, Star, MessageCircle, History, MoreHorizontal } from "lucide-react";
+import { TrendingUp, Users, Sparkles, Heart, Star, MessageCircle, History, MoreHorizontal, CheckCircle2 } from "lucide-react";
 import type { Product } from "@shared/schema";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
@@ -47,7 +47,8 @@ function PersonaCard() {
               <span className="text-base font-bold">
                 {language === "ja" ? "みく" : "Miku"}
               </span>
-              <Badge className="text-[9px] px-1.5 py-0 h-4 bg-pink-500/20 text-pink-700 dark:bg-pink-500/30 dark:text-pink-200 border-pink-400/30">
+              <Badge className="text-[9px] px-1.5 py-0 h-4 bg-green-500/20 text-green-700 dark:bg-green-500/30 dark:text-green-200 border-green-400/30 flex items-center gap-0.5">
+                <CheckCircle2 className="w-2.5 h-2.5" />
                 21{language === "ja" ? "歳" : "yo"}
               </Badge>
             </div>
