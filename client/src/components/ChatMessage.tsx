@@ -1,6 +1,7 @@
 import { Bot } from "lucide-react";
 import type { ChatMessage as ChatMessageType, Bundle } from "@shared/schema";
 import { BundleCard, BundleGrid } from "./BundleCard";
+import { OrderReceipt } from "./OrderReceipt";
 import personaImage from "@assets/generated_images/gen_z_japanese_woman_portrait.png";
 
 interface ChatMessageProps {
@@ -25,6 +26,15 @@ export function ChatMessage({ message, onBundleSelect, selectedBundleIds }: Chat
   const isUser = message.role === "user";
   const hasBundles = message.bundles && message.bundles.length > 0;
   const hasSingleBundle = message.bundle && !hasBundles;
+  const isOrderMessage = message.message_type === "order" && message.order_details;
+  
+  if (isOrderMessage) {
+    return (
+      <div className="animate-in fade-in slide-in-from-bottom-2 duration-200" data-testid={`message-order-${message.id}`}>
+        <OrderReceipt orderDetails={message.order_details!} />
+      </div>
+    );
+  }
   
   return (
     <div
