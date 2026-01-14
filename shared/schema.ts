@@ -82,6 +82,8 @@ export const deliveryContextSchema = z.object({
   time: z.string().optional(),
   occasion: z.string().optional(),
   guest_count: z.number().optional(),
+  budget: z.number().optional(),
+  spent_amount: z.number().optional(),
 });
 
 export type DeliveryContext = z.infer<typeof deliveryContextSchema>;

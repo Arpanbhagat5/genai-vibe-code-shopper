@@ -7,6 +7,7 @@ export interface IStorage {
   getSession(id: string): Promise<ChatSession | undefined>;
   addMessage(sessionId: string, message: ChatMessage): Promise<void>;
   updateDeliveryContext(sessionId: string, deliveryContext: DeliveryContext): Promise<void>;
+  addSpentAmount(sessionId: string, amount: number): Promise<void>;
   getProducts(): Promise<Product[]>;
   getUseCaseChips(): Promise<typeof useCaseChips>;
 }
@@ -48,6 +49,17 @@ export class MemStorage implements IStorage {
     const session = this.sessions.get(sessionId);
     if (session) {
       session.delivery_context = deliveryContext;
+    }
+  }
+
+  async addSpentAmount(sessionId: string, amount: number): Promise<void> {
+    const session = this.sessions.get(sessionId);
+    if (session) {
+      if (!session.delivery_context) {
+        session.delivery_context = {};
+      }
+      const currentSpent = session.delivery_context.spent_amount || 0;
+      session.delivery_context.spent_amount = currentSpent + amount;
     }
   }
 

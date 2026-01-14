@@ -128,5 +128,32 @@ export async function registerRoutes(
     }
   });
 
+  const spentAmountSchema = z.object({
+    amount: z.number().positive(),
+  });
+
+  app.post("/api/session/:id/spent", async (req, res) => {
+    try {
+      const { id } = req.params;
+      const parsed = spentAmountSchema.safeParse(req.body);
+      if (!parsed.success) {
+        return res.status(400).json({ error: "Invalid spent amount", details: parsed.error });
+      }
+
+      const session = await storage.getSession(id);
+      if (!session) {
+        return res.status(404).json({ error: "Session not found" });
+      }
+
+      await storage.addSpentAmount(id, parsed.data.amount);
+      const updatedSession = await storage.getSession(id);
+
+      res.json({ session: updatedSession });
+    } catch (error) {
+      console.error("Spent amount update error:", error);
+      res.status(500).json({ error: "Failed to update spent amount" });
+    }
+  });
+
   return httpServer;
 }

@@ -77,6 +77,15 @@ Full agentic commerce demo with complete ordering flow:
 - `OPENAI_API_KEY` - Required for AI chat functionality
 
 ## Recent Changes
+- January 14, 2026: LLM behavior improvements
+  - Context memory rules: AI reuses confirmed filters (budget, guest count, occasion), only asks for missing info
+  - Category-strict rules: Current intent (beer vs soft drink) respected, no mixing unless explicitly requested
+  - Budget tracking: Spent amount tracked per session, remaining budget calculated and shown to user
+  - Multi-bundle generation: 2-3 themed bundles per response (人気No.1, コスパ最適, プレミアム)
+  - Fair brand selection: No Asahi bias, natural popularity-based recommendations
+  - Bundle explanations: Each bundle includes 1-2 line reason explaining selection logic
+  - Updated persona card: Neutral Gen Z bio (freelancer, TikTok/Instagram user) instead of explicit demo scenario
+
 - January 13, 2026: Order history feature
   - Added OrderHistory component with localStorage persistence
   - Orders auto-save on placement (max 10 retained)
