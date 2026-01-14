@@ -532,8 +532,6 @@ export default function Home() {
           <div className="w-[40%] h-full animate-in fade-in slide-in-from-right-4 duration-300">
             <DynamicContentPanel
               products={products}
-              useCaseChips={useCaseChips}
-              onChipSelect={handleChipSelect}
               showcaseCategory={
                 lastCategoryIntent === "beer" ? "beer" 
                 : lastCategoryIntent === "soft_drink" || lastCategoryIntent === "low_alc" ? "soft_drink"
@@ -552,8 +550,6 @@ export default function Home() {
             <div className="fixed inset-y-0 right-0 w-[85%] max-w-md z-50 shadow-2xl animate-in slide-in-from-right duration-300">
               <DynamicContentPanel
                 products={products}
-                useCaseChips={useCaseChips}
-                onChipSelect={handleChipSelect}
                 showcaseCategory={
                   lastCategoryIntent === "beer" ? "beer" 
                   : lastCategoryIntent === "soft_drink" || lastCategoryIntent === "low_alc" ? "soft_drink"
