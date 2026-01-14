@@ -59,6 +59,7 @@ export const bundleSchema = z.object({
   savings: z.number().optional(),
   occasion: z.string().optional(),
   tag: z.string().optional(),
+  reason: z.string().optional(),
 });
 
 export type Bundle = z.infer<typeof bundleSchema>;

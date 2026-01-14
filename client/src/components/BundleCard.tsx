@@ -174,6 +174,9 @@ export function BundleCard({ bundle, compact = false, onSelect }: BundleCardProp
             </div>
           )}
         </div>
+        {bundle.reason && (
+          <p className="text-[10px] text-muted-foreground mt-1.5 leading-relaxed">{bundle.reason}</p>
+        )}
       </div>
       
       {bundle.items.length <= 3 ? (
