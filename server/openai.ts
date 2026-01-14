@@ -100,7 +100,16 @@ const SYSTEM_PROMPT_JA = `あなたは「AIショッピングコンシェルジ�
         "portal": "amazon",
         "portal_url": "https://www.amazon.co.jp/s?k=サントリー+金麦+350ml+24",
         "price": 3200,
-        "quantity": 2,
+        "quantity": 1,
+        "quantity_info": "24本入り"
+      },
+      {
+        "name": "アサヒ スーパードライ 350ml×24",
+        "brand": "アサヒ",
+        "portal": "rakuten",
+        "portal_url": "https://search.rakuten.co.jp/search/mall/アサヒ+スーパードライ+350ml+24",
+        "price": 4200,
+        "quantity": 1,
         "quantity_info": "24本入り"
       }
     ],
@@ -216,7 +225,16 @@ Include "reason" field explaining WHY this bundle!
         "portal": "amazon",
         "portal_url": "https://www.amazon.co.jp/s?k=Suntory+Kinmugi+350ml+24",
         "price": 3200,
-        "quantity": 2,
+        "quantity": 1,
+        "quantity_info": "24 cans"
+      },
+      {
+        "name": "Asahi Super Dry 350ml×24",
+        "brand": "Asahi",
+        "portal": "rakuten",
+        "portal_url": "https://search.rakuten.co.jp/search/mall/Asahi+Super+Dry+350ml+24",
+        "price": 4200,
+        "quantity": 1,
         "quantity_info": "24 cans"
       }
     ],
@@ -331,7 +349,7 @@ function cleanContentForDisplay(content: string): string {
 }
 
 function buildDeliveryContext(deliveryContext?: DeliveryContext, language: "ja" | "en" = "ja"): string {
-  if (!deliveryContext || (!deliveryContext.date && !deliveryContext.occasion)) {
+  if (!deliveryContext || (!deliveryContext.date && !deliveryContext.occasion && !deliveryContext.spent_amount)) {
     return "";
   }
 
@@ -341,8 +359,18 @@ function buildDeliveryContext(deliveryContext?: DeliveryContext, language: "ja" 
     if (deliveryContext.guest_count) context += `人数: ${deliveryContext.guest_count}人\n`;
     if (deliveryContext.date) context += `配送日: ${deliveryContext.date}\n`;
     if (deliveryContext.time) context += `配送時間: ${deliveryContext.time}\n`;
+    if (deliveryContext.budget) context += `設定予算: ¥${deliveryContext.budget.toLocaleString()}\n`;
+    if (deliveryContext.spent_amount) {
+      context += `使用済み金額: ¥${deliveryContext.spent_amount.toLocaleString()}\n`;
+      if (deliveryContext.budget) {
+        const remaining = deliveryContext.budget - deliveryContext.spent_amount;
+        context += `残り予算: ¥${remaining.toLocaleString()}\n`;
+      }
+    }
     context += "\n★この情報は既に確認済み。再度質問しないこと★";
-    context += "\n★追加注文の場合、同じイベント用かどうか確認し、残り予算について聞くこと★";
+    if (deliveryContext.spent_amount) {
+      context += "\n★追加注文時は「前回¥" + deliveryContext.spent_amount.toLocaleString() + "使ったね。残り予算で探す？」と確認すること★";
+    }
     return context;
   } else {
     let context = "\n\n## Previous Order Info (Reference)\n";
@@ -350,8 +378,18 @@ function buildDeliveryContext(deliveryContext?: DeliveryContext, language: "ja" 
     if (deliveryContext.guest_count) context += `Guests: ${deliveryContext.guest_count}\n`;
     if (deliveryContext.date) context += `Delivery date: ${deliveryContext.date}\n`;
     if (deliveryContext.time) context += `Delivery time: ${deliveryContext.time}\n`;
+    if (deliveryContext.budget) context += `Set budget: ¥${deliveryContext.budget.toLocaleString()}\n`;
+    if (deliveryContext.spent_amount) {
+      context += `Amount spent: ¥${deliveryContext.spent_amount.toLocaleString()}\n`;
+      if (deliveryContext.budget) {
+        const remaining = deliveryContext.budget - deliveryContext.spent_amount;
+        context += `Remaining budget: ¥${remaining.toLocaleString()}\n`;
+      }
+    }
     context += "\n★This info is already confirmed. Do NOT ask again★";
-    context += "\n★For additional orders, confirm if same event and ask about remaining budget★";
+    if (deliveryContext.spent_amount) {
+      context += "\n★For additional orders, say: 'You spent ¥" + deliveryContext.spent_amount.toLocaleString() + " last time. Want to search within remaining budget?'★";
+    }
     return context;
   }
 }

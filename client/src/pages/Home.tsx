@@ -325,6 +325,9 @@ export default function Home() {
         occasion: selectedBundle.occasion,
         guest_count: undefined,
       });
+      await apiRequest("POST", `/api/session/${sessionId}/spent`, {
+        amount: selectedBundle.total_price,
+      });
     } catch (error) {
       console.error("Failed to persist delivery context:", error);
     }
