@@ -1,24 +1,13 @@
-import { TrendingUp, Zap, Clock, Users, Sparkles, Heart, Star, MessageCircle } from "lucide-react";
+import { TrendingUp, Users, Sparkles, Heart, Star, MessageCircle, History, MoreHorizontal } from "lucide-react";
 import type { Product } from "@shared/schema";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { ProductShowcase, ShowcaseCategory } from "./ProductShowcase";
-import { UseCaseChips } from "./UseCaseChips";
 import { useLanguageContext } from "@/hooks/useLanguage";
 import personaImage from "@assets/generated_images/gen_z_japanese_woman_portrait.png";
 
-interface UseCaseChip {
-  id: string;
-  label_ja: string;
-  label_en: string;
-  icon: string;
-  category: "personal" | "business";
-}
-
 interface DynamicContentPanelProps {
   products: Product[];
-  useCaseChips: UseCaseChip[];
-  onChipSelect: (chip: UseCaseChip) => void;
   showcaseCategory?: ShowcaseCategory;
 }
 
@@ -99,27 +88,55 @@ function PersonaCard() {
   );
 }
 
+const recentInteractionsData = [
+  { key_ja: "冬の夜に温まるスープを探していた", key_en: "Finding soup for winter nights" },
+  { key_ja: "ダンスナイトのドレスを購入", key_en: "Buying a dress for dance night" },
+  { key_ja: "キャンプ旅行の準備", key_en: "Prepping for camping trip" },
+  { key_ja: "もっと見る...", key_en: "and more...", isMore: true },
+];
+
 export function DynamicContentPanel({ 
   products, 
-  useCaseChips, 
-  onChipSelect,
   showcaseCategory = "none"
 }: DynamicContentPanelProps) {
   const { t, language } = useLanguageContext();
   
   return (
     <div className="h-full flex flex-col bg-accent/30 border-l border-border">
-      <div className="p-3 border-b border-border bg-gradient-to-r from-primary/10 to-accent/20">
-        <div className="flex items-center gap-2">
-          <div className="w-7 h-7 rounded-full bg-primary/10 flex items-center justify-center">
-            <Zap className="w-3.5 h-3.5 text-primary" />
-          </div>
-          <h2 className="font-semibold text-xs">{t("panel.discover")}</h2>
-        </div>
-      </div>
-      
       <div className="flex-1 overflow-y-auto p-3 space-y-4">
         <PersonaCard />
+        
+        <Card className="overflow-hidden border-teal-500/20">
+          <div className="bg-gradient-to-br from-teal-500/10 via-cyan-500/5 to-teal-500/10 p-3">
+            <div className="flex items-center gap-2 mb-2">
+              <div className="w-6 h-6 rounded-full bg-teal-500/20 flex items-center justify-center">
+                <History className="w-3 h-3 text-teal-600 dark:text-teal-400" />
+              </div>
+              <span className="text-xs font-semibold text-teal-700 dark:text-teal-300">
+                {language === "ja" ? "最近のやりとり" : "Recent Interactions"}
+              </span>
+            </div>
+            <div className="space-y-1.5">
+              {recentInteractionsData.map((item, idx) => (
+                <div
+                  key={idx}
+                  className={`flex items-center gap-2 p-1.5 rounded-md bg-white/50 dark:bg-black/20 ${item.isMore ? "cursor-pointer hover-elevate" : ""} animate-in fade-in slide-in-from-left-2 duration-200`}
+                  style={{ animationDelay: `${idx * 100}ms` }}
+                  data-testid={`recent-${idx}`}
+                >
+                  {item.isMore ? (
+                    <MoreHorizontal className="w-3 h-3 text-teal-600 dark:text-teal-400 flex-shrink-0" />
+                  ) : (
+                    <MessageCircle className="w-3 h-3 text-teal-600 dark:text-teal-400 flex-shrink-0" />
+                  )}
+                  <span className={`text-xs ${item.isMore ? "text-teal-600 dark:text-teal-400 font-medium" : ""}`}>
+                    {language === "ja" ? item.key_ja : item.key_en}
+                  </span>
+                </div>
+              ))}
+            </div>
+          </div>
+        </Card>
         
         <ProductShowcase products={products} category={showcaseCategory} />
         
@@ -152,18 +169,6 @@ export function DynamicContentPanel({
                 </div>
               ))}
             </div>
-          </div>
-        </Card>
-        
-        <Card className="overflow-hidden border-blue-500/20">
-          <div className="bg-gradient-to-br from-blue-500/10 via-indigo-500/5 to-purple-500/10 p-3">
-            <div className="flex items-center gap-2 mb-2">
-              <div className="w-6 h-6 rounded-full bg-blue-500/20 flex items-center justify-center">
-                <Clock className="w-3 h-3 text-blue-600 dark:text-blue-400" />
-              </div>
-              <span className="text-xs font-semibold text-blue-700 dark:text-blue-300">{t("panel.quickstart")}</span>
-            </div>
-            <UseCaseChips chips={useCaseChips} onSelect={onChipSelect} language={language} />
           </div>
         </Card>
         
