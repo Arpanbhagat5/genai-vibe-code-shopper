@@ -51,6 +51,8 @@ export default function Home() {
     deliveryTime: string;
   } | null>(null);
   const [showHistoryModal, setShowHistoryModal] = useState(false);
+  const [lastCategoryIntent, setLastCategoryIntent] = useState<string | undefined>(undefined);
+  const [previousDeliveryContext, setPreviousDeliveryContext] = useState<{ date: string; time: string } | null>(null);
   const messagesEndRef = useRef<HTMLDivElement>(null);
   
   useEffect(() => {
@@ -121,6 +123,10 @@ export default function Home() {
     onSuccess: (data) => {
       if (data.message) {
         setMessages((prev) => [...prev, data.message]);
+        
+        if (data.message.category_intent) {
+          setLastCategoryIntent(data.message.category_intent);
+        }
         
         const hasBundles = data.message.bundles && data.message.bundles.length > 0;
         const content = data.message.content;
@@ -354,6 +360,7 @@ export default function Home() {
     
     setOrderPlaced(true);
     setShowDeliveryFlow(false);
+    setPreviousDeliveryContext({ date, time });
     
     const orderMessage: ChatMessageType = {
       id: `order-${Date.now()}`,
@@ -459,7 +466,14 @@ export default function Home() {
                   <FollowUpChips
                     onSubmit={handleChipSubmit}
                     isLoading={chatMutation.isPending}
-                    initialSelections={isModifyMode ? lastSelections : {}}
+                    initialSelections={isModifyMode ? lastSelections : { 
+                      preference: lastCategoryIntent === "soft_drink" ? "non-alcohol" 
+                        : lastCategoryIntent === "low_alc" ? "non-alcohol"
+                        : lastCategoryIntent === "snacks" ? "snacks"
+                        : lastCategoryIntent === "mixed" ? "mixed"
+                        : lastCategoryIntent === "beer" ? "beer"
+                        : undefined 
+                    }}
                     isModifyMode={isModifyMode}
                   />
                 </div>
@@ -484,6 +498,7 @@ export default function Home() {
                     setSelectedBundle(null);
                     setHasReceivedBundles(true);
                   }}
+                  previousDelivery={previousDeliveryContext}
                 />
               )}
               

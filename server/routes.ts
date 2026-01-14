@@ -88,6 +88,7 @@ export async function registerRoutes(
         timestamp: Date.now(),
         bundle: aiResponse.bundles.length === 1 ? aiResponse.bundles[0] : undefined,
         bundles: aiResponse.bundles.length > 1 ? aiResponse.bundles : undefined,
+        category_intent: aiResponse.category_intent,
       };
       
       await storage.addMessage(session_id, assistantMessage);

@@ -7,10 +7,12 @@ import { useLanguageContext } from "@/hooks/useLanguage";
 interface DeliveryFlowProps {
   onConfirm: (date: string, timeSlot: string) => void;
   onCancel: () => void;
+  previousDelivery?: { date: string; time: string } | null;
 }
 
-export function DeliveryFlow({ onConfirm, onCancel }: DeliveryFlowProps) {
+export function DeliveryFlow({ onConfirm, onCancel, previousDelivery }: DeliveryFlowProps) {
   const { language } = useLanguageContext();
+  const [showConfirmReuse, setShowConfirmReuse] = useState(!!previousDelivery);
   const [selectedDate, setSelectedDate] = useState<string>("");
   const [selectedTimeSlot, setSelectedTimeSlot] = useState<string>("");
   const [isProcessing, setIsProcessing] = useState(false);
@@ -73,6 +75,17 @@ export function DeliveryFlow({ onConfirm, onCancel }: DeliveryFlowProps) {
     onConfirm(dateLabel, timeLabel);
   };
 
+  const handleReuseDelivery = async () => {
+    if (previousDelivery) {
+      setIsProcessing(true);
+      for (let i = 0; i < processingSteps.length; i++) {
+        setProcessingStep(i);
+        await new Promise(resolve => setTimeout(resolve, 800 + Math.random() * 400));
+      }
+      onConfirm(previousDelivery.date, previousDelivery.time);
+    }
+  };
+
   if (isProcessing) {
     return (
       <Card className="p-6 animate-in fade-in duration-300" data-testid="delivery-processing">
@@ -95,6 +108,60 @@ export function DeliveryFlow({ onConfirm, onCancel }: DeliveryFlowProps) {
               ))}
             </div>
           </div>
+        </div>
+      </Card>
+    );
+  }
+
+  if (showConfirmReuse && previousDelivery) {
+    return (
+      <Card className="p-4 animate-in fade-in slide-in-from-bottom-2 duration-300" data-testid="delivery-reuse-confirm">
+        <div className="space-y-3">
+          <div className="flex items-center gap-2">
+            <Truck className="w-5 h-5 text-primary" />
+            <span className="text-sm font-medium">
+              {language === "ja" ? "前回と同じ配送日時でよろしいですか？" : "Use the same delivery time as before?"}
+            </span>
+          </div>
+
+          <div className="p-3 rounded-md bg-primary/5 border border-primary/20">
+            <p className="text-sm">
+              <span className="font-medium">{previousDelivery.date}</span>
+              <span className="mx-2 text-muted-foreground">|</span>
+              <span>{previousDelivery.time}</span>
+            </p>
+          </div>
+
+          <div className="flex gap-2 pt-1">
+            <Button
+              variant="outline"
+              size="sm"
+              onClick={() => setShowConfirmReuse(false)}
+              className="flex-1"
+              data-testid="button-different-delivery"
+            >
+              {language === "ja" ? "別の日時を選ぶ" : "Choose Different Time"}
+            </Button>
+            <Button
+              size="sm"
+              onClick={handleReuseDelivery}
+              className="flex-1 gap-2"
+              data-testid="button-reuse-delivery"
+            >
+              <CheckCircle className="w-4 h-4" />
+              {language === "ja" ? "この日時で注文" : "Use This Time"}
+            </Button>
+          </div>
+
+          <Button
+            variant="ghost"
+            size="sm"
+            onClick={onCancel}
+            className="w-full text-xs text-muted-foreground"
+            data-testid="button-cancel-delivery"
+          >
+            {language === "ja" ? "キャンセル" : "Cancel"}
+          </Button>
         </div>
       </Card>
     );

@@ -64,6 +64,10 @@ export const bundleSchema = z.object({
 
 export type Bundle = z.infer<typeof bundleSchema>;
 
+// Category Intent Schema (detected from user request)
+export const categoryIntentSchema = z.enum(["beer", "soft_drink", "low_alc", "mixed", "snacks"]);
+export type CategoryIntent = z.infer<typeof categoryIntentSchema>;
+
 // Chat Message Schema
 export const chatMessageSchema = z.object({
   id: z.string(),
@@ -72,6 +76,7 @@ export const chatMessageSchema = z.object({
   timestamp: z.number(),
   bundle: bundleSchema.optional(),
   bundles: z.array(bundleSchema).optional(),
+  category_intent: categoryIntentSchema.optional(),
 });
 
 export type ChatMessage = z.infer<typeof chatMessageSchema>;

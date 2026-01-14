@@ -348,6 +348,55 @@ function cleanContentForDisplay(content: string): string {
     .trim();
 }
 
+type CategoryIntent = "beer" | "soft_drink" | "low_alc" | "mixed" | "snacks";
+
+function detectCategoryIntent(userMessage: string): CategoryIntent | undefined {
+  const msg = userMessage.toLowerCase();
+  
+  const softDrinkKeywords = [
+    "ソフトドリンク", "soft drink", "ジュース", "juice", "お茶", "tea", 
+    "コーラ", "cola", "炭酸", "soda", "ノンアル", "non-alc", "non alc",
+    "アルコールなし", "no alcohol", "子供", "kids", "children"
+  ];
+  
+  const lowAlcKeywords = [
+    "低アルコール", "low alc", "low-alc", "2%", "3%", "微アル", 
+    "ライト", "light beer", "軽め", "アルコール控えめ", "ほろよい"
+  ];
+  
+  const beerKeywords = [
+    "ビール", "beer", "発泡酒", "クラフトビール", "craft beer",
+    "生ビール", "draft", "ラガー", "lager", "エール", "ale",
+    "スーパードライ", "一番搾り", "黒ラベル", "プレミアムモルツ"
+  ];
+  
+  const snackKeywords = [
+    "おつまみ", "snack", "スナック", "つまみ", "枝豆", "ナッツ", "nuts"
+  ];
+  
+  const mixedKeywords = [
+    "両方", "both", "ビールとソフトドリンク", "beer and soft", "混ぜ", "mix"
+  ];
+  
+  if (mixedKeywords.some(kw => msg.includes(kw.toLowerCase()))) {
+    return "mixed";
+  }
+  if (softDrinkKeywords.some(kw => msg.includes(kw.toLowerCase()))) {
+    return "soft_drink";
+  }
+  if (lowAlcKeywords.some(kw => msg.includes(kw.toLowerCase()))) {
+    return "low_alc";
+  }
+  if (snackKeywords.some(kw => msg.includes(kw.toLowerCase()))) {
+    return "snacks";
+  }
+  if (beerKeywords.some(kw => msg.includes(kw.toLowerCase()))) {
+    return "beer";
+  }
+  
+  return undefined;
+}
+
 function buildDeliveryContext(deliveryContext?: DeliveryContext, language: "ja" | "en" = "ja"): string {
   if (!deliveryContext || (!deliveryContext.date && !deliveryContext.occasion && !deliveryContext.spent_amount)) {
     return "";
@@ -398,12 +447,15 @@ export async function generateChatResponse(
   messages: Array<{ role: "user" | "assistant"; content: string }>,
   language: "ja" | "en" = "ja",
   deliveryContext?: DeliveryContext
-): Promise<{ content: string; bundles: Bundle[] }> {
+): Promise<{ content: string; bundles: Bundle[]; category_intent?: CategoryIntent }> {
   const openai = getOpenAIClient();
   
   const systemPrompt = language === "ja" ? SYSTEM_PROMPT_JA : SYSTEM_PROMPT_EN;
   const deliveryContextStr = buildDeliveryContext(deliveryContext, language);
   const fullSystemPrompt = systemPrompt + deliveryContextStr;
+
+  const lastUserMessage = messages.filter(m => m.role === "user").pop()?.content || "";
+  const detectedIntent = detectCategoryIntent(lastUserMessage);
 
   try {
     const response = await openai.chat.completions.create({
@@ -431,12 +483,14 @@ export async function generateChatResponse(
       return {
         content: errorMsg,
         bundles: [],
+        category_intent: detectedIntent,
       };
     }
 
     return {
       content: displayContent,
       bundles,
+      category_intent: detectedIntent,
     };
   } catch (error) {
     console.error("OpenAI API error:", error);
