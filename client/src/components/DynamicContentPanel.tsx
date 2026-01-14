@@ -2,7 +2,7 @@ import { TrendingUp, Zap, Clock, Users, Sparkles, Heart, Star, MessageCircle } f
 import type { Product } from "@shared/schema";
 import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
-import { ProductShowcase } from "./ProductShowcase";
+import { ProductShowcase, ShowcaseCategory } from "./ProductShowcase";
 import { UseCaseChips } from "./UseCaseChips";
 import { useLanguageContext } from "@/hooks/useLanguage";
 import personaImage from "@assets/generated_images/gen_z_japanese_woman_portrait.png";
@@ -19,6 +19,7 @@ interface DynamicContentPanelProps {
   products: Product[];
   useCaseChips: UseCaseChip[];
   onChipSelect: (chip: UseCaseChip) => void;
+  showcaseCategory?: ShowcaseCategory;
 }
 
 const trendingUseCasesData = [
@@ -101,7 +102,8 @@ function PersonaCard() {
 export function DynamicContentPanel({ 
   products, 
   useCaseChips, 
-  onChipSelect
+  onChipSelect,
+  showcaseCategory = "none"
 }: DynamicContentPanelProps) {
   const { t, language } = useLanguageContext();
   
@@ -119,7 +121,7 @@ export function DynamicContentPanel({
       <div className="flex-1 overflow-y-auto p-3 space-y-4">
         <PersonaCard />
         
-        <ProductShowcase products={products} />
+        <ProductShowcase products={products} category={showcaseCategory} />
         
         <Card className="overflow-hidden border-amber-500/20">
           <div className="bg-gradient-to-br from-amber-500/10 via-orange-500/5 to-yellow-500/10 p-3">

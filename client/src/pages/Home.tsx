@@ -535,6 +535,11 @@ export default function Home() {
               products={products}
               useCaseChips={useCaseChips}
               onChipSelect={handleChipSelect}
+              showcaseCategory={
+                lastCategoryIntent === "beer" ? "beer" 
+                : lastCategoryIntent === "soft_drink" || lastCategoryIntent === "low_alc" ? "soft_drink"
+                : "none"
+              }
             />
           </div>
         )}
@@ -550,6 +555,11 @@ export default function Home() {
                 products={products}
                 useCaseChips={useCaseChips}
                 onChipSelect={handleChipSelect}
+                showcaseCategory={
+                  lastCategoryIntent === "beer" ? "beer" 
+                  : lastCategoryIntent === "soft_drink" || lastCategoryIntent === "low_alc" ? "soft_drink"
+                  : "none"
+                }
               />
             </div>
           </>
