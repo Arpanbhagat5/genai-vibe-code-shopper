@@ -79,7 +79,12 @@ export async function registerRoutes(
       }));
       conversationHistory.push({ role: "user", content: message });
       
-      const aiResponse = await generateChatResponse(conversationHistory, language, session.delivery_context);
+      const aiResponse = await generateChatResponse(
+        conversationHistory, 
+        language, 
+        session.delivery_context,
+        session.current_category_intent
+      );
       
       const assistantMessage: ChatMessage = {
         id: `assistant-${Date.now()}`,
@@ -92,6 +97,10 @@ export async function registerRoutes(
       };
       
       await storage.addMessage(session_id, assistantMessage);
+      
+      if (aiResponse.category_intent) {
+        await storage.updateCategoryIntent(session_id, aiResponse.category_intent);
+      }
       
       const updatedSession = await storage.getSession(session_id);
       

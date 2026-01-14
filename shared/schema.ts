@@ -107,6 +107,7 @@ export const chatSessionSchema = z.object({
     preferences: z.array(z.string()).optional(),
   }).optional(),
   delivery_context: deliveryContextSchema.optional(),
+  current_category_intent: categoryIntentSchema.optional(),
 });
 
 export type ChatSession = z.infer<typeof chatSessionSchema>;
