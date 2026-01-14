@@ -341,9 +341,12 @@ export default function Home() {
       await apiRequest("POST", `/api/session/${sessionId}/spent`, {
         amount: selectedBundle.total_price,
       });
+      await apiRequest("POST", `/api/session/${sessionId}/clear-category`, {});
     } catch (error) {
       console.error("Failed to persist delivery context:", error);
     }
+    
+    setLastCategoryIntent(undefined);
     
     const orderDetailsData = {
       orderNumbers,

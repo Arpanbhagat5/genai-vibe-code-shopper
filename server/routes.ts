@@ -165,5 +165,24 @@ export async function registerRoutes(
     }
   });
 
+  app.post("/api/session/:id/clear-category", async (req, res) => {
+    try {
+      const { id } = req.params;
+
+      const session = await storage.getSession(id);
+      if (!session) {
+        return res.status(404).json({ error: "Session not found" });
+      }
+
+      await storage.updateCategoryIntent(id, undefined);
+      const updatedSession = await storage.getSession(id);
+
+      res.json({ session: updatedSession });
+    } catch (error) {
+      console.error("Clear category error:", error);
+      res.status(500).json({ error: "Failed to clear category" });
+    }
+  });
+
   return httpServer;
 }
