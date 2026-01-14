@@ -8,12 +8,17 @@ interface ChatInputProps {
   onSend: (message: string) => void;
   isLoading: boolean;
   placeholder?: string;
+  value?: string;
+  onChange?: (value: string) => void;
 }
 
-export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
+export function ChatInput({ onSend, isLoading, placeholder, value, onChange }: ChatInputProps) {
   const { t } = useLanguageContext();
-  const [message, setMessage] = useState("");
+  const [internalMessage, setInternalMessage] = useState("");
   const textareaRef = useRef<HTMLTextAreaElement>(null);
+  
+  const message = value !== undefined ? value : internalMessage;
+  const setMessage = onChange !== undefined ? onChange : setInternalMessage;
   
   useEffect(() => {
     if (textareaRef.current) {
@@ -21,6 +26,12 @@ export function ChatInput({ onSend, isLoading, placeholder }: ChatInputProps) {
       textareaRef.current.style.height = `${Math.min(textareaRef.current.scrollHeight, 150)}px`;
     }
   }, [message]);
+  
+  useEffect(() => {
+    if (value !== undefined && textareaRef.current) {
+      textareaRef.current.focus();
+    }
+  }, [value]);
   
   const handleSubmit = (e?: React.FormEvent) => {
     e?.preventDefault();
