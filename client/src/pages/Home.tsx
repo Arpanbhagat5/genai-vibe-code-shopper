@@ -3,7 +3,6 @@ import { Menu, X, MessageSquare, ShoppingBag, RotateCcw } from "lucide-react";
 import { useMutation } from "@tanstack/react-query";
 import type { ChatMessage as ChatMessageType, Product, Bundle } from "@shared/schema";
 import { apiRequest } from "@/lib/queryClient";
-import { AgeVerificationModal } from "@/components/AgeVerificationModal";
 import { ChatMessage, TypingIndicator } from "@/components/ChatMessage";
 import { ChatInput } from "@/components/ChatInput";
 import { DynamicContentPanel } from "@/components/DynamicContentPanel";
@@ -27,8 +26,6 @@ interface UseCaseChip {
 
 export default function Home() {
   const { t, language } = useLanguageContext();
-  const [showAgeModal, setShowAgeModal] = useState(false);
-  const [ageVerified, setAgeVerified] = useState(false);
   const [sessionId, setSessionId] = useState<string>("");
   const [messages, setMessages] = useState<ChatMessageType[]>([]);
   const [products, setProducts] = useState<Product[]>([]);
@@ -39,7 +36,6 @@ export default function Home() {
   const [isModifyMode, setIsModifyMode] = useState(false);
   const [lastSelections, setLastSelections] = useState<ChipSelections>({});
   const [hasReceivedBundles, setHasReceivedBundles] = useState(false);
-  const [pendingAlcoholMessage, setPendingAlcoholMessage] = useState<string | null>(null);
   const [selectedBundle, setSelectedBundle] = useState<Bundle | null>(null);
   const [showDeliveryFlow, setShowDeliveryFlow] = useState(false);
   const [orderPlaced, setOrderPlaced] = useState(false);
@@ -56,13 +52,6 @@ export default function Home() {
   const [selectedBundleIds, setSelectedBundleIds] = useState<Set<string>>(new Set());
   const [inputMessage, setInputMessage] = useState("");
   const messagesEndRef = useRef<HTMLDivElement>(null);
-  
-  useEffect(() => {
-    const stored = localStorage.getItem("ageVerified");
-    if (stored === "true") {
-      setAgeVerified(true);
-    }
-  }, []);
   
   useEffect(() => {
     const checkMobile = () => {
@@ -163,59 +152,13 @@ export default function Home() {
     },
   });
   
-  const handleAgeConfirm = () => {
-    setShowAgeModal(false);
-    setAgeVerified(true);
-    localStorage.setItem("ageVerified", "true");
-    if (pendingAlcoholMessage) {
-      chatMutation.mutate(pendingAlcoholMessage);
-      setPendingAlcoholMessage(null);
-    }
-  };
-  
-  const handleAgeReject = () => {
-    setShowAgeModal(false);
-    setPendingAlcoholMessage(null);
-    const rejectMessage: ChatMessageType = {
-      id: `system-${Date.now()}`,
-      role: "assistant",
-      content: language === "ja" 
-        ? "申し訳ございませんが、アルコール製品のご案内は20歳以上の方に限らせていただいております。ノンアルコール飲料や食品のご案内は引き続き可能です。"
-        : "We're sorry, but alcohol product recommendations are only available to those 20 years or older. We can still assist you with non-alcoholic beverages and food items.",
-      timestamp: Date.now(),
-    };
-    setMessages((prev) => [...prev, rejectMessage]);
-  };
-  
   const handleResetSession = () => {
     localStorage.clear();
     window.location.reload();
   };
   
-  const containsAlcoholKeywords = (message: string): boolean => {
-    const alcoholKeywords = [
-      "ビール", "beer", "酒", "sake", "アルコール", "alcohol",
-      "スーパードライ", "super dry", "マルエフ", "生ジョッキ缶",
-      "ワイン", "wine", "ウイスキー", "whiskey", "焼酎", "日本酒",
-      "飲み会", "パーティー", "乾杯", "居酒屋", "バー",
-      "晩酌", "宴会", "忘年会", "新年会", "歓迎会", "送別会",
-      "飲み", "お酒", "缶ビール", "生ビール", "ドラフト"
-    ];
-    const lowerMessage = message.toLowerCase();
-    const hasKeyword = alcoholKeywords.some(keyword => lowerMessage.includes(keyword.toLowerCase()));
-    const hasBeerPartyPattern = /beer\s*(party|パーティ)/i.test(message) || 
-                               /ビール\s*(パーティ|party)/i.test(message);
-    return hasKeyword || hasBeerPartyPattern;
-  };
-  
   const handleSendMessage = (message: string) => {
     if (!sessionId) return;
-    
-    if (!ageVerified && containsAlcoholKeywords(message)) {
-      setPendingAlcoholMessage(message);
-      setShowAgeModal(true);
-      return;
-    }
     
     // Clear order state when user continues chatting after order placement
     if (orderPlaced) {
@@ -561,11 +504,6 @@ export default function Home() {
         )}
       </div>
       
-      <AgeVerificationModal
-        isOpen={showAgeModal}
-        onConfirm={handleAgeConfirm}
-        onReject={handleAgeReject}
-      />
     </div>
   );
 }
