@@ -94,8 +94,8 @@ function PersonaCard() {
 
 const recentInteractionsData = [
   { key_ja: "冬の夜に温まるスープを探していた", key_en: "Finding soup for winter nights" },
+  { key_ja: "キャンプ用の食料と飲み物を準備", key_en: "Getting food & drinks for camping" },
   { key_ja: "ダンスナイトのドレスを購入", key_en: "Buying a dress for dance night" },
-  { key_ja: "キャンプ旅行の準備", key_en: "Prepping for camping trip" },
   { key_ja: "もっと見る...", key_en: "and more...", isMore: true },
 ];
 
