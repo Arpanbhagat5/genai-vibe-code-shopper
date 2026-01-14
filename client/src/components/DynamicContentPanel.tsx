@@ -39,7 +39,7 @@ function PersonaCard() {
             <Star className="w-3 h-3 text-purple-600 dark:text-purple-400" />
           </div>
           <span className="text-xs font-semibold text-purple-700 dark:text-purple-300">
-            {language === "ja" ? "Gen Z ユーザー" : "Gen Z User"}
+            {language === "ja" ? "プロフィール" : "Profile"}
           </span>
         </div>
         

@@ -237,10 +237,10 @@ export function BundleCard({ bundle, compact = false, onSelect, isSelected = fal
 interface BundleGridProps {
   bundles: Bundle[];
   onBundleSelect?: (bundle: Bundle) => void;
-  selectedBundleId?: string | null;
+  selectedBundleIds?: Set<string>;
 }
 
-export function BundleGrid({ bundles, onBundleSelect, selectedBundleId }: BundleGridProps) {
+export function BundleGrid({ bundles, onBundleSelect, selectedBundleIds }: BundleGridProps) {
   if (bundles.length === 0) return null;
   
   const gridCols = bundles.length === 1 
@@ -260,7 +260,7 @@ export function BundleGrid({ bundles, onBundleSelect, selectedBundleId }: Bundle
           bundle={bundle} 
           compact={bundles.length > 1} 
           onSelect={onBundleSelect}
-          isSelected={selectedBundleId === bundle.id}
+          isSelected={selectedBundleIds?.has(bundle.id) ?? false}
         />
       ))}
     </div>

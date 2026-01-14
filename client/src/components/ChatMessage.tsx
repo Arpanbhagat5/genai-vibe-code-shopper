@@ -1,11 +1,12 @@
-import { Bot, User } from "lucide-react";
+import { Bot } from "lucide-react";
 import type { ChatMessage as ChatMessageType, Bundle } from "@shared/schema";
 import { BundleCard, BundleGrid } from "./BundleCard";
+import personaImage from "@assets/generated_images/gen_z_japanese_woman_portrait.png";
 
 interface ChatMessageProps {
   message: ChatMessageType;
   onBundleSelect?: (bundle: Bundle) => void;
-  selectedBundleId?: string | null;
+  selectedBundleIds?: Set<string>;
 }
 
 function renderMarkdown(text: string): string {
@@ -20,7 +21,7 @@ function renderMarkdown(text: string): string {
     .replace(/\n/g, '<br/>');
 }
 
-export function ChatMessage({ message, onBundleSelect, selectedBundleId }: ChatMessageProps) {
+export function ChatMessage({ message, onBundleSelect, selectedBundleIds }: ChatMessageProps) {
   const isUser = message.role === "user";
   const hasBundles = message.bundles && message.bundles.length > 0;
   const hasSingleBundle = message.bundle && !hasBundles;
@@ -31,14 +32,18 @@ export function ChatMessage({ message, onBundleSelect, selectedBundleId }: ChatM
       data-testid={`message-${message.role}-${message.id}`}
     >
       <div 
-        className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center ${
+        className={`flex-shrink-0 w-7 h-7 rounded-full flex items-center justify-center overflow-hidden ${
           isUser 
-            ? "bg-primary text-primary-foreground" 
+            ? "ring-1 ring-purple-300/50 dark:ring-purple-600/50" 
             : "bg-secondary text-secondary-foreground"
         }`}
       >
         {isUser ? (
-          <User className="w-3.5 h-3.5" />
+          <img 
+            src={personaImage} 
+            alt="User" 
+            className="w-full h-full object-cover"
+          />
         ) : (
           <Bot className="w-3.5 h-3.5" />
         )}
@@ -68,7 +73,7 @@ export function ChatMessage({ message, onBundleSelect, selectedBundleId }: ChatM
           <BundleGrid 
             bundles={message.bundles!} 
             onBundleSelect={onBundleSelect} 
-            selectedBundleId={selectedBundleId}
+            selectedBundleIds={selectedBundleIds}
           />
         )}
         
@@ -77,7 +82,7 @@ export function ChatMessage({ message, onBundleSelect, selectedBundleId }: ChatM
             <BundleCard 
               bundle={message.bundle!} 
               onSelect={onBundleSelect} 
-              isSelected={selectedBundleId === message.bundle!.id}
+              isSelected={selectedBundleIds?.has(message.bundle!.id) ?? false}
             />
           </div>
         )}
