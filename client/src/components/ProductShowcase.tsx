@@ -6,6 +6,12 @@ import { Card } from "@/components/ui/card";
 import { Badge } from "@/components/ui/badge";
 import { useLanguageContext } from "@/hooks/useLanguage";
 
+import kirinIchibanImg from "@assets/generated_images/kirin_ichiban_beer_can.png";
+import sapporoBlackImg from "@assets/generated_images/sapporo_black_label_beer_can.png";
+import suntoryPremiumImg from "@assets/generated_images/suntory_premium_malts_beer_can.png";
+import yebisuImg from "@assets/generated_images/yebisu_beer_can.png";
+import asahiSuperDryImg from "@assets/generated_images/asahi_super_dry_24_pack.png";
+
 interface ProductShowcaseProps {
   products: Product[];
 }
@@ -29,7 +35,7 @@ const promoProducts: PromoProduct[] = [
     name_en: "Kirin Ichiban 350ml×24",
     brand: "Kirin",
     price: 4580,
-    image_url: "https://m.media-amazon.com/images/I/71Yl9VgNnAL._AC_SL1500_.jpg",
+    image_url: kirinIchibanImg,
     tags: ["人気", "定番"],
     url: "https://www.amazon.co.jp/s?k=キリン+一番搾り+350ml+24",
     isAsahi: false,
@@ -40,7 +46,7 @@ const promoProducts: PromoProduct[] = [
     name_en: "Sapporo Black Label 350ml×24",
     brand: "Sapporo",
     price: 4380,
-    image_url: "https://m.media-amazon.com/images/I/71Y5S5pBURL._AC_SL1500_.jpg",
+    image_url: sapporoBlackImg,
     tags: ["人気", "定番"],
     url: "https://www.amazon.co.jp/s?k=サッポロ+黒ラベル+350ml+24",
     isAsahi: false,
@@ -51,7 +57,7 @@ const promoProducts: PromoProduct[] = [
     name_en: "Suntory The Premium Malt's 350ml×24",
     brand: "Suntory",
     price: 5280,
-    image_url: "https://m.media-amazon.com/images/I/81vvA3TjURL._AC_SL1500_.jpg",
+    image_url: suntoryPremiumImg,
     tags: ["プレミアム", "ギフト"],
     url: "https://www.amazon.co.jp/s?k=サントリー+プレミアムモルツ+350ml+24",
     isAsahi: false,
@@ -62,7 +68,7 @@ const promoProducts: PromoProduct[] = [
     name_en: "Yebisu Beer 350ml×24",
     brand: "Sapporo",
     price: 5480,
-    image_url: "https://m.media-amazon.com/images/I/71QmXpjpURL._AC_SL1500_.jpg",
+    image_url: yebisuImg,
     tags: ["プレミアム", "贅沢"],
     url: "https://www.amazon.co.jp/s?k=ヱビス+350ml+24",
     isAsahi: false,
@@ -73,7 +79,7 @@ const promoProducts: PromoProduct[] = [
     name_en: "Asahi Super Dry 350ml×24",
     brand: "Asahi",
     price: 4680,
-    image_url: "https://m.media-amazon.com/images/I/71kVsAX-jML._AC_SL1500_.jpg",
+    image_url: asahiSuperDryImg,
     tags: ["人気No.1", "定番"],
     url: "https://www.amazon.co.jp/s?k=アサヒ+スーパードライ+350ml+24",
     isAsahi: true,
