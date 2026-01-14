@@ -47,9 +47,12 @@ function PersonaCard() {
               <span className="text-base font-bold">
                 {language === "ja" ? "みく" : "Miku"}
               </span>
+              <Badge className="text-xs px-2 py-0.5 h-5 bg-pink-500/20 text-pink-700 dark:bg-pink-500/30 dark:text-pink-200 border-pink-400/30 font-medium">
+                21{language === "ja" ? "歳" : "yo"}
+              </Badge>
               <Badge className="text-xs px-2 py-0.5 h-5 bg-green-500/30 text-green-700 dark:bg-green-500/40 dark:text-green-100 border-green-500/50 border flex items-center gap-1 font-semibold shadow-sm">
                 <CheckCircle2 className="w-3.5 h-3.5" />
-                {language === "ja" ? "21歳認証済" : "21+ Verified"}
+                {language === "ja" ? "承認済" : "Verified"}
               </Badge>
             </div>
             <p className="text-[11px] text-foreground/70 leading-relaxed">
